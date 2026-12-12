@@ -3,11 +3,15 @@
 Кинематографичный анимационный диалоговый фильм (RU) о креаторе Алине и её слегка саркастичном AI-ассистенте Claude. Репозиторий продакшна.
 
 ## Статус
-**Фаза 1 — дизайн персонажей: на утверждении.** Сториборд не начинаем до утверждения.
+**Фаза 1 — дизайн персонажей: утверждена.**
+**Шаг 5 — режиссёрский замысел и раскадровка: на утверждении** (9 сцен, 54 плана, ≈ 3:33).
 
 | Что | Где |
 |---|---|
-| Доска для утверждения (открыть в браузере) | `characters/phase1_board.html` |
+| Раскадровка (открыть в браузере) | `storyboard/storyboard.html` |
+| Раскадровка (текст + эскизы для GitHub) | `storyboard/STORYBOARD.md` |
+| Список планов — единый источник | `storyboard/shots.py` |
+| Доска персонажей (Фаза 1) | `characters/phase1_board.html` |
 | Библия персонажей | `characters/CHARACTER_BIBLE.md` |
 | 3D-якоря (AI) | `characters/alina/01_hero_3d.jpg`, `characters/claude/01_hero_3d.jpg` |
 | 3D-модель Claude (Blender, процедурная) | `characters/claude/blender/claude_rig.py`, `characters/claude/renders/` |
@@ -20,4 +24,5 @@ pip install bpy==5.3.1 pillow
 python characters/claude/blender/claude_rig.py --mode turnaround --out turn.png
 python characters/claude/blender/claude_rig.py --mode expression --expr happy --out happy.png
 python characters/build_board.py
+python storyboard/build_storyboard.py   # эскизы кадров + storyboard.html + STORYBOARD.md
 ```
