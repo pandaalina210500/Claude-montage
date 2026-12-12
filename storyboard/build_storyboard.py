@@ -220,6 +220,7 @@ header h1 {{ margin:.25em 0 .2em; font-size:clamp(30px,4.4vw,54px); line-height:
 header p {{ max-width:900px; color:#D9CFC2; margin:.4em 0 0; }}
 .chips {{ display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }}
 .chip {{ border:1px solid #4A5A7C; border-radius:999px; padding:5px 14px; font-size:13px; }}
+.chip.ok {{ border-color:#7FB47F; color:#BFE3BF; }}
 .chip.wait {{ border-color:#E7B25B; color:#F4D29B; }}
 nav {{ position:sticky; top:0; z-index:5; background:rgba(251,245,236,.95); backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
   display:flex; gap:6px; overflow-x:auto; padding:10px 6vw; }}
@@ -275,9 +276,9 @@ footer {{ margin-top:60px; color:var(--muted); font-size:13px; }}
   Эскизы схематичные, финальная картинка будет в утверждённом 3D-стиле персонажей.</p>
   <div class="chips"><span class="chip">{len(SCENES)} сцен (пролог + 8)</span><span class="chip">{NSHOTS} планов</span>
   <span class="chip">2 части: ≈ {tc(EPISODES[0]['dur'])} + {tc(EPISODES[1]['dur'])}</span><span class="chip">русские субтитры</span><span class="chip">9:16 · 1080×1920 · 24 fps</span><span class="chip">Reels · TikTok · Shorts</span><span class="chip">язык: русский</span>
-  <span class="chip wait">ждёт вашего утверждения</span></div>
+  <span class="chip ok">✓ утверждено</span></div>
 </header>
-<nav><a href="#idea">Замысел</a><a href="#prod">Производство</a>{nav}<a href="#q">Вопросы</a></nav>
+<nav><a href="#idea">Замысел</a><a href="#prod">Производство</a>{nav}<a href="#q">Решения</a></nav>
 <main>
 <section id="idea">
   <h2>Замысел</h2>
@@ -303,10 +304,14 @@ footer {{ margin-top:60px; color:var(--muted); font-size:13px; }}
 </section>
 {''.join(scene_html)}
 <section id="q">
-  <h2>Что нужно решить</h2>
+  <h2>Ваши решения</h2>
   <div class="cards"><div class="card" style="grid-column:1/-1"><ol class="q">
-    <li><b>Утверждаете раскадровку?</b> Особенно гэги, которые я добавил к вашему сценарию: сдувающаяся кнопка «Шедевр за 5 минут», спидометры «быстро / быстрее / магия», документ «ТЗ: женская интуиция», падение Claude лицом на ноутбук, бейдж «Главный монтажёр».</li>
-    <li><b>Пролог без слов (сцена 0, ~7 с) и финальный титр</b> оставляем?</li>
+    <li><b>Раскадровка утверждена</b> вместе с добавленными гэгами: сдувающаяся кнопка «Шедевр за 5 минут», спидометры «быстро / быстрее / магия», документ «ТЗ: женская интуиция», падение Claude лицом на ноутбук, бейдж «Главный монтажёр».</li>
+    <li><b>Пролог без слов и финальный титр</b> остаются.</li>
+    <li><b>Формат:</b> вертикальный 9:16.</li>
+    <li><b>Две части</b> вместо одного фильма длиннее 3 минут.</li>
+    <li><b>Русские субтитры</b> вшиты в кадр.</li>
+    <li><b>Лицо Алины</b> — без изменений, как в первом 3D-портрете.</li>
   </ol></div></div>
 </section>
 <footer>Сгенерировано скриптом storyboard/build_storyboard.py из storyboard/shots.py.</footer>
