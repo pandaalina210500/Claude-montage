@@ -11,7 +11,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from shots import SCENES, EPISODES, shot_duration  # noqa: E402
+from shots import SCENES, EPISODES, TIMING, shot_duration  # noqa: E402
+APPROX = "" if TIMING else "≈ "   # durations are exact once the voices are recorded
 from subtitles import srt  # noqa: E402
 from draw import render_shot  # noqa: E402
 
@@ -90,7 +91,8 @@ DIRECTION = dict(
         "Слово, которое сейчас звучит, подсвечивается золотым — по таймингу слов из записи голосов.",
         "Плашка стоит над нижним интерфейсом (низ на 78% высоты кадра) и не закрывает рот говорящего; в сплит-скрине — на линии раздела.",
         "Панчлайн появляется в момент, когда его произносят, не раньше: субтитры не выдают шутку.",
-        "Черновые SRT для обеих частей уже собраны по раскадровке; точный тайминг — после записи голосов.",
+        ("SRT обеих частей собраны по записанным голосам: каждая фраза появляется со своим первым словом и держится, пока её договаривают."
+         if TIMING else "Черновые SRT для обеих частей уже собраны по раскадровке; точный тайминг — после записи голосов."),
     ],
     lipsync=[
         "Сначала записываем голоса, потом анимируем: рот следует за готовой фонограммой.",
@@ -189,7 +191,7 @@ for sc in SCENES:
         nsh = len(ep["shots"])
         scene_html.append(f"""<section class="ep" id="ep{ep['n']}">
   <div class="eph"><h2>{E(ep['title'])} <small>из {len(EPISODES)}</small></h2>
-    <span>сцены {ep['scenes'][0]}–{ep['scenes'][-1]} · ≈ {tc(ep['dur'])} · {nsh} планов · субтитры: <code>storyboard/subtitles/part{ep['n']}.srt</code></span></div>
+    <span>сцены {ep['scenes'][0]}–{ep['scenes'][-1]} · {APPROX}{tc(ep['dur'])} · {nsh} планов · субтитры: <code>storyboard/subtitles/part{ep['n']}.srt</code></span></div>
   <p><b>Начало:</b> {E(ep['hook'])}<br><b>Конец:</b> {E(ep['ending'])}</p>
 </section>""")
     cards = "\n".join(shot_card(s) for s in sc["shots"])
@@ -275,7 +277,7 @@ footer {{ margin-top:60px; color:var(--muted); font-size:13px; }}
   <p>Вертикальный фильм из двух частей с русскими субтитрами. Схемы кадров по всем сценам с вашими репликами без изменений: крупность и движение камеры, мизансцена, эмоция, графика, субтитры, звук и переход.
   Эскизы схематичные, финальная картинка будет в утверждённом 3D-стиле персонажей.</p>
   <div class="chips"><span class="chip">{len(SCENES)} сцен (пролог + 8)</span><span class="chip">{NSHOTS} планов</span>
-  <span class="chip">2 части: ≈ {tc(EPISODES[0]['dur'])} + {tc(EPISODES[1]['dur'])}</span><span class="chip">русские субтитры</span><span class="chip">9:16 · 1080×1920 · 24 fps</span><span class="chip">Reels · TikTok · Shorts</span><span class="chip">язык: русский</span>
+  <span class="chip">2 части: {APPROX}{tc(EPISODES[0]['dur'])} + {tc(EPISODES[1]['dur'])}</span><span class="chip">русские субтитры</span><span class="chip">9:16 · 1080×1920 · 24 fps</span><span class="chip">Reels · TikTok · Shorts</span><span class="chip">язык: русский</span>
   <span class="chip ok">✓ утверждено</span></div>
 </header>
 <nav><a href="#idea">Замысел</a><a href="#prod">Производство</a>{nav}<a href="#q">Решения</a></nav>
@@ -300,7 +302,7 @@ footer {{ margin-top:60px; color:var(--muted); font-size:13px; }}
   <div class="cards"><div class="card" style="grid-column:1/-1">
   <table><tr><th>Тип плана</th><th>Планов</th><th>Инструмент и статус</th></tr>{toolrows}</table>
   <p class="legend">Порядок работ: озвучка → разметка слов по времени (для lip-sync и субтитров) → аниматик (эскизы + голоса, чтобы проверить ритм) → анимация планов → монтаж обеих частей → музыка и звук → субтитры → цветокоррекция → финальная проверка.
-  Хронометраж пока примерный, по длине реплик. Точный появится после записи голосов.</p></div></div>
+  {"Хронометраж точный: длина каждого плана с репликой = записанная реплика + паузы до и после неё (комедийные паузы заданы в <code>voice/dialogue.py</code>), с точностью до кадра." if TIMING else "Хронометраж пока примерный, по длине реплик. Точный появится после записи голосов."}</p></div></div>
 </section>
 {''.join(scene_html)}
 <section id="q">
@@ -312,6 +314,7 @@ footer {{ margin-top:60px; color:var(--muted); font-size:13px; }}
     <li><b>Две части</b> вместо одного фильма длиннее 3 минут.</li>
     <li><b>Русские субтитры</b> вшиты в кадр.</li>
     <li><b>Лицо Алины</b> — без изменений, как в первом 3D-портрете.</li>
+    <li><b>Голоса</b> выбирает Claude по вашему поручению: Алина — Vosk female_1 (A5, самая живая интонация), Claude — Vosk male_1 (C4, низкий и спокойный). Лицензия Apache 2.0, коммерческое использование разрешено.</li>
   </ol></div></div>
 </section>
 <footer>Сгенерировано скриптом storyboard/build_storyboard.py из storyboard/shots.py.</footer>
@@ -321,8 +324,8 @@ open(os.path.join(HERE, "storyboard.html"), "w", encoding="utf-8").write(HTML)
 
 # ------------------------------------------------------------------ markdown
 md = [f"# Alina × Claude — режиссёрский замысел и раскадровка\n",
-      f"**2 части (≈ {tc(EPISODES[0]['dur'])} + {tc(EPISODES[1]['dur'])}) · {len(SCENES)} сцен · {NSHOTS} планов · русские субтитры · 9:16, 1080×1920, 24 fps · Reels / TikTok / Shorts · русский язык.** "
-      "Удобнее смотреть доску `storyboard/storyboard.html`. Эскизы схематичные; хронометраж примерный, по длине реплик.\n",
+      f"**2 части ({APPROX}{tc(EPISODES[0]['dur'])} + {tc(EPISODES[1]['dur'])}) · {len(SCENES)} сцен · {NSHOTS} планов · русские субтитры · 9:16, 1080×1920, 24 fps · Reels / TikTok / Shorts · русский язык.** "
+      "Удобнее смотреть доску `storyboard/storyboard.html`. Эскизы схематичные; " + ("хронометраж по записанным голосам.\n" if TIMING else "хронометраж примерный, по длине реплик.\n"),
       f"> {DIRECTION['logline']}\n"]
 for title, key in [("Тон", "tone"), ("Камера", "camera"), ("Свет и графика", "light"), ("Музыка и звук", "sound"),
                    ("Монтаж", "edit"), ("Lip-sync", "lipsync"), ("Субтитры", "subs")]:
@@ -334,7 +337,7 @@ md.append("## Производство\n| Тип плана | Планов | И�
 for sc in SCENES:
     ep = EP_OF[sc["n"]]
     if sc["n"] == ep["scenes"][0]:
-        md.append(f"# {ep['title']} из {len(EPISODES)} · сцены {ep['scenes'][0]}–{ep['scenes'][-1]} · ≈ {tc(ep['dur'])}\n")
+        md.append(f"# {ep['title']} из {len(EPISODES)} · сцены {ep['scenes'][0]}–{ep['scenes'][-1]} · {APPROX}{tc(ep['dur'])}\n")
         md.append(f"*Начало:* {ep['hook']}  \n*Конец:* {ep['ending']}  \n*Субтитры:* [`subtitles/part{ep['n']}.srt`](subtitles/part{ep['n']}.srt)\n")
     md.append(f"## Сцена {sc['n']} · {sc['title']}  ({tc(sc['start'])}–{tc(sc['start'] + sc['dur'])})\n")
     md.append(f"*Задача:* {sc['goal']}  \n*Свет и цвет:* {sc['mood']}  \n*Музыка:* {sc['music']}\n")

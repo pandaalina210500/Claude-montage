@@ -726,10 +726,11 @@ CAP_BOTTOM = .78   # caption block ends above the bottom ~20% interface zone
 SPK = {"A": CARAMEL, "C": ORANGE}
 
 
-def caption(img, line, mid=False):
-    """First phrase of the line as a burned-in caption; the word being spoken is gold."""
+def caption(img, line, mid=False, rows=None, hi=0):
+    """A phrase of the line as a burned-in caption (default: the first one); word number
+    `hi` (the one being spoken) is gold."""
     who, text = line
-    rows = wrap(chunks(text)[0])
+    rows = rows or wrap(chunks(text)[0])
     f = F(INTER_B, 17 * SS)
     d = ImageDraw.Draw(img)
     lh = 25 * SS
@@ -741,20 +742,22 @@ def caption(img, line, mid=False):
     x0 = W / 2 - bw / 2
     d.rounded_rectangle([x0, y0, x0 + bw, y1], 10 * SS, fill=(14, 20, 36, 215))
     d.rounded_rectangle([x0, y0, x0 + 5 * SS, y1], 3 * SS, fill=SPK[who])
-    first = True
+    k = 0
     for i, (r, w) in enumerate(zip(rows, widths)):
         x = W / 2 - w / 2
         y = y0 + 7 * SS + i * lh
         for word in r.split(" "):
-            d.text((x, y), word, font=f, fill=GOLD if first else (250, 244, 234))
+            d.text((x, y), word, font=f, fill=GOLD if k == hi else (250, 244, 234))
             x += d.textlength(word + " ", font=f)
-            first = False
+            k += 1
 
 
 # vertical re-staging: single subjects centred; two-shots = Alina in depth left, Claude foreground right
 
 
-def render_shot(shot, dur):
+def render_shot(shot, dur, captions=True, notes=True, full=False, mouth=None):
+    """Storyboard frame. Animatic use: captions/notes off, full = keep the 2x supersampled
+    size, mouth = "open"/"closed" for the speaking character (lip-sync preview)."""
     size = shot["size"]
     bg = shot["bg"]
     act = shot["action"]
@@ -794,7 +797,8 @@ def render_shot(shot, dur):
     for (who, x, a, b) in subj:
         if who == "A":
             ady = -.3 if split else dy
-            draw_alina(img, xs[who] * W, "OTS" if b == "back" else csize, a, b, speaking=(speaker == "A"), dy=ady)
+            talk = (speaker == "A") if (mouth is None or speaker != "A") else (mouth == "open")
+            draw_alina(img, xs[who] * W, "OTS" if b == "back" else csize, a, b, speaking=talk, dy=ady)
             if split:  # keep Alina in the top half
                 img.paste(bg_panel().crop((0, H // 2, W, H)), (0, H // 2))
     if size in ("WS", "2S") and not split and bg != "gfx":
@@ -811,14 +815,20 @@ def render_shot(shot, dur):
     for (who, x, a, b) in subj:
         if who == "C":
             mug = any(k in act for k in ("кружк", "кофе", "глот"))
+            if mouth and speaker == "C":
+                b = ("open" if b in ("smile", "smirk", "flat", "pill", "o") else b) if mouth == "open" else \
+                    ("smile" if b in ("open", "o") else b)
             draw_claude(img, xs[who] * W, csize, a, b, mug=mug, seam_glow=(a in ("boot", "scan") or "шов" in act),
                         arm_up=("варежк" in act or "дириж" in act or "Достаёт" in act), dy=(-.1 if sid == "4.6" else dy))
-    cam_notation(img, shot["cam"], act)
+    if notes:
+        cam_notation(img, shot["cam"], act)
     if split:
         split_screen(img, shot)
     elif subj or bg != "gfx":
         gfx_overlay(img, shot)
-    if shot.get("line"):
+    if shot.get("line") and captions:
         caption(img, shot["line"], mid=split)
-    badge(img, sid, size, dur)
-    return img.convert("RGB").resize((W // SS, H // SS), Image.LANCZOS)
+    if notes:
+        badge(img, sid, size, dur)
+    img = img.convert("RGB")
+    return img if full else img.resize((W // SS, H // SS), Image.LANCZOS)

@@ -7,6 +7,8 @@ Shot fields
   sfx (sound/music), trans (transition out), gfx (on-screen graphic label),
   bg (studio / monitor / gfx), dur (optional override, seconds)
 """
+import json
+import os
 
 SCENES = [
     dict(n=0, title="Открытие", goal="Мир и тон за 7 секунд: уютная студия, Claude «просыпается».",
@@ -327,13 +329,40 @@ EPISODES = [
          ending="Последняя шутка про зарплату, общий смех, финальный титр."),
 ]
 
-CHARS_PER_SEC = 14.0   # natural Russian dialogue pace incl. spaces
+CHARS_PER_SEC = 14.0   # draft pace before recording (natural Russian dialogue incl. spaces)
 LINE_PAD = 0.6         # breath / reaction room per line
+FPS = 24
+
+# Recorded dialogue (voice/dialogue.py): audio length, room before/after, word times, visemes
+_TIMING = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "voice", "timing.json")
+TIMING = json.load(open(_TIMING, encoding="utf-8")) if os.path.exists(_TIMING) else {}
+
+
+def voiced(s):
+    """Recording of the shot's line, if it matches the current script text."""
+    t = TIMING.get(s["id"])
+    return t if (t and s.get("line") and t["text"] == s["line"][1]) else None
 
 
 def shot_duration(s):
+    """Seconds, whole frames: fixed shots keep their length, dialogue shots follow the recording."""
     if s.get("dur"):
         return float(s["dur"])
+    t = voiced(s)
+    if t:
+        return round(max(1.2, t["pre"] + t["audio"] + t["post"]) * FPS) / FPS
     if s.get("line"):
         return round(len(s["line"][1]) / CHARS_PER_SEC + LINE_PAD, 1)
     return 2.0
+
+
+def timeline(ep):
+    """[(shot, start, dur)] of an episode, starts in seconds from the episode's first frame."""
+    out, t = [], 0.0
+    for sc in SCENES:
+        if sc["n"] in ep["scenes"]:
+            for s in sc["shots"]:
+                d = shot_duration(s)
+                out.append((s, t, d))
+                t += d
+    return out

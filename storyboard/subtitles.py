@@ -2,9 +2,11 @@
 """Russian burned-in subtitles: phrase chunking, line wrapping, draft SRT.
 
 Rules (vertical 9:16): one phrase per caption, at most 2 lines of ~28 characters,
-split on punctuation first, then on words. Draft timing comes from the storyboard;
-it is re-timed from word timestamps once the voices are recorded.
+split on punctuation first, then on words. Recorded lines are timed from
+their word timestamps (voice/timing.json); unrecorded ones fall back to a draft
+split of the shot by phrase length.
 """
+from shots import voiced
 MAX_LINE = 28
 MAX_CHUNK = 2 * MAX_LINE
 
@@ -58,22 +60,47 @@ def _ts(t):
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
-def cues(shots):
-    """shots: dicts with '_ep_tc' (start within episode), '_dur', optional 'line'."""
+LEAD, HOLD, MIN_GAP = .08, .35, .04   # caption shows a beat before the words and lingers after
+
+
+def cue_words(shots):
+    """Caption cues with their words: dicts a, b (s), who, rows, words [(word, t0, t1)].
+    shots: dicts with '_ep_tc' (start within episode), '_dur', optional 'line'."""
     out = []
     for s in shots:
         if not s.get("line"):
             continue
         who, text = s["line"]
         cs = chunks(text)
-        total = sum(len(c) for c in cs)
-        t = s["_ep_tc"] + .1
-        span = max(.8, s["_dur"] - .5)
-        for c in cs:
-            d = span * len(c) / total
-            out.append((t, t + d - .04, who, wrap(c)))
-            t += d
+        rec = voiced(s)
+        if rec:
+            base = s["_ep_tc"] + rec["pre"]
+            words = [(w, base + t0, base + t1) for w, t0, t1 in rec["words"]]
+            k = 0
+            for c in cs:
+                n = len(c.split())
+                ws = words[k:k + n]
+                k += n
+                out.append(dict(a=max(s["_ep_tc"], ws[0][1] - LEAD), b=min(s["_ep_tc"] + s["_dur"], ws[-1][2] + HOLD),
+                                who=who, rows=wrap(c), words=ws))
+        else:
+            total = sum(len(c) for c in cs)
+            t = s["_ep_tc"] + .1
+            span = max(.8, s["_dur"] - .5)
+            for c in cs:
+                d = span * len(c) / total
+                ws = c.split()
+                out.append(dict(a=t, b=t + d - .04, who=who, rows=wrap(c),
+                                words=[(w, t + d * i / len(ws), t + d * (i + 1) / len(ws)) for i, w in enumerate(ws)]))
+                t += d
+    for c, nxt in zip(out, out[1:]):   # no overlaps; bridge short gaps so captions do not flicker
+        if nxt["a"] - c["b"] < .3:
+            c["b"] = nxt["a"] - MIN_GAP
     return out
+
+
+def cues(shots):
+    return [(c["a"], c["b"], c["who"], c["rows"]) for c in cue_words(shots)]
 
 
 def srt(shots):
