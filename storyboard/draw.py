@@ -4,6 +4,8 @@ expression and camera notation — not final art. Supersampled 2x for anti-alias
 import math
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+from subtitles import chunks, wrap
+
 SS = 2
 W, H = 360 * SS, 640 * SS
 
@@ -217,7 +219,7 @@ def arrow(d, p0, p1, color, width=5, head=14):
 # ----------------------------------------------------------------- Claude
 CL_SIZE = {"ECU": (1.2, None, .44), "CU": (.86, None, .46), "MCU": (.66, .76, None), "MS": (.48, .74, None),
            "2S": (.36, .80, None), "WS": (.22, .70, None), "INSERT": (.5, .76, None), "OTS": (.5, .74, None),
-           "SPLIT": (.46, None, .78)}
+           "SPLIT": (.4, None, .71)}
 BLUSH = {"pill", "arc", "star", "chev", "o"}
 
 
@@ -613,43 +615,49 @@ def gfx_overlay(img, shot):
     sid = shot["id"]
     if sid == "0.2":
         d.text((W * .5, H * .16), "Alina × Claude ♡", font=F(DJ_B, 30 * SS), fill=GOLD, anchor="mm", stroke_width=2 * SS, stroke_fill=NAVY)
+        chip(d, W * .5, H * .2, "Часть 1 из 2", 15, NAVY, CREAM, anchor="mt", pad=8)
+    elif sid == "4.9":
+        d.rectangle([0, H * .1, W, H * .33], fill=(10, 14, 26, 215))
+        d.text((W * .5, H * .16), "ЧАСТЬ 2 →", font=F(DJ_B, 34 * SS), fill=GOLD, anchor="mm")
+        d.text((W * .5, H * .225), "«Пока не знаю. Просто чувствую»", font=F(INTER_B, 14 * SS), fill=CREAM, anchor="mm")
+        d.text((W * .5, H * .28), "продолжение в профиле", font=F(INTER_B, 12 * SS), fill=(200, 190, 176), anchor="mm")
     elif sid == "8.8":
         d.rectangle([0, H * .12, W, H * .26], fill=(10, 14, 26, 200))
         d.text((W * .5, H * .165), "ALINA × CLAUDE", font=F(DJ_B, 28 * SS), fill=GOLD, anchor="mm")
         d.text((W * .5, H * .22), "Моя AI-креативная команда", font=F(INTER_B, 15 * SS), fill=CREAM, anchor="mm")
     elif "ШЕДЕВР" in g:
-        bx, by = W * .5, H * .27
+        bx, by = W * .5, H * .19
         glow(img, (bx, by), W * .22, (255, 90, 80), 90, 25)
         d = ImageDraw.Draw(img)
         d.ellipse([bx - W * .2, by - W * .08, bx + W * .2, by + W * .14], fill=(150, 30, 30))
         d.ellipse([bx - W * .18, by - W * .12, bx + W * .18, by + W * .08], fill=RED)
-        chip(d, bx, by + W * .2, "ШЕДЕВР ЗА 5 МИНУТ", 16, CREAM, NAVY, anchor="mt")
+        chip(d, bx, by + W * .17, "ШЕДЕВР ЗА 5 МИНУТ", 15, CREAM, NAVY, anchor="mt")
     elif sid == "5.5":
         px0, py0 = W * .17, H * .11
-        d.rounded_rectangle([px0, py0, W * .83, H * .36], 8 * SS, fill=(255, 254, 250), outline=(210, 200, 186), width=2 * SS)
+        d.rounded_rectangle([px0, py0, W * .83, H * .27], 8 * SS, fill=(255, 254, 250), outline=(210, 200, 186), width=2 * SS)
         d.text((W * .5, py0 + H * .04), "ТЗ: женская интуиция", font=F(INTER_B, 17 * SS), fill=NAVY, anchor="mm")
         for i in range(5):
-            y = py0 + H * (.085 + i * .035)
+            y = py0 + H * (.075 + i * .025)
             d.line([(px0 + W * .06, y), (W * .77, y)], fill=(236, 230, 220), width=3 * SS)
-        sparkle(d, W * .5, py0 + H * .16, W * .06, GOLD)
+        sparkle(d, W * .5, py0 + H * .11, W * .05, GOLD)
     elif sid == "7.4":
-        chip(d, W * .5, H * .4, "ЭКСПОРТ ▸", 24, NAVY, GOLD, anchor="mt", pad=16)
+        chip(d, W * .5, H * .28, "ЭКСПОРТ ▸", 24, NAVY, GOLD, anchor="mt", pad=16)
     elif sid == "8.4":
-        bx, by = W * .5, H * .27
-        star(d, bx, by, W * .22, GOLD, points=12, inner=.82)
-        d.ellipse([bx - W * .16, by - W * .16, bx + W * .16, by + W * .16], fill=CREAM)
+        bx, by = W * .5, H * .23
+        star(d, bx, by, W * .19, GOLD, points=12, inner=.82)
+        d.ellipse([bx - W * .14, by - W * .14, bx + W * .14, by + W * .14], fill=CREAM)
         d.text((bx, by - H * .015), "ГЛАВНЫЙ", font=F(INTER_B, 15 * SS), fill=NAVY, anchor="mm")
         d.text((bx, by + H * .02), "МОНТАЖЁР", font=F(INTER_B, 15 * SS), fill=NAVY, anchor="mm")
     elif "AI-РЕЖИССЁР" in g:
         for i, t in enumerate(g.split(" · ")):
-            chip(d, W * (.42 + (i - 1) * .1), H * (.15 + i * .1), t, 18, NAVY, GOLD, anchor="mt", pad=11)
-    elif sid in ("4.3", "4.4", "4.5"):
+            chip(d, W * (.42 + (i - 1) * .1), H * (.12 + i * .08), t, 18, NAVY, GOLD, anchor="mt", pad=11)
+    elif sid in ("4.3", "4.4", "4.5", "5.1"):
         chip(d, W * .05, H * .115, g, 17, GOLD, (10, 14, 26, 210), outline=GOLD, pad=9)
     elif sid == "4.6":
         chip(d, W * .5, H * .27, g, 18, GOLD, (10, 14, 26, 230), outline=GOLD, anchor="mt", pad=10)
     elif "1×" in g:
         for i, lab in enumerate(["1×", "2×", "✦"]):
-            gx, gy, r = W * (.2 + i * .3), H * .27, W * .13
+            gx, gy, r = W * (.2 + i * .3), H * .22, W * .12
             d.ellipse([gx - r, gy - r, gx + r, gy + r], fill=NAVY)
             d.arc([gx - r * .85, gy - r * .85, gx + r * .85, gy + r * .85], 150, 390, fill=GOLD, width=5 * SS)
             ang = math.radians(150 + [50, 150, 240][i])
@@ -660,9 +668,9 @@ def gfx_overlay(img, shot):
     elif "А · О" in g:
         for i, t in enumerate(g.split(" · ")):
             x = W * (.08 + i * .215)
-            d.rounded_rectangle([x, H * .14, x + W * .18, H * .32], 8 * SS, fill=(255, 254, 250), outline=NAVY, width=3 * SS)
-            d.text((x + W * .09, H * .19), t, font=F(INTER_B, 30 * SS), fill=NAVY, anchor="mm")
-            mx, my = x + W * .09, H * .27
+            d.rounded_rectangle([x, H * .11, x + W * .18, H * .25], 8 * SS, fill=(255, 254, 250), outline=NAVY, width=3 * SS)
+            d.text((x + W * .09, H * .15), t, font=F(INTER_B, 28 * SS), fill=NAVY, anchor="mm")
+            mx, my = x + W * .09, H * .21
             if t == "А":
                 d.chord([mx - 14 * SS, my - 7 * SS, mx + 14 * SS, my + 16 * SS], 0, 180, fill=ESPRESSO)
             elif t == "О":
@@ -675,7 +683,7 @@ def gfx_overlay(img, shot):
         items = [s.strip() for s in g.split("✓") if s.strip()]
         for i, t in enumerate(items):
             col, row = i % 2, i // 2
-            chip(d, W * (.08 + col * .46), H * (.13 + row * .075), "✓ " + t, 17, NAVY, CREAM2 if i < 6 else GOLD, outline=CARAMEL, pad=9)
+            chip(d, W * (.08 + col * .46), H * (.12 + row * .062), "✓ " + t, 17, NAVY, CREAM2 if i < 6 else GOLD, outline=CARAMEL, pad=9)
     else:
         chip(d, W * .5, H * .12, g, 16, NAVY, GOLD, anchor="mt")
 
@@ -706,19 +714,44 @@ def hud_insert(img, g):
 def split_screen(img, shot):
     d = ImageDraw.Draw(img)
     d.line([(0, H / 2), (W, H / 2)], fill=GOLD, width=5 * SS)
-    for i, (c, y) in enumerate([(CARAMEL, H * .43), (ORANGE, H * .575)]):
-        x0 = W * .08
-        d.rounded_rectangle([x0 - 8 * SS, y - 22 * SS, W * .92 + 8 * SS, y + 22 * SS], 10 * SS, fill=(255, 255, 255, 225))
-        for k in range(0, int(W * .84), 5 * SS):
-            a = abs(math.sin(k * .03 + i) * math.sin(k * .011)) * 17 * SS + 2 * SS
+    for i, (c, y) in enumerate([(CARAMEL, H * .41), (ORANGE, H * .585)]):
+        x0 = W * .1
+        d.rounded_rectangle([x0 - 8 * SS, y - 15 * SS, W * .9 + 8 * SS, y + 15 * SS], 10 * SS, fill=(255, 255, 255, 225))
+        for k in range(0, int(W * .8), 5 * SS):
+            a = abs(math.sin(k * .03 + i) * math.sin(k * .011)) * 12 * SS + 2 * SS
             d.line([(x0 + k, y - a), (x0 + k, y + a)], fill=c, width=3 * SS)
-    chip(d, W * .5, H * .5 - 15 * SS, shot["gfx"], 14, NAVY, GOLD, anchor="mt")
+
+
+CAP_BOTTOM = .78   # caption block ends above the bottom ~20% interface zone
+SPK = {"A": CARAMEL, "C": ORANGE}
+
+
+def caption(img, line, mid=False):
+    """First phrase of the line as a burned-in caption; the word being spoken is gold."""
+    who, text = line
+    rows = wrap(chunks(text)[0])
+    f = F(INTER_B, 17 * SS)
+    d = ImageDraw.Draw(img)
+    lh = 25 * SS
+    widths = [d.textlength(r, font=f) for r in rows]
+    bw = max(widths) + 26 * SS
+    bh = lh * len(rows) + 14 * SS
+    y1 = H * .5 + bh / 2 if mid else H * CAP_BOTTOM
+    y0 = y1 - bh
+    x0 = W / 2 - bw / 2
+    d.rounded_rectangle([x0, y0, x0 + bw, y1], 10 * SS, fill=(14, 20, 36, 215))
+    d.rounded_rectangle([x0, y0, x0 + 5 * SS, y1], 3 * SS, fill=SPK[who])
+    first = True
+    for i, (r, w) in enumerate(zip(rows, widths)):
+        x = W / 2 - w / 2
+        y = y0 + 7 * SS + i * lh
+        for word in r.split(" "):
+            d.text((x, y), word, font=f, fill=GOLD if first else (250, 244, 234))
+            x += d.textlength(word + " ", font=f)
+            first = False
 
 
 # vertical re-staging: single subjects centred; two-shots = Alina in depth left, Claude foreground right
-# ----------------------------------------------------------------- frame
-# vertical re-staging: single subjects centred; two-shots = Alina in depth left, Claude foreground right
-LOW = {"1.6", "3.4", "5.5", "6.3", "7.2", "7.4", "8.4", "3.7"}
 
 
 def render_shot(shot, dur):
@@ -742,9 +775,11 @@ def render_shot(shot, dur):
         csize = "MS" if sid == "3.7" else "CU"
     if sid == "4.6":
         csize = "MS"
-    dy = .16 if sid in LOW else 0
+    dy = 0
+    if sid in ("5.5", "6.3"):
+        dy = .04
     if sid == "3.7":
-        dy = .14
+        dy = 0
     two = len(subj) > 1 and not split
     xs = {}
     for (who, x, a, b) in subj:
@@ -758,7 +793,7 @@ def render_shot(shot, dur):
             xs[who] = .5
     for (who, x, a, b) in subj:
         if who == "A":
-            ady = -.28 if split else dy
+            ady = -.3 if split else dy
             draw_alina(img, xs[who] * W, "OTS" if b == "back" else csize, a, b, speaking=(speaker == "A"), dy=ady)
             if split:  # keep Alina in the top half
                 img.paste(bg_panel().crop((0, H // 2, W, H)), (0, H // 2))
@@ -783,5 +818,7 @@ def render_shot(shot, dur):
         split_screen(img, shot)
     elif subj or bg != "gfx":
         gfx_overlay(img, shot)
+    if shot.get("line"):
+        caption(img, shot["line"], mid=split)
     badge(img, sid, size, dur)
     return img.convert("RGB").resize((W // SS, H // SS), Image.LANCZOS)

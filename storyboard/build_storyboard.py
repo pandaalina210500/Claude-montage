@@ -11,7 +11,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from shots import SCENES, shot_duration  # noqa: E402
+from shots import SCENES, EPISODES, shot_duration  # noqa: E402
+from subtitles import srt  # noqa: E402
 from draw import render_shot  # noqa: E402
 
 FR = os.path.join(HERE, "frames")
@@ -83,6 +84,14 @@ DIRECTION = dict(
         "Диалоги не перекрываются: одна реплика — один голос.",
         "Первые 2 секунды — крючок для ленты: сразу крупный Claude, который «включается», без долгой темноты.",
     ],
+    subs=[
+        "Русские субтитры вшиты в видео, по фразам: до 2 строк, до ~28 знаков в строке.",
+        "Inter Bold, кремовый текст на полупрозрачной navy-плашке; полоска слева — цвет говорящего: карамель у Алины, оранжевый у Claude.",
+        "Слово, которое сейчас звучит, подсвечивается золотым — по таймингу слов из записи голосов.",
+        "Плашка стоит над нижним интерфейсом (низ на 78% высоты кадра) и не закрывает рот говорящего; в сплит-скрине — на линии раздела.",
+        "Панчлайн появляется в момент, когда его произносят, не раньше: субтитры не выдают шутку.",
+        "Черновые SRT для обеих частей уже собраны по раскадровке; точный тайминг — после записи голосов.",
+    ],
     lipsync=[
         "Сначала записываем голоса, потом анимируем: рот следует за готовой фонограммой.",
         "Claude: виземы из Фазы 1 (М-Б-П, А, О, У, И, Э, Ф-В, Л-Д-Т-Н-С, Ш-Ж-Щ-Ч) расставляются по фонемам озвучки.",
@@ -116,25 +125,32 @@ def fname(sid):
 
 
 # ------------------------------------------------------------------ render frames
-t = 0.0
-rows = []
-for sc in SCENES:
-    sc["start"] = t
-    for s in sc["shots"]:
-        d = shot_duration(s)
-        s["_dur"], s["_tc"], s["_tool"] = d, t, tool_of(s)
-        im = render_shot(s, d)
-        buf = io.BytesIO()
-        im.save(buf, "JPEG", quality=86, optimize=True)
-        open(os.path.join(FR, fname(s["id"])), "wb").write(buf.getvalue())
-        s["_b64"] = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
-        t += d
-    sc["dur"] = t - sc["start"]
-TOTAL = t
-P1 = sum(sc["dur"] for sc in SCENES if sc["n"] <= 4)
+EP_OF = {n: ep for ep in EPISODES for n in ep["scenes"]}
+for ep in EPISODES:
+    t = 0.0
+    ep["shots"] = []
+    for sc in SCENES:
+        if sc["n"] not in ep["scenes"]:
+            continue
+        sc["start"] = t
+        for s in sc["shots"]:
+            d = shot_duration(s)
+            s["_dur"], s["_tc"], s["_ep_tc"], s["_tool"] = d, t, t, tool_of(s)
+            im = render_shot(s, d)
+            buf = io.BytesIO()
+            im.save(buf, "JPEG", quality=86, optimize=True)
+            open(os.path.join(FR, fname(s["id"])), "wb").write(buf.getvalue())
+            s["_b64"] = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+            ep["shots"].append(s)
+            t += d
+        sc["dur"] = t - sc["start"]
+    ep["dur"] = t
+    os.makedirs(os.path.join(HERE, "subtitles"), exist_ok=True)
+    open(os.path.join(HERE, "subtitles", f"part{ep['n']}.srt"), "w", encoding="utf-8").write(srt(ep["shots"]))
+TOTAL = sum(ep["dur"] for ep in EPISODES)
 NSHOTS = sum(len(sc["shots"]) for sc in SCENES)
 COUNT = {k: sum(1 for sc in SCENES for s in sc["shots"] if s["_tool"] == k) for k in TOOL}
-print(f"{NSHOTS} shots, {TOTAL:.1f}s ({tc(TOTAL)})", COUNT)
+print(f"{NSHOTS} shots, {TOTAL:.1f}s ({tc(TOTAL)})", [tc(ep["dur"]) for ep in EPISODES], COUNT)
 
 E = html.escape
 
@@ -168,6 +184,14 @@ def shot_card(s):
 
 scene_html = []
 for sc in SCENES:
+    ep = EP_OF[sc["n"]]
+    if sc["n"] == ep["scenes"][0]:
+        nsh = len(ep["shots"])
+        scene_html.append(f"""<section class="ep" id="ep{ep['n']}">
+  <div class="eph"><h2>{E(ep['title'])} <small>из {len(EPISODES)}</small></h2>
+    <span>сцены {ep['scenes'][0]}–{ep['scenes'][-1]} · ≈ {tc(ep['dur'])} · {nsh} планов · субтитры: <code>storyboard/subtitles/part{ep['n']}.srt</code></span></div>
+  <p><b>Начало:</b> {E(ep['hook'])}<br><b>Конец:</b> {E(ep['ending'])}</p>
+</section>""")
     cards = "\n".join(shot_card(s) for s in sc["shots"])
     scene_html.append(f"""<section class="scene" id="s{sc['n']}">
   <div class="sh"><h2><span class="n">{sc['n']}</span>{E(sc['title'])}</h2>
@@ -180,7 +204,8 @@ cs = "".join(f'<div class="cs"><div style="background:linear-gradient(135deg,{a}
              for n, a, b, t_ in DIRECTION["color_script"])
 arc = "".join(f"<li><b>{n} · {E(a)}</b> — {E(b)}</li>" for n, a, b in DIRECTION["arc"])
 toolrows = "".join(f"<tr><td><span class='tag t{k}'>{TOOL[k][0]}</span></td><td>{COUNT[k]}</td><td>{E(TOOL[k][1])}</td></tr>" for k in TOOL)
-nav = "".join(f'<a href="#s{sc["n"]}">{sc["n"]} · {E(sc["title"])}</a>' for sc in SCENES)
+nav = "".join((f'<a class="epn" href="#ep{EP_OF[sc["n"]]["n"]}">{E(EP_OF[sc["n"]]["title"])}</a>' if sc["n"] == EP_OF[sc["n"]]["scenes"][0] else "")
+              + f'<a href="#s{sc["n"]}">{sc["n"]} · {E(sc["title"])}</a>' for sc in SCENES)
 
 HTML = f"""<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -233,6 +258,12 @@ h3 {{ font-size:18px; margin:0 0 8px; color:var(--navy); }}
 table {{ border-collapse:collapse; width:100%; font-size:14px; }}
 td,th {{ border-bottom:1px solid var(--line); padding:8px; text-align:left; vertical-align:top; }}
 th {{ color:var(--navy); }}
+.ep {{ margin-top:72px; background:var(--navy); color:#FBF1E3; border-radius:18px; padding:22px 26px; }}
+.ep h2 {{ color:#FBF1E3; }} .ep h2 small {{ color:#F2B65A; font-size:16px; margin-left:8px; }}
+.eph {{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }}
+.eph span {{ color:#D9CFC2; font-size:14px; }} .eph a {{ color:#F2B65A; }}
+.ep p {{ margin:10px 0 0; color:#E8DFD3; font-size:15px; }}
+nav a.epn {{ background:var(--navy); color:#F2B65A; }}
 .legend {{ font-size:13px; color:var(--muted); margin-top:8px; }}
 .q li {{ margin:8px 0; }}
 footer {{ margin-top:60px; color:var(--muted); font-size:13px; }}
@@ -240,10 +271,10 @@ footer {{ margin-top:60px; color:var(--muted); font-size:13px; }}
 <header>
   <div class="kicker">Alina × Claude · Шаг 5 · Режиссёрский замысел и раскадровка</div>
   <h1>Раскадровка фильма</h1>
-  <p>Схемы кадров по всем сценам с вашими репликами без изменений: крупность и движение камеры, мизансцена, эмоция, графика, звук и переход.
+  <p>Вертикальный фильм из двух частей с русскими субтитрами. Схемы кадров по всем сценам с вашими репликами без изменений: крупность и движение камеры, мизансцена, эмоция, графика, субтитры, звук и переход.
   Эскизы схематичные, финальная картинка будет в утверждённом 3D-стиле персонажей.</p>
   <div class="chips"><span class="chip">{len(SCENES)} сцен (пролог + 8)</span><span class="chip">{NSHOTS} планов</span>
-  <span class="chip">≈ {tc(TOTAL)} хронометраж</span><span class="chip">9:16 · 1080×1920 · 24 fps</span><span class="chip">Reels · TikTok · Shorts</span><span class="chip">язык: русский</span>
+  <span class="chip">2 части: ≈ {tc(EPISODES[0]['dur'])} + {tc(EPISODES[1]['dur'])}</span><span class="chip">русские субтитры</span><span class="chip">9:16 · 1080×1920 · 24 fps</span><span class="chip">Reels · TikTok · Shorts</span><span class="chip">язык: русский</span>
   <span class="chip wait">ждёт вашего утверждения</span></div>
 </header>
 <nav><a href="#idea">Замысел</a><a href="#prod">Производство</a>{nav}<a href="#q">Вопросы</a></nav>
@@ -260,13 +291,14 @@ footer {{ margin-top:60px; color:var(--muted); font-size:13px; }}
     <div class="card"><h3>Музыка и звук</h3><ul>{li(DIRECTION['sound'])}</ul></div>
     <div class="card"><h3>Монтаж</h3><ul>{li(DIRECTION['edit'])}</ul></div>
     <div class="card"><h3>Lip-sync</h3><ul>{li(DIRECTION['lipsync'])}</ul></div>
+    <div class="card" style="grid-column:1/-1"><h3>Субтитры</h3><ul>{li(DIRECTION['subs'])}</ul></div>
   </div>
 </section>
 <section id="prod">
   <h2>Как будем производить</h2>
   <div class="cards"><div class="card" style="grid-column:1/-1">
   <table><tr><th>Тип плана</th><th>Планов</th><th>Инструмент и статус</th></tr>{toolrows}</table>
-  <p class="legend">Порядок работ: озвучка → аниматик (эскизы + голоса, чтобы проверить ритм) → анимация планов → монтаж → музыка и звук → цветокоррекция → финальная проверка.
+  <p class="legend">Порядок работ: озвучка → разметка слов по времени (для lip-sync и субтитров) → аниматик (эскизы + голоса, чтобы проверить ритм) → анимация планов → монтаж обеих частей → музыка и звук → субтитры → цветокоррекция → финальная проверка.
   Хронометраж пока примерный, по длине реплик. Точный появится после записи голосов.</p></div></div>
 </section>
 {''.join(scene_html)}
@@ -275,12 +307,6 @@ footer {{ margin-top:60px; color:var(--muted); font-size:13px; }}
   <div class="cards"><div class="card" style="grid-column:1/-1"><ol class="q">
     <li><b>Утверждаете раскадровку?</b> Особенно гэги, которые я добавил к вашему сценарию: сдувающаяся кнопка «Шедевр за 5 минут», спидометры «быстро / быстрее / магия», документ «ТЗ: женская интуиция», падение Claude лицом на ноутбук, бейдж «Главный монтажёр».</li>
     <li><b>Пролог без слов (сцена 0, ~7 с) и финальный титр</b> оставляем?</li>
-    <li><b>Длительность.</b> Сейчас фильм ≈ {tc(TOTAL)}. YouTube Shorts принимает вертикальные видео до 3 минут, а Instagram не рекомендует новым зрителям Reels длиннее 3 минут. Варианты:
-      <br>а) <b>два эпизода</b>: часть 1 — сцены 0–4 (≈ {tc(P1)}), часть 2 — сцены 5–8 (≈ {tc(TOTAL - P1)}), на стыке хороший клиффхэнгер;
-      <br>б) <b>один фильм до 3:00</b>: сжимаем паузы и реакции, ускоряем подачу и сокращаем самые длинные реплики Claude (только с вашего согласия);
-      <br>в) <b>оставить {tc(TOTAL)}</b>: подходит для TikTok, но в Reels и Shorts будет хуже распространяться.</li>
-    <li><b>Субтитры на русском</b> прямо в кадре нужны? Многие смотрят ленту без звука. Если да, они пойдут в безопасной зоне над нижним интерфейсом.</li>
-
   </ol></div></div>
 </section>
 <footer>Сгенерировано скриптом storyboard/build_storyboard.py из storyboard/shots.py.</footer>
@@ -290,17 +316,21 @@ open(os.path.join(HERE, "storyboard.html"), "w", encoding="utf-8").write(HTML)
 
 # ------------------------------------------------------------------ markdown
 md = [f"# Alina × Claude — режиссёрский замысел и раскадровка\n",
-      f"**{len(SCENES)} сцен · {NSHOTS} планов · ≈ {tc(TOTAL)} · 9:16, 1080×1920, 24 fps · Reels / TikTok / Shorts · русский язык.** "
+      f"**2 части (≈ {tc(EPISODES[0]['dur'])} + {tc(EPISODES[1]['dur'])}) · {len(SCENES)} сцен · {NSHOTS} планов · русские субтитры · 9:16, 1080×1920, 24 fps · Reels / TikTok / Shorts · русский язык.** "
       "Удобнее смотреть доску `storyboard/storyboard.html`. Эскизы схематичные; хронометраж примерный, по длине реплик.\n",
       f"> {DIRECTION['logline']}\n"]
 for title, key in [("Тон", "tone"), ("Камера", "camera"), ("Свет и графика", "light"), ("Музыка и звук", "sound"),
-                   ("Монтаж", "edit"), ("Lip-sync", "lipsync")]:
+                   ("Монтаж", "edit"), ("Lip-sync", "lipsync"), ("Субтитры", "subs")]:
     md.append(f"## {title}\n" + "\n".join(f"- {x}" for x in DIRECTION[key]) + "\n")
 md.append("## Драматургия\n" + "\n".join(f"- **{n} · {a}** — {b}" for n, a, b in DIRECTION["arc"]) + "\n")
 md.append("## Цветовой сценарий\n" + "\n".join(f"- **{n}** — {t_} (`{a}` → `{b}`)" for n, a, b, t_ in DIRECTION["color_script"]) + "\n")
 md.append("## Производство\n| Тип плана | Планов | Инструмент |\n|---|---|---|\n" +
           "\n".join(f"| {TOOL[k][0]} | {COUNT[k]} | {TOOL[k][1]} |" for k in TOOL) + "\n")
 for sc in SCENES:
+    ep = EP_OF[sc["n"]]
+    if sc["n"] == ep["scenes"][0]:
+        md.append(f"# {ep['title']} из {len(EPISODES)} · сцены {ep['scenes'][0]}–{ep['scenes'][-1]} · ≈ {tc(ep['dur'])}\n")
+        md.append(f"*Начало:* {ep['hook']}  \n*Конец:* {ep['ending']}  \n*Субтитры:* [`subtitles/part{ep['n']}.srt`](subtitles/part{ep['n']}.srt)\n")
     md.append(f"## Сцена {sc['n']} · {sc['title']}  ({tc(sc['start'])}–{tc(sc['start'] + sc['dur'])})\n")
     md.append(f"*Задача:* {sc['goal']}  \n*Свет и цвет:* {sc['mood']}  \n*Музыка:* {sc['music']}\n")
     md.append("| Кадр | План · камера | Реплика / действие | Звук · переход | с |\n|---|---|---|---|---|")
