@@ -396,7 +396,7 @@ def draw_alina(img, cx, size, expr, pose, speaking=False):
         return draw_alina_back(img, cx, cy, hh)
     lay = new_layer()
     d = ImageDraw.Draw(lay)
-    fw = .82 * hh
+    fw = .78 * hh
     # back hair mass + long hair
     d.ellipse([cx - .62 * hh, cy - .64 * hh, cx + .62 * hh, cy + .55 * hh], fill=HAIR_D)
     for s in (-1, 1):

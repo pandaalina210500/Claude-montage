@@ -76,10 +76,10 @@ footer {{ margin-top:70px; color:var(--muted); font-size:13px; }}
 <header>
   <div class="kicker">Alina × Claude — My AI Creative Team · анимационный диалоговый фильм</div>
   <h1>Фаза 1 · Дизайн персонажей<br>утверждён</h1>
-  <p>Ваши 2D-листы переведены в премиальный 3D-стиль. Дизайн утверждён с одной правкой: лицо Алины сделано круглее.
+  <p>Ваши 2D-листы переведены в премиальный 3D-стиль. Дизайн утверждён, лицо Алины без изменений.
   Ниже — «якорные» образы, разворот и эмоции Claude, спецификации и правила консистентности.</p>
   <div class="chips">
-    <span class="chip ok">✓ Алина — 3D-якорь v2 (лицо круглее)</span><span class="chip ok">✓ Claude — утверждён: оранжевый куб, наушники всегда, мужской голос</span>
+    <span class="chip ok">✓ Алина — 3D-якорь утверждён без изменений</span><span class="chip ok">✓ Claude — утверждён: оранжевый куб, наушники всегда, мужской голос</span>
     <span class="chip ok">✓ Claude — разворот, 8 эмоций, 9 визем (3D-модель)</span>
     <span class="chip wait">◷ Алина — разворот и эмоции: ждут доступа к генерации изображений</span>
     <span class="chip wait">◷ Общий кадр «Алина + Claude»: готов к запуску</span>
@@ -92,7 +92,7 @@ footer {{ margin-top:70px; color:var(--muted); font-size:13px; }}
   <p class="lead">Задача — сохранить узнаваемость из вашего листа (стрелки, родинки, волосы, клетчатая рубашка) и перевести образ в 3D уровня анимационного фильма.</p>
   <div class="row r2">
     <figure><img src="{img('references/crops/alina_face.png', 900)}"><figcaption><b>Было:</b> ваш 2D-референс</figcaption></figure>
-    <figure><img src="{img('characters/alina/01_hero_3d.jpg', 1400)}"><figcaption><span class="tag ai">AI-рендер · Nano Banana 3</span><b>Стало:</b> 3D-якорь Алины v2 — щёки и линия челюсти круглее, как в вашем 2D-листе</figcaption></figure>
+    <figure><img src="{img('characters/alina/01_hero_3d.jpg', 1400)}"><figcaption><span class="tag ai">AI-рендер · Nano Banana 3</span><b>Стало:</b> 3D-якорь Алины — главный образ для всех кадров</figcaption></figure>
   </div>
   <div class="specs">
     <div class="card"><h3>Внешность</h3><ul>
@@ -182,7 +182,7 @@ footer {{ margin-top:70px; color:var(--muted); font-size:13px; }}
 <section id="approve">
   <h2>Ваши решения</h2>
   <div class="card q"><ol>
-    <li><b>Алина:</b> лицо чуть круглее — сделано (v2 выше; прежняя версия сохранена как <code>01_hero_3d_v1_narrow.jpg</code>).</li>
+    <li><b>Алина:</b> лицо оставляем как в 3D-портрете, без изменений.</li>
     <li><b>Claude:</b> остаётся премиальный оранжевый куб.</li>
     <li><b>Детали:</b> наушники всегда на голове; голос Claude — мужской.</li>
     <li><b>Озвучка:</b> если кредитов ElevenLabs не хватает — используем другие сервисы синтеза речи.</li>
