@@ -3,6 +3,7 @@ W_='/tmp/claude-0/s/799893087718/scratchpad/work/'
 sys.path.insert(0,W_+'anim'); sys.path.insert(0,W_+'ls'); sys.path.insert(0,W_+'tl')
 import mouthanim as M, lstrack as LT, lsshot as LS, edl
 OW,OH=1080,1920
+NOLS=os.environ.get('NO_LIPSYNC')=='1'   # 1 = no mouth animation; open-mouth shots get a still (frozen) mouth
 CI=json.load(open(W_+'clipinfo.json'))
 GEO=json.load(open(W_+'ls/closed_geo.json'))
 GEO['B'].update(L=[167.5,233.5],R=[207,219.5],sag=3.0)
@@ -112,6 +113,7 @@ class LipShot:
             cv2.ellipse(m,(int(cc[0]+edx*Wm),int(cc[1]+0.25*g0)),(int(ew*Wm),int(0.42*Wm+g0+self.lip_h*sc*k)),ang,0,360,1.0,-1)
             m=cv2.GaussianBlur(m,(0,0),max(2,0.12*Wm))[...,None]
             img=(img.astype(np.float32)*(1-m)+warped.astype(np.float32)*m).astype(np.uint8)
+            if NOLS: return img
         return M.render(img,Lo,Ro,sag*k,g0,self.lip_h*sc*k,self.chin*sc*k,g,self.r[n])
 # ---------- grading ----------
 _vig=None
@@ -132,7 +134,7 @@ def shot_frame(sh,t,lip):
 def main(out,t_from=0,t_to=edl.END,only=None,step=1,pngdir=None):
     shots=edl.SHOTS; lips={}
     for idx,sh in enumerate(shots):
-        if sh['ls'] and (only is None or idx in only):
+        if sh['ls'] and (only is None or idx in only) and (not NOLS or sh['ls']['geo'] in OPEN):
             t=time.time(); lips[idx]=LipShot(sh); print('lip',sh['name'],round(time.time()-t,1),'s',flush=True)
     pipe=None
     if out:
