@@ -1,0 +1,47 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Bottom,Inter SemiBold,60,&H00E8F6FF,&H000000FF,&H00101830,&H96000000,0,0,0,0,100,100,0.5,0,1,4,2.5,2,70,70,118,204
+Style: Top,Inter SemiBold,60,&H00E8F6FF,&H000000FF,&H00101830,&H96000000,0,0,0,0,100,100,0.5,0,1,4,2.5,8,70,70,190,204
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.13,0:00:03.69,Bottom,narrator,0,0,0,,{\fad(120,150)}Қазақтың әр шаңырағында кешкі\Nдастарханның өз жылуы бар.
+Dialogue: 0,0:00:03.73,0:00:07.56,Bottom,narrator,0,0,0,,{\fad(120,150)}Ал сол берекенің бастауы —\Nақ көңіл мен дәмді тағамда…
+Dialogue: 0,0:00:07.75,0:00:11.83,Bottom,daughter,0,0,0,,{\fad(120,150)}Бүгін отбасымды үйдің дәмді\Nсамсасымен қуантқым келді.
+Dialogue: 0,0:00:11.87,0:00:15.96,Bottom,daughter,0,0,0,,{\fad(120,150)}AL-BADR-дың дайын қамыры мен\Nфаршы жұмысымды жеңілдетеді!
+Dialogue: 0,0:00:16.00,0:00:18.41,Bottom,narrator,0,0,0,,{\fad(120,150)}AL-BADR қамыры мен\Nфаршы — үй жағдайында
+Dialogue: 0,0:00:18.45,0:00:20.94,Bottom,narrator,0,0,0,,{\fad(120,150)}дәмді самса дайындауға\Nтамаша таңдау.
+Dialogue: 0,0:00:21.20,0:00:24.47,Bottom,mother,0,0,0,,{\fad(120,150)}Ой, келінім, қандай керемет иіс!
+Dialogue: 0,0:00:24.53,0:00:26.03,Bottom,mother,0,0,0,,{\fad(120,150)}Не дайындап жатырсың?
+Dialogue: 0,0:00:26.10,0:00:29.61,Bottom,daughter,0,0,0,,{\fad(120,150)}Апа, AL-BADR-дың қамыры мен\Nфаршынан самса пісірдім.
+Dialogue: 0,0:00:29.65,0:00:31.02,Bottom,daughter,0,0,0,,{\fad(120,150)}Дәмін көріңізші!
+Dialogue: 0,0:00:31.08,0:00:32.18,Bottom,mother,0,0,0,,{\fad(120,150)}Бәрекелді, қызым!
+Dialogue: 0,0:00:32.22,0:00:34.30,Bottom,mother,0,0,0,,{\fad(120,150)}Қолыңнан бәрі келеді ғой!
+Dialogue: 0,0:00:34.40,0:00:36.47,Bottom,daughter,0,0,0,,{\fad(120,150)}Ал дастарханға NAVI-дің қытырлақ
+Dialogue: 0,0:00:36.51,0:00:38.41,Bottom,daughter,0,0,0,,{\fad(120,150)}корнишондарын да\Nдайындап қояйын.
+Dialogue: 0,0:00:38.45,0:00:42.04,Bottom,narrator,0,0,0,,{\fad(120,150)}NAVI корнишондары —\Nдастарханға ерекше дәм қосады.
+Dialogue: 0,0:00:42.44,0:00:45.78,Bottom,daughter,0,0,0,,{\fad(120,150)}Шайға NAVI-дің шиеден\Nжасалған вареньесі де дайын!
+Dialogue: 0,0:00:45.95,0:00:47.36,Bottom,daughter,0,0,0,,{\fad(120,150)}Мынаны да құйып қояйын.
+Dialogue: 0,0:00:47.40,0:00:49.26,Bottom,daughter,0,0,0,,{\fad(120,150)}Балалар жақсы көреді!
+Dialogue: 0,0:00:49.30,0:00:52.18,Bottom,narrator,0,0,0,,{\fad(120,150)}Жеміс-жидек дәміне\Nтолы VIT-VIT компоттары
+Dialogue: 0,0:00:52.22,0:00:54.84,Bottom,narrator,0,0,0,,{\fad(120,150)}отбасылық дастарханның\Nсәнін келтіреді.
+Dialogue: 0,0:00:55.00,0:00:56.45,Bottom,daughter,0,0,0,,{\fad(120,150)}Енді шайымызды демдейік.
+Dialogue: 0,0:00:56.49,0:00:59.81,Bottom,daughter,0,0,0,,{\fad(120,150)}ELEGANT Кения шайының\Nхош иісі ерекше!
+Dialogue: 0,0:00:59.85,0:01:01.29,Bottom,narrator,0,0,0,,{\fad(120,150)}ELEGANT Кения шайы —
+Dialogue: 0,0:01:01.33,0:01:04.05,Bottom,narrator,0,0,0,,{\fad(120,150)}кешкі әңгімеге жарасқан\Nерекше үйлесім.
+Dialogue: 0,0:01:04.27,0:01:08.01,Bottom,mother,0,0,0,,{\fad(120,150)}Қане, бәріміз бірге шай\Nішіп, әңгімелесейік!
+Dialogue: 0,0:01:08.05,0:01:09.53,Bottom,grandfather,0,0,0,,{\fad(120,150)}Бәрекелді, келін!
+Dialogue: 0,0:01:09.57,0:01:12.18,Bottom,grandfather,0,0,0,,{\fad(120,150)}Самсаңның иісі\Nмұрын жарады екен!
+Dialogue: 0,0:01:12.42,0:01:14.57,Bottom,husband,0,0,0,,{\fad(120,150)}Бүгінгі дастархан\Nерекше болыпты!
+Dialogue: 0,0:01:14.81,0:01:17.26,Bottom,son,0,0,0,,{\fad(120,150)}Анашым, маған тағы самса берші!
+Dialogue: 0,0:01:17.30,0:01:20.65,Bottom,narrator,0,0,0,,{\fad(120,150)}Өйткені дастарханның берекесі —\Nотбасының бірлігінде,
+Dialogue: 0,0:01:20.84,0:01:22.63,Top,narrator,0,0,0,,{\fad(120,150)}ал әр дәмнің өз орны бар.
+Dialogue: 0,0:01:22.83,0:01:25.51,Top,narrator,0,0,0,,{\fad(120,150)}Дәмді дастархан —\Nсапалы өнімнен басталады!
+Dialogue: 0,0:01:25.55,0:01:28.80,Top,narrator,0,0,0,,{\fad(120,150)}RIZYQ SAUDA — әр үйге\Nбереке жеткізеді!

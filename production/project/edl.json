@@ -1,0 +1,757 @@
+{
+ "fps": 30,
+ "resolution": [
+  1080,
+  1920
+ ],
+ "duration": 90.6,
+ "line_starts": {
+  "N01": 0.15,
+  "D01": 7.8,
+  "N02": 16.05,
+  "M01": 21.2,
+  "D06": 26.1,
+  "M02": 31.1,
+  "D02": 34.45,
+  "N03": 38.5,
+  "D03": 42.3,
+  "D04": 46.0,
+  "N04": 49.35,
+  "D05": 55.05,
+  "N05": 59.9,
+  "M03": 64.25,
+  "G01": 68.1,
+  "H01": 72.4,
+  "S01": 74.8,
+  "N06": 77.3,
+  "N07": 82.85
+ },
+ "shots": [
+  {
+   "shot": "01",
+   "description": "hook: hot samsa tray + steam",
+   "timeline_in": 0.0,
+   "timeline_out": 2.4,
+   "clip": "F",
+   "clip_file": "afa15a2c-2XnIG.mp4",
+   "source_in": 3.85,
+   "source_out": 5.65,
+   "speed": 0.75,
+   "crop_start": [
+    176,
+    560,
+    330
+   ],
+   "crop_end": [
+    176,
+    556,
+    300
+   ],
+   "dissolve_in": 0,
+   "lipsync": null
+  },
+  {
+   "shot": "02",
+   "description": "DIL daydreams of samsa",
+   "timeline_in": 2.4,
+   "timeline_out": 7.6,
+   "clip": "A",
+   "clip_file": "18484f76-YkCmv.mp4",
+   "source_in": 0.55,
+   "source_out": 5.75,
+   "speed": 1.0,
+   "crop_start": [
+    192,
+    368,
+    682.7
+   ],
+   "crop_end": [
+    192,
+    360,
+    640
+   ],
+   "dissolve_in": 0.5,
+   "lipsync": null
+  },
+  {
+   "shot": "03",
+   "description": "DIL presents AL-BADR (D01a)",
+   "timeline_in": 7.6,
+   "timeline_out": 11.6,
+   "clip": "B",
+   "clip_file": "f70b6976-EKkyG.mp4",
+   "source_in": 0.0,
+   "source_out": 4.0,
+   "speed": 1.0,
+   "crop_start": [
+    192,
+    368,
+    682.7
+   ],
+   "crop_end": [
+    196,
+    352,
+    630
+   ],
+   "dissolve_in": 0,
+   "lipsync": {
+    "line": "D01",
+    "speaker_geometry": "B"
+   }
+  },
+  {
+   "shot": "04",
+   "description": "DIL mixes mince (D01b)",
+   "timeline_in": 11.6,
+   "timeline_out": 15.75,
+   "clip": "C",
+   "clip_file": "25449145-hB4L9.mp4",
+   "source_in": 0.0,
+   "source_out": 4.15,
+   "speed": 1.0,
+   "crop_start": [
+    192,
+    368,
+    682.7
+   ],
+   "crop_end": [
+    198,
+    340,
+    620
+   ],
+   "dissolve_in": 0,
+   "lipsync": {
+    "line": "D01",
+    "speaker_geometry": "C"
+   }
+  },
+  {
+   "shot": "05",
+   "description": "forming samsa",
+   "timeline_in": 15.75,
+   "timeline_out": 17.95,
+   "clip": "D",
+   "clip_file": "5d579f52-8cF7D.mp4",
+   "source_in": 0.0,
+   "source_out": 2.2,
+   "speed": 1.0,
+   "crop_start": [
+    192,
+    368,
+    682.7
+   ],
+   "crop_end": [
+    192,
+    360,
+    650
+   ],
+   "dissolve_in": 0,
+   "lipsync": null
+  },
+  {
+   "shot": "06",
+   "description": "hands CU (label cropped)",
+   "timeline_in": 17.95,
+   "timeline_out": 19.35,
+   "clip": "D",
+   "clip_file": "5d579f52-8cF7D.mp4",
+   "source_in": 2.9,
+   "source_out": 4.3,
+   "speed": 1.0,
+   "crop_start": [
+    192,
+    456,
+    560
+   ],
+   "crop_end": [
+    192,
+    456,
+    540
+   ],
+   "dissolve_in": 0,
+   "lipsync": null
+  },
+  {
+   "shot": "07",
+   "description": "tray into oven",
+   "timeline_in": 19.35,
+   "timeline_out": 21.15,
+   "clip": "E",
+   "clip_file": "db5e4acc-TpG5Y.mp4",
+   "source_in": 0.3,
+   "source_out": 2.1,
+   "speed": 1.0,
+   "crop_start": [
+    192,
+    368,
+    682.7
+   ],
+   "crop_end": [
+    192,
+    368,
+    682.7
+   ],
+   "dissolve_in": 0,
+   "lipsync": null
+  },
+  {
+   "shot": "08",
+   "description": "oven CU (M01 J-cut)",
+   "timeline_in": 21.15,
+   "timeline_out": 22.45,
+   "clip": "E",
+   "clip_file": "db5e4acc-TpG5Y.mp4",
+   "source_in": 3.7,
+   "source_out": 5.0,
+   "speed": 1.0,
+   "crop_start": [
+    192,
+    368,
+    682.7
+   ],
+   "crop_end": [
+    192,
+    380,
+    640
+   ],
+   "dissolve_in": 0,
+   "lipsync": null
+  },
+  {
+   "shot": "09",
+   "description": "MIL smells samsa (M01)",
+   "timeline_in": 22.45,
+   "timeline_out": 26.0,
+   "clip": "F",
+   "clip_file": "afa15a2c-2XnIG.mp4",
+   "source_in": 2.45,
+   "source_out": 4.25,
+   "speed": 0.507,
+   "crop_start": [
+    235,
+    330,
+    440
+   ],
+   "crop_end": [
+    235,
+    322,
+    400
+   ],
+   "dissolve_in": 0,
+   "lipsync": {
+    "line": "M01",
+    "speaker_geometry": "Fsniff"
+   }
+  },
+  {
+   "shot": "10",
+   "description": "DIL answers (D06)",
+   "timeline_in": 26.0,
+   "timeline_out": 28.4,
+   "clip": "F",
+   "clip_file": "afa15a2c-2XnIG.mp4",
+   "source_in": 2.6,
+   "source_out": 3.8,
+   "speed": 0.5,
+   "crop_start": [
+    112,
+    252,
+    400
+   ],
+   "crop_end": [
+    112,
+    250,
+    372
+   ],
+   "dissolve_in": 0,
+   "lipsync": {
+    "line": "D06",
+    "speaker_geometry": "Fdil2"
+   }
+  },
+  {
+   "shot": "11",
+   "description": "AL-BADR dough + mince insert",
+   "timeline_in": 28.4,
+   "timeline_out": 29.65,
+   "clip": "B",
+   "clip_file": "f70b6976-EKkyG.mp4",
+   "source_in": 4.75,
+   "source_out": 6.0,
+   "speed": 1.0,
+   "crop_start": [
+    192,
+    368,
+    682.7
+   ],
+   "crop_end": [
+    192,
+    368,
+    682.7
+   ],
+   "dissolve_in": 0,
+   "lipsync": null
+  },
+  {
+   "shot": "12",
+   "description": "samsa tray CU",
+   "timeline_in": 29.65,
+   "timeline_out": 31.0,
+   "clip": "F",
+   "clip_file": "afa15a2c-2XnIG.mp4",
+   "source_in": 6.6,
+   "source_out": 8.0,
+   "speed": 1.037,
+   "crop_start": [
+    190,
+    575,
+    320
+   ],
+   "crop_end": [
+    190,
+    575,
+    300
+   ],
+   "dissolve_in": 0,
+   "lipsync": null
+  },
+  {
+   "shot": "13",
+   "description": "MIL praises (M02)",
+   "timeline_in": 31.0,
+   "timeline_out": 34.3,
+   "clip": "F",
+   "clip_file": "afa15a2c-2XnIG.mp4",
+   "source_in": 6.0,
+   "source_out": 7.9,
+   "speed": 0.576,
+   "crop_start": [
+    255,
+    250,
+    400
+   ],
+   "crop_end": [
+    255,
+    254,
+    370
+   ],
+   "dissolve_in": 0,
+   "lipsync": {
+    "line": "M02",
+    "speaker_geometry": "Fmil_open"
+   }
+  },
+  {
+   "shot": "14",
+   "description": "DIL serves gherkins (D02)",
+   "timeline_in": 34.3,
+   "timeline_out": 38.4,
+   "clip": "G",
+   "clip_file": "865fba2d-ptL4v.mp4",
+   "source_in": 0.0,
+   "source_out": 2.95,
+   "speed": 0.72,
+   "crop_start": [
+    192,
+    368,
+    682.7
+   ],
+   "crop_end": [
+    192,
+    350,
+    630
+   ],
+   "dissolve_in": 0,
+   "lipsync": {
+    "line": "D02",
+    "speaker_geometry": "G"
+   }
+  },
+  {
+   "shot": "15",
+   "description": "NAVI gherkin jar CU",
+   "timeline_in": 38.4,
+   "timeline_out": 40.95,
+   "clip": "G",
+   "clip_file": "865fba2d-ptL4v.mp4",
+   "source_in": 3.0,
+   "source_out": 3.98,
+   "speed": 0.384,
+   "crop_start": [
+    192,
+    368,
+    682.7
+   ],
+   "crop_end": [
+    192,
+    372,
+    640
+   ],
+   "dissolve_in": 0,
+   "lipsync": null
+  },
+  {
+   "shot": "16",
+   "description": "gherkin into bowl",
+   "timeline_in": 40.95,
+   "timeline_out": 42.25,
+   "clip": "G",
+   "clip_file": "865fba2d-ptL4v.mp4",
+   "source_in": 4.0,
+   "source_out": 4.45,
+   "speed": 0.346,
+   "crop_start": [
+    233,
+    400,
+    535
+   ],
+   "crop_end": [
+    233,
+    400,
+    520
+   ],
+   "dissolve_in": 0,
+   "lipsync": null
+  },
+  {
+   "shot": "17",
+   "description": "NAVI cherry jam CU",
+   "timeline_in": 42.25,
+   "timeline_out": 43.45,
+   "clip": "G",
+   "clip_file": "865fba2d-ptL4v.mp4",
+   "source_in": 4.5,
+   "source_out": 5.25,
+   "speed": 0.625,
+   "crop_start": [
+    192,
+    368,
+    682.7
+   ],
+   "crop_end": [
+    192,
+    368,
+    682.7
+   ],
+   "dissolve_in": 0,
+   "lipsync": null
+  },
+  {
+   "shot": "18",
+   "description": "jam into glass bowl",
+   "timeline_in": 43.45,
+   "timeline_out": 45.9,
+   "clip": "G",
+   "clip_file": "865fba2d-ptL4v.mp4",
+   "source_in": 5.25,
+   "source_out": 6.45,
+   "speed": 0.49,
+   "crop_start": [
+    192,
+    368,
+    682.7
+   ],
+   "crop_end": [
+    192,
+    380,
+    650
+   ],
+   "dissolve_in": 0,
+   "lipsync": null
+  },
+  {
+   "shot": "19",
+   "description": "DIL pours compote (D04)",
+   "timeline_in": 45.9,
+   "timeline_out": 49.25,
+   "clip": "H",
+   "clip_file": "c029a913-TGgnM.mp4",
+   "source_in": 0.0,
+   "source_out": 3.35,
+   "speed": 1.0,
+   "crop_start": [
+    208,
+    368,
+    736
+   ],
+   "crop_end": [
+    208,
+    360,
+    690
+   ],
+   "dissolve_in": 0,
+   "lipsync": {
+    "line": "D04",
+    "speaker_geometry": "H"
+   }
+  },
+  {
+   "shot": "20",
+   "description": "VIT-VIT jar CU",
+   "timeline_in": 49.25,
+   "timeline_out": 52.35,
+   "clip": "H",
+   "clip_file": "c029a913-TGgnM.mp4",
+   "source_in": 3.5,
+   "source_out": 5.15,
+   "speed": 0.532,
+   "crop_start": [
+    208,
+    368,
+    736
+   ],
+   "crop_end": [
+    208,
+    368,
+    680
+   ],
+   "dissolve_in": 0,
+   "lipsync": null
+  },
+  {
+   "shot": "21",
+   "description": "compote served, MIL watches",
+   "timeline_in": 52.35,
+   "timeline_out": 54.95,
+   "clip": "H",
+   "clip_file": "c029a913-TGgnM.mp4",
+   "source_in": 5.3,
+   "source_out": 7.0,
+   "speed": 0.654,
+   "crop_start": [
+    208,
+    368,
+    736
+   ],
+   "crop_end": [
+    208,
+    368,
+    736
+   ],
+   "dissolve_in": 0,
+   "lipsync": null
+  },
+  {
+   "shot": "22",
+   "description": "DIL brews ELEGANT tea (D05)",
+   "timeline_in": 54.95,
+   "timeline_out": 58.1,
+   "clip": "I",
+   "clip_file": "917e91db-yVqCB.mp4",
+   "source_in": 0.0,
+   "source_out": 3.0,
+   "speed": 0.952,
+   "crop_start": [
+    175,
+    300,
+    470
+   ],
+   "crop_end": [
+    170,
+    295,
+    440
+   ],
+   "dissolve_in": 0,
+   "lipsync": {
+    "line": "D05",
+    "speaker_geometry": "I"
+   }
+  },
+  {
+   "shot": "23",
+   "description": "ELEGANT box CU",
+   "timeline_in": 58.1,
+   "timeline_out": 59.9,
+   "clip": "I",
+   "clip_file": "917e91db-yVqCB.mp4",
+   "source_in": 3.0,
+   "source_out": 4.5,
+   "speed": 0.833,
+   "crop_start": [
+    208,
+    368,
+    736
+   ],
+   "crop_end": [
+    208,
+    368,
+    736
+   ],
+   "dissolve_in": 0,
+   "lipsync": null
+  },
+  {
+   "shot": "24",
+   "description": "tea brewing amber + pouring",
+   "timeline_in": 59.9,
+   "timeline_out": 64.1,
+   "clip": "I",
+   "clip_file": "917e91db-yVqCB.mp4",
+   "source_in": 4.5,
+   "source_out": 8.0,
+   "speed": 0.833,
+   "crop_start": [
+    208,
+    368,
+    736
+   ],
+   "crop_end": [
+    208,
+    380,
+    660
+   ],
+   "dissolve_in": 0,
+   "lipsync": null
+  },
+  {
+   "shot": "25",
+   "description": "MIL invites to tea (M03)",
+   "timeline_in": 64.1,
+   "timeline_out": 67.95,
+   "clip": "G",
+   "clip_file": "865fba2d-ptL4v.mp4",
+   "source_in": 1.35,
+   "source_out": 2.95,
+   "speed": 0.416,
+   "crop_start": [
+    300,
+    240,
+    420
+   ],
+   "crop_end": [
+    300,
+    236,
+    390
+   ],
+   "dissolve_in": 0,
+   "lipsync": {
+    "line": "M03",
+    "speaker_geometry": "Gmil"
+   }
+  },
+  {
+   "shot": "26",
+   "description": "grandpa (G01)",
+   "timeline_in": 67.95,
+   "timeline_out": 72.35,
+   "clip": "J",
+   "clip_file": "1d7e8449-pYUs4.mp4",
+   "source_in": 0.4,
+   "source_out": 2.9,
+   "speed": 0.568,
+   "crop_start": [
+    298,
+    318,
+    420
+   ],
+   "crop_end": [
+    305,
+    312,
+    400
+   ],
+   "dissolve_in": 0.35,
+   "lipsync": {
+    "line": "G01",
+    "speaker_geometry": "Jgp"
+   }
+  },
+  {
+   "shot": "27",
+   "description": "husband (H01)",
+   "timeline_in": 72.35,
+   "timeline_out": 74.7,
+   "clip": "K",
+   "clip_file": "ebe45c40-sEpSh.mp4",
+   "source_in": 0.0,
+   "source_out": 1.1,
+   "speed": 0.468,
+   "crop_start": [
+    330,
+    175,
+    300
+   ],
+   "crop_end": [
+    332,
+    172,
+    280
+   ],
+   "dissolve_in": 0,
+   "lipsync": {
+    "line": "H01",
+    "speaker_geometry": "Khus"
+   }
+  },
+  {
+   "shot": "28",
+   "description": "son wants more samsa (S01)",
+   "timeline_in": 74.7,
+   "timeline_out": 77.2,
+   "clip": "J",
+   "clip_file": "1d7e8449-pYUs4.mp4",
+   "source_in": 3.95,
+   "source_out": 5.05,
+   "speed": 0.44,
+   "crop_start": [
+    300,
+    400,
+    390
+   ],
+   "crop_end": [
+    300,
+    396,
+    360
+   ],
+   "dissolve_in": 0,
+   "lipsync": {
+    "line": "S01",
+    "speaker_geometry": "Json"
+   }
+  },
+  {
+   "shot": "29",
+   "description": "family together (N06)",
+   "timeline_in": 77.2,
+   "timeline_out": 80.1,
+   "clip": "J",
+   "clip_file": "1d7e8449-pYUs4.mp4",
+   "source_in": 5.4,
+   "source_out": 7.4,
+   "speed": 0.69,
+   "crop_start": [
+    208,
+    420,
+    630
+   ],
+   "crop_end": [
+    208,
+    425,
+    600
+   ],
+   "dissolve_in": 0,
+   "lipsync": null
+  },
+  {
+   "shot": "30",
+   "description": "pull back to brand finale (N07)",
+   "timeline_in": 80.1,
+   "timeline_out": 90.6,
+   "clip": "K",
+   "clip_file": "ebe45c40-sEpSh.mp4",
+   "source_in": 1.2,
+   "source_out": 8.0,
+   "speed": 0.81,
+   "crop_start": [
+    208,
+    330,
+    600
+   ],
+   "crop_end": [
+    208,
+    368,
+    736
+   ],
+   "dissolve_in": 0.6,
+   "lipsync": null
+  }
+ ]
+}
