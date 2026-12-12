@@ -41,10 +41,12 @@ DIRECTION = dict(
         ("8", "Развязка", "Тепло, дружба, последняя шутка про зарплату, общий смех, финальный титр."),
     ],
     camera=[
+        "Вертикальный кадр 9:16: основа фильма — крупные и средне-крупные планы, лицо в верхней половине кадра.",
+        "Двойной план в вертикали строим в глубину: Алина за столом в глубине слева, Claude на столе на переднем плане справа.",
+        "Графика (бейджи, кнопки, чек-листы) — над героем, в верхней части кадра; герой в нижней.",
+        "Безопасные зоны Reels / TikTok / Shorts: верхние ~10% и нижние ~20% кадра и правый край заняты интерфейсом — там нет лиц, титров и графики.",
         "Алину снимаем «живой» камерой: лёгкое покачивание, мягкие наезды, уровень глаз.",
         "Claude снимаем статичной симметричной камерой: шутки с «каменным лицом» работают в неподвижном кадре.",
-        "Камера для Claude на уровне стола, чуть снизу: он ростом с термокружку, а так выглядит солиднее.",
-        "Правило 180°: на общих и двойных планах Алина всегда слева, Claude справа.",
         "Crash zoom и обрыв музыки бережём для панчлайнов: не больше одного на сцену.",
         "На крупных планах малая глубина резкости: фон уходит в тёплое боке студии.",
     ],
@@ -79,6 +81,7 @@ DIRECTION = dict(
         "Переходы только мотивированные: match cut (кружка → кружка), speed ramp (кресло), whip pan (смена места), "
         "J-cut (реплика начинается раньше кадра). Всё остальное — чистые склейки.",
         "Диалоги не перекрываются: одна реплика — один голос.",
+        "Первые 2 секунды — крючок для ленты: сразу крупный Claude, который «включается», без долгой темноты.",
     ],
     lipsync=[
         "Сначала записываем голоса, потом анимируем: рот следует за готовой фонограммой.",
@@ -128,6 +131,7 @@ for sc in SCENES:
         t += d
     sc["dur"] = t - sc["start"]
 TOTAL = t
+P1 = sum(sc["dur"] for sc in SCENES if sc["n"] <= 4)
 NSHOTS = sum(len(sc["shots"]) for sc in SCENES)
 COUNT = {k: sum(1 for sc in SCENES for s in sc["shots"] if s["_tool"] == k) for k in TOOL}
 print(f"{NSHOTS} shots, {TOTAL:.1f}s ({tc(TOTAL)})", COUNT)
@@ -213,9 +217,10 @@ h3 {{ font-size:18px; margin:0 0 8px; color:var(--navy); }}
 .sd {{ color:var(--muted); font-size:14px; }}
 .sm {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:4px 20px; margin:12px 0 4px; font-size:14px; color:var(--muted); }}
 .sm p {{ margin:0; }} .sm b {{ color:var(--ink); }}
-.grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:18px; margin-top:16px; }}
-.shot {{ background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }}
-.shot img {{ width:100%; display:block; aspect-ratio:16/9; }}
+.grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(440px,1fr)); gap:18px; margin-top:16px; }}
+.shot {{ background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:grid; grid-template-columns:170px 1fr; }}
+.shot img {{ width:100%; display:block; aspect-ratio:9/16; }}
+@media (max-width:520px) {{ .grid {{ grid-template-columns:1fr; }} .shot {{ grid-template-columns:120px 1fr; }} }}
 .sb {{ padding:10px 14px 14px; font-size:14px; display:flex; flex-direction:column; gap:6px; flex:1; }}
 .sb p {{ margin:0; }}
 .hd {{ display:flex; flex-wrap:wrap; gap:4px 10px; font-size:12px; color:var(--muted); }}
@@ -238,7 +243,7 @@ footer {{ margin-top:60px; color:var(--muted); font-size:13px; }}
   <p>Схемы кадров по всем сценам с вашими репликами без изменений: крупность и движение камеры, мизансцена, эмоция, графика, звук и переход.
   Эскизы схематичные, финальная картинка будет в утверждённом 3D-стиле персонажей.</p>
   <div class="chips"><span class="chip">{len(SCENES)} сцен (пролог + 8)</span><span class="chip">{NSHOTS} планов</span>
-  <span class="chip">≈ {tc(TOTAL)} хронометраж</span><span class="chip">16:9 · 1920×1080 · 24 fps</span><span class="chip">язык: русский</span>
+  <span class="chip">≈ {tc(TOTAL)} хронометраж</span><span class="chip">9:16 · 1080×1920 · 24 fps</span><span class="chip">Reels · TikTok · Shorts</span><span class="chip">язык: русский</span>
   <span class="chip wait">ждёт вашего утверждения</span></div>
 </header>
 <nav><a href="#idea">Замысел</a><a href="#prod">Производство</a>{nav}<a href="#q">Вопросы</a></nav>
@@ -270,7 +275,12 @@ footer {{ margin-top:60px; color:var(--muted); font-size:13px; }}
   <div class="cards"><div class="card" style="grid-column:1/-1"><ol class="q">
     <li><b>Утверждаете раскадровку?</b> Особенно гэги, которые я добавил к вашему сценарию: сдувающаяся кнопка «Шедевр за 5 минут», спидометры «быстро / быстрее / магия», документ «ТЗ: женская интуиция», падение Claude лицом на ноутбук, бейдж «Главный монтажёр».</li>
     <li><b>Пролог без слов (сцена 0, ~7 с) и финальный титр</b> оставляем?</li>
-    <li><b>Формат:</b> только горизонтальный 16:9 или нужна ещё вертикальная версия 9:16 для Reels / TikTok? Это лучше решить до анимации: от этого зависит компоновка кадров.</li>
+    <li><b>Длительность.</b> Сейчас фильм ≈ {tc(TOTAL)}. YouTube Shorts принимает вертикальные видео до 3 минут, а Instagram не рекомендует новым зрителям Reels длиннее 3 минут. Варианты:
+      <br>а) <b>два эпизода</b>: часть 1 — сцены 0–4 (≈ {tc(P1)}), часть 2 — сцены 5–8 (≈ {tc(TOTAL - P1)}), на стыке хороший клиффхэнгер;
+      <br>б) <b>один фильм до 3:00</b>: сжимаем паузы и реакции, ускоряем подачу и сокращаем самые длинные реплики Claude (только с вашего согласия);
+      <br>в) <b>оставить {tc(TOTAL)}</b>: подходит для TikTok, но в Reels и Shorts будет хуже распространяться.</li>
+    <li><b>Субтитры на русском</b> прямо в кадре нужны? Многие смотрят ленту без звука. Если да, они пойдут в безопасной зоне над нижним интерфейсом.</li>
+
   </ol></div></div>
 </section>
 <footer>Сгенерировано скриптом storyboard/build_storyboard.py из storyboard/shots.py.</footer>
@@ -280,7 +290,7 @@ open(os.path.join(HERE, "storyboard.html"), "w", encoding="utf-8").write(HTML)
 
 # ------------------------------------------------------------------ markdown
 md = [f"# Alina × Claude — режиссёрский замысел и раскадровка\n",
-      f"**{len(SCENES)} сцен · {NSHOTS} планов · ≈ {tc(TOTAL)} · 16:9, 1920×1080, 24 fps · русский язык.** "
+      f"**{len(SCENES)} сцен · {NSHOTS} планов · ≈ {tc(TOTAL)} · 9:16, 1080×1920, 24 fps · Reels / TikTok / Shorts · русский язык.** "
       "Удобнее смотреть доску `storyboard/storyboard.html`. Эскизы схематичные; хронометраж примерный, по длине реплик.\n",
       f"> {DIRECTION['logline']}\n"]
 for title, key in [("Тон", "tone"), ("Камера", "camera"), ("Свет и графика", "light"), ("Музыка и звук", "sound"),
@@ -297,7 +307,7 @@ for sc in SCENES:
     for s in sc["shots"]:
         line = f"**{SPEAKER[s['line'][0]]}:** «{s['line'][1]}»<br>" if s.get("line") else ""
         gfx = f"<br>*Графика:* {s['gfx']}" if s.get("gfx") else ""
-        md.append(f"| <img src=\"frames/{fname(s['id'])}\" width=\"240\"><br>**{s['id']}** | {s['size']} · {s['cam']} | "
+        md.append(f"| <img src=\"frames/{fname(s['id'])}\" width=\"130\"><br>**{s['id']}** | {s['size']} · {s['cam']} | "
                   f"{line}{s['action']}{gfx} | {s['sfx']} · *{s['trans']}* | {s['_dur']:.1f} |")
     md.append("")
 open(os.path.join(HERE, "STORYBOARD.md"), "w", encoding="utf-8").write("\n".join(md))

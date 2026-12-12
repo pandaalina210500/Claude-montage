@@ -5,7 +5,7 @@ import math
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 SS = 2
-W, H = 640 * SS, 360 * SS
+W, H = 360 * SS, 640 * SS
 
 INTER_B = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
 DJ_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -62,9 +62,9 @@ def glow(base, xy, r, color, alpha=120, blur=40):
 
 
 # ----------------------------------------------------------------- backgrounds
-ZOOM = {"ECU": .42, "CU": .58, "MCU": .74, "MS": .9, "OTS": .8, "INSERT": .7}
+ZOOM = {"ECU": .45, "CU": .6, "MCU": .76, "MS": .9, "OTS": .85, "INSERT": .7}
 BLUR = {"ECU": 14, "CU": 10, "MCU": 6, "MS": 2, "OTS": 4, "INSERT": 8}
-DESK = {"WS": .80, "2S": .80, "MS": .84}
+DESK = {"WS": .70, "2S": .80, "MS": .74}
 
 
 def bg_studio(size, monitor=False, dark=False, stars_on=False):
@@ -73,54 +73,53 @@ def bg_studio(size, monitor=False, dark=False, stars_on=False):
     top, bot = ((22, 30, 50), (12, 18, 32)) if dark else ((46, 64, 104), (24, 36, 62))
     for y in range(H):
         d.line([(0, y), (W, y)], fill=lerp(top, bot, y / H))
-    # window with dusk + city
-    wx0, wy0, wx1, wy1 = .05 * W, .08 * H, .33 * W, .62 * H
+    # window with dusk + city (upper left)
+    wx0, wy0, wx1, wy1 = .05 * W, .07 * H, .56 * W, .37 * H
     for y in range(int(wy0), int(wy1)):
         t = max(0.0, (y - wy0) / (wy1 - wy0))
         c = lerp((34, 52, 110), (238, 160, 118), t ** 1.7)
         if dark:
             c = lerp(c, (10, 14, 26), .7)
         d.line([(wx0, y), (wx1, y)], fill=c)
-    for i, (bx, bh) in enumerate([(.06, .16), (.10, .24), (.15, .12), (.19, .3), (.24, .18), (.28, .26)]):
-        d.rectangle([bx * W, wy1 - bh * H * .55, (bx + .04) * W, wy1], fill=(30, 36, 60))
+    for i, (bx, bh) in enumerate([(.06, .08), (.13, .12), (.21, .06), (.28, .15), (.37, .09), (.45, .13)]):
+        d.rectangle([bx * W, wy1 - bh * H * .55, (bx + .07) * W, wy1], fill=(30, 36, 60))
         for k in range(3):
             if (i + k) % 2:
-                d.rectangle([(bx + .012) * W, wy1 - (bh * .5 - .03 * k) * H, (bx + .02) * W,
-                             wy1 - (bh * .5 - .03 * k) * H + 6 * SS], fill=(250, 210, 140))
+                yy = wy1 - (bh * .45 - .02 * k) * H
+                d.rectangle([(bx + .02) * W, yy, (bx + .035) * W, yy + 6 * SS], fill=(250, 210, 140))
     d.rectangle([wx0, wy0, wx1, wy1], outline=(18, 24, 40), width=7 * SS)
     d.line([((wx0 + wx1) / 2, wy0), ((wx0 + wx1) / 2, wy1)], fill=(18, 24, 40), width=5 * SS)
     d.line([(wx0, (wy0 + wy1) / 2), (wx1, (wy0 + wy1) / 2)], fill=(18, 24, 40), width=5 * SS)
+    # framed poster (upper right)
+    d.rounded_rectangle([.66 * W, .08 * H, .93 * W, .2 * H], 6 * SS, fill=(236, 214, 186), outline=(150, 96, 52), width=4 * SS)
+    d.ellipse([.74 * W, .11 * H, .85 * W, .17 * H], fill=ORANGE)
     # shelf with books + plant
-    sy = .30 * H
-    d.rectangle([.64 * W, sy, .97 * W, sy + 7 * SS], fill=(120, 74, 40))
-    x = .655 * W
+    sy = .3 * H
+    d.rectangle([.6 * W, sy, .98 * W, sy + 7 * SS], fill=(120, 74, 40))
+    x = .62 * W
     for c, bw, bh in [(CARAMEL, 14, 52), (CREAM2, 10, 44), (NAVY, 16, 58), (ORANGE, 11, 40), (LAV, 13, 50)]:
         d.rectangle([x, sy - bh * SS, x + bw * SS, sy], fill=c)
         x += (bw + 3) * SS
-    for (px, py, r) in [(.9, .25, 26), (.925, .22, 22), (.875, .22, 20), (.905, .19, 18)]:
+    for (px, py, r) in [(.9, .265, 22), (.94, .25, 18), (.86, .25, 16), (.91, .235, 15)]:
         d.ellipse([px * W - r * SS, py * H - r * SS, px * W + r * SS, py * H + r * SS], fill=(84, 120, 84))
-    d.rectangle([.88 * W, .26 * H, .93 * W, sy], fill=(226, 206, 180))
-    # framed poster
-    d.rounded_rectangle([.42 * W, .1 * H, .56 * W, .34 * H], 6 * SS, fill=(236, 214, 186), outline=(150, 96, 52), width=4 * SS)
-    d.ellipse([.465 * W, .16 * H, .515 * W, .25 * H], fill=ORANGE)
-    # lamp + warm glow
+    d.rectangle([.87 * W, .27 * H, .95 * W, sy], fill=(226, 206, 180))
+    # lamp + warm glow (right)
     if not dark:
-        glow(img, (.84 * W, .2 * H), .22 * W, (255, 196, 110), 110, 45)
+        glow(img, (.82 * W, .4 * H), .4 * W, (255, 196, 110), 110, 45)
     d = ImageDraw.Draw(img)
-    d.line([(.80 * W, .62 * H), (.80 * W, .34 * H), (.86 * W, .22 * H)], fill=(60, 50, 44), width=6 * SS)
-    d.polygon([(.83 * W, .2 * H), (.9 * W, .2 * H), (.92 * W, .27 * H), (.81 * W, .27 * H)],
+    d.line([(.86 * W, .74 * H), (.86 * W, .46 * H), (.8 * W, .4 * H)], fill=(60, 50, 44), width=6 * SS)
+    d.polygon([(.74 * W, .38 * H), (.86 * W, .38 * H), (.9 * W, .42 * H), (.7 * W, .42 * H)],
               fill=(250, 214, 140) if not dark else (90, 80, 70))
     if monitor:
-        draw_monitor(img, (.14 * W, .07 * H, .86 * W, .68 * H), stars_on)
-    if size in DESK or size in ZOOM:
-        dy = DESK.get(size, .82) * H
-        d = ImageDraw.Draw(img)
-        d.rectangle([0, dy, W, H], fill=(108, 64, 36))
-        d.line([(0, dy), (W, dy)], fill=(176, 112, 62), width=5 * SS)
+        draw_monitor(img, (.05 * W, .1 * H, .95 * W, .44 * H), stars_on)
+    dy = DESK.get(size, .76) * H
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, dy, W, H], fill=(108, 64, 36))
+    d.line([(0, dy), (W, dy)], fill=(176, 112, 62), width=5 * SS)
     z = ZOOM.get(size)
     if z:
         cw, ch = W * z, H * z
-        cx, cy = W * .5, H * .42
+        cx, cy = W * .5, H * .38
         img = img.crop((int(cx - cw / 2), int(cy - ch / 2), int(cx + cw / 2), int(cy + ch / 2))).resize((W, H), Image.LANCZOS)
     b = BLUR.get(size, 0)
     if b:
@@ -216,19 +215,20 @@ def arrow(d, p0, p1, color, width=5, head=14):
 
 
 # ----------------------------------------------------------------- Claude
-CL_SIZE = {"ECU": (1.22, None), "CU": (.92, None), "MCU": (.64, .95), "MS": (.42, .84),
-           "2S": (.30, .80), "WS": (.17, .80), "INSERT": (.42, .9), "OTS": (.4, .84), "SPLIT": (.56, None)}
+CL_SIZE = {"ECU": (1.2, None, .44), "CU": (.86, None, .46), "MCU": (.66, .76, None), "MS": (.48, .74, None),
+           "2S": (.36, .80, None), "WS": (.22, .70, None), "INSERT": (.5, .76, None), "OTS": (.5, .74, None),
+           "SPLIT": (.46, None, .78)}
 BLUSH = {"pill", "arc", "star", "chev", "o"}
 
 
-def draw_claude(img, cx, size, eyes, mouth, mug=False, seam_glow=False, arm_up=False):
-    hf, base = CL_SIZE[size]
-    h = hf * H
+def draw_claude(img, cx, size, eyes, mouth, mug=False, seam_glow=False, arm_up=False, dy=0):
+    hf, base, eyey = CL_SIZE[size]
+    h = hf * W
     bw = bh = .9 * h
     if base is None:  # framed on the eyes
-        top = .46 * H - .42 * bh
+        top = (eyey + dy) * H - .42 * bh
     else:
-        top = base * H - h
+        top = (base + dy) * H - h
     bot = top + bh
     lay = new_layer()
     d = ImageDraw.Draw(lay)
@@ -337,8 +337,8 @@ def draw_claude(img, cx, size, eyes, mouth, mug=False, seam_glow=False, arm_up=F
 
 
 # ----------------------------------------------------------------- Alina
-AL_SIZE = {"ECU": (.95, .52), "CU": (.5, .44), "MCU": (.33, .38), "MS": (.22, .36), "2S": (.19, .37),
-           "WS": (.12, .45), "OTS": (.44, .62), "INSERT": (.3, .42), "SPLIT": (.4, .44)}
+AL_SIZE = {"ECU": (1.05, .44), "CU": (.66, .4), "MCU": (.48, .36), "MS": (.34, .34), "2S": (.27, .4),
+           "WS": (.17, .5), "OTS": (.62, .74), "INSERT": (.42, .4), "SPLIT": (.42, .5)}
 MOUTH_OF = {"smile": "smile", "laugh": "laugh", "wink": "smile", "frown": "pout", "focus": "small",
             "open": "open", "o": "o", "smirk": "smirk"}
 
@@ -388,10 +388,10 @@ def _plaid(lay, box_mask, hh):
     lay.paste(pl, (0, 0), box_mask)
 
 
-def draw_alina(img, cx, size, expr, pose, speaking=False):
+def draw_alina(img, cx, size, expr, pose, speaking=False, dy=0):
     hh, cyf = AL_SIZE[size]
-    hh *= H
-    cy = cyf * H
+    hh *= W
+    cy = (cyf + dy) * H
     if pose == "back":
         return draw_alina_back(img, cx, cy, hh)
     lay = new_layer()
@@ -578,24 +578,24 @@ def cam_notation(img, cam, act):
         for (tx, ty, ox, oy) in [(.03, .05, k, k), (.97, .05, 1 - k, k), (.03, .95, k, 1 - k), (.97, .95, 1 - k, 1 - k)]:
             arrow(d, (W * ox, H * oy), (W * tx, H * ty), col, 3, 16)
     if "облёт" in c:
-        d.arc([W * .2, H * .72, W * .8, H * .98], 20, 160, fill=col, width=4 * SS)
-        arrow(d, (W * .26, H * .91), (W * .22, H * .86), col, 4, 18)
+        d.arc([W * .1, H * .7, W * .9, H * .86], 20, 160, fill=col, width=4 * SS)
+        arrow(d, (W * .18, H * .82), (W * .12, H * .79), col, 4, 18)
     if "whip" in c:
         for i in range(7):
             y = H * (.25 + i * .08)
             d.line([(W * .08, y), (W * .92, y)], fill=(255, 255, 255, 140), width=2 * SS)
         arrow(d, (W * .3, H * .5), (W * .75, H * .5), col, 6, 24)
     if "speed ramp" in c:
-        for i, (t, lab) in enumerate([(.2, "0.3×"), (.5, "3×"), (.8, "0.3×")]):
-            chip(d, W * t, H * .82, lab, 15, NAVY, GOLD, anchor="mt")
-        arrow(d, (W * .27, H * .86), (W * .41, H * .86), GOLD, 3, 12)
-        arrow(d, (W * .59, H * .86), (W * .73, H * .86), GOLD, 3, 12)
+        for i, (t, lab) in enumerate([(.17, "0.3×"), (.5, "3×"), (.83, "0.3×")]):
+            chip(d, W * t, H * .74, lab, 15, NAVY, GOLD, anchor="mt")
+        arrow(d, (W * .3, H * .76), (W * .4, H * .76), GOLD, 3, 12)
+        arrow(d, (W * .6, H * .76), (W * .7, H * .76), GOLD, 3, 12)
     if "нижний" in c:
-        chip(d, W * .5, H * .86, "↑ нижний ракурс", 14, CREAM, (0, 0, 0, 150), anchor="mt")
-    if "2.39" in act:
-        bar = H * .13
-        d.rectangle([0, 0, W, bar], fill=(0, 0, 0))
-        d.rectangle([0, H - bar, W, H], fill=(0, 0, 0))
+        chip(d, W * .5, H * .76, "↑ нижний ракурс", 14, CREAM, (0, 0, 0, 150), anchor="mt")
+    if "2.39" in act:  # vertical frame collapses into a widescreen band
+        band = W / 2.39 * 1.35
+        d.rectangle([0, 0, W, H * .5 - band / 2], fill=(0, 0, 0))
+        d.rectangle([0, H * .5 + band / 2, W, H], fill=(0, 0, 0))
 
 
 def badge(img, sid, size, dur):
@@ -605,127 +605,128 @@ def badge(img, sid, size, dur):
 
 
 # ----------------------------------------------------------------- graphics
-def gfx_overlay(img, shot, subj_x):
+def gfx_overlay(img, shot):
     g = shot.get("gfx")
     if not g:
         return
     d = ImageDraw.Draw(img)
     sid = shot["id"]
-    right = subj_x is None or subj_x < .5
-    gx0, gx1 = (W * .52, W * .96) if right else (W * .04, W * .48)
     if sid == "0.2":
-        f = F(DJ_B, 50 * SS)
-        d.text((W * .5, H * .17), "Alina × Claude ♡", font=f, fill=GOLD, anchor="mm", stroke_width=2 * SS, stroke_fill=NAVY)
+        d.text((W * .5, H * .16), "Alina × Claude ♡", font=F(DJ_B, 30 * SS), fill=GOLD, anchor="mm", stroke_width=2 * SS, stroke_fill=NAVY)
     elif sid == "8.8":
-        d.rectangle([0, H * .78, W, H], fill=(10, 14, 26, 200))
-        d.text((W * .5, H * .85), "ALINA × CLAUDE", font=F(DJ_B, 36 * SS), fill=GOLD, anchor="mm")
-        d.text((W * .5, H * .93), "Моя AI-креативная команда", font=F(INTER_B, 18 * SS), fill=CREAM, anchor="mm")
+        d.rectangle([0, H * .12, W, H * .26], fill=(10, 14, 26, 200))
+        d.text((W * .5, H * .165), "ALINA × CLAUDE", font=F(DJ_B, 28 * SS), fill=GOLD, anchor="mm")
+        d.text((W * .5, H * .22), "Моя AI-креативная команда", font=F(INTER_B, 15 * SS), fill=CREAM, anchor="mm")
     elif "ШЕДЕВР" in g:
-        bx, by = W * .76, H * .5
-        glow(img, (bx, by), W * .12, (255, 90, 80), 90, 25)
+        bx, by = W * .5, H * .27
+        glow(img, (bx, by), W * .22, (255, 90, 80), 90, 25)
         d = ImageDraw.Draw(img)
-        d.ellipse([bx - W * .09, by - W * .04, bx + W * .09, by + W * .07], fill=(150, 30, 30))
-        d.ellipse([bx - W * .08, by - W * .06, bx + W * .08, by + W * .04], fill=RED)
-        chip(d, bx, by + W * .1, "ШЕДЕВР ЗА 5 МИНУТ", 15, CREAM, NAVY, anchor="mt")
+        d.ellipse([bx - W * .2, by - W * .08, bx + W * .2, by + W * .14], fill=(150, 30, 30))
+        d.ellipse([bx - W * .18, by - W * .12, bx + W * .18, by + W * .08], fill=RED)
+        chip(d, bx, by + W * .2, "ШЕДЕВР ЗА 5 МИНУТ", 16, CREAM, NAVY, anchor="mt")
     elif sid == "5.5":
-        px0, py0 = W * .62, H * .14
-        d.rounded_rectangle([px0, py0, px0 + W * .3, py0 + H * .7], 8 * SS, fill=(255, 254, 250), outline=(210, 200, 186), width=2 * SS)
-        d.text((px0 + W * .02, py0 + H * .05), "ТЗ: женская", font=F(INTER_B, 18 * SS), fill=NAVY)
-        d.text((px0 + W * .02, py0 + H * .12), "интуиция", font=F(INTER_B, 18 * SS), fill=NAVY)
+        px0, py0 = W * .17, H * .11
+        d.rounded_rectangle([px0, py0, W * .83, H * .36], 8 * SS, fill=(255, 254, 250), outline=(210, 200, 186), width=2 * SS)
+        d.text((W * .5, py0 + H * .04), "ТЗ: женская интуиция", font=F(INTER_B, 17 * SS), fill=NAVY, anchor="mm")
         for i in range(5):
-            y = py0 + H * (.26 + i * .08)
-            d.line([(px0 + W * .02, y), (px0 + W * .28, y)], fill=(236, 230, 220), width=3 * SS)
-        sparkle(d, px0 + W * .15, py0 + H * .48, W * .035, GOLD)
+            y = py0 + H * (.085 + i * .035)
+            d.line([(px0 + W * .06, y), (W * .77, y)], fill=(236, 230, 220), width=3 * SS)
+        sparkle(d, W * .5, py0 + H * .16, W * .06, GOLD)
     elif sid == "7.4":
-        chip(d, W * .72, H * .66, "ЭКСПОРТ ▸", 22, NAVY, GOLD, anchor="mt", pad=14)
+        chip(d, W * .5, H * .4, "ЭКСПОРТ ▸", 24, NAVY, GOLD, anchor="mt", pad=16)
     elif sid == "8.4":
-        bx, by = W * .74, H * .5
-        star(d, bx, by - H * .02, W * .1, GOLD, points=12, inner=.82)
-        d.ellipse([bx - W * .07, by - H * .02 - W * .07, bx + W * .07, by - H * .02 + W * .07], fill=CREAM)
-        d.text((bx, by - H * .05), "ГЛАВНЫЙ", font=F(INTER_B, 14 * SS), fill=NAVY, anchor="mm")
-        d.text((bx, by + H * .01), "МОНТАЖЁР", font=F(INTER_B, 14 * SS), fill=NAVY, anchor="mm")
+        bx, by = W * .5, H * .27
+        star(d, bx, by, W * .22, GOLD, points=12, inner=.82)
+        d.ellipse([bx - W * .16, by - W * .16, bx + W * .16, by + W * .16], fill=CREAM)
+        d.text((bx, by - H * .015), "ГЛАВНЫЙ", font=F(INTER_B, 15 * SS), fill=NAVY, anchor="mm")
+        d.text((bx, by + H * .02), "МОНТАЖЁР", font=F(INTER_B, 15 * SS), fill=NAVY, anchor="mm")
     elif "AI-РЕЖИССЁР" in g:
         for i, t in enumerate(g.split(" · ")):
-            chip(d, gx0 + W * .02 + i * W * .03, H * (.22 + i * .17), t, 17, NAVY, GOLD, pad=10)
-    elif sid in ("4.3", "4.4", "4.5", "4.6"):
-        chip(d, W * .04, H * .16, g, 18, GOLD, (10, 14, 26, 210), outline=GOLD, pad=10)
+            chip(d, W * (.42 + (i - 1) * .1), H * (.15 + i * .1), t, 18, NAVY, GOLD, anchor="mt", pad=11)
+    elif sid in ("4.3", "4.4", "4.5"):
+        chip(d, W * .05, H * .115, g, 17, GOLD, (10, 14, 26, 210), outline=GOLD, pad=9)
+    elif sid == "4.6":
+        chip(d, W * .5, H * .27, g, 18, GOLD, (10, 14, 26, 230), outline=GOLD, anchor="mt", pad=10)
     elif "1×" in g:
         for i, lab in enumerate(["1×", "2×", "✦"]):
-            gx, gy, r = W * (.14 + i * .23), H * .52, W * .095
+            gx, gy, r = W * (.2 + i * .3), H * .27, W * .13
             d.ellipse([gx - r, gy - r, gx + r, gy + r], fill=NAVY)
             d.arc([gx - r * .85, gy - r * .85, gx + r * .85, gy + r * .85], 150, 390, fill=GOLD, width=5 * SS)
             ang = math.radians(150 + [50, 150, 240][i])
             d.line([(gx, gy), (gx + r * .7 * math.cos(ang), gy + r * .7 * math.sin(ang))], fill=CREAM if i < 2 else GOLD, width=5 * SS)
-            d.text((gx, gy + r * 1.35), lab, font=F(DJ_B, 26 * SS), fill=NAVY, anchor="mm")
-        for (sx, sy, sr) in [(.6, .22, 18), (.66, .32, 10), (.54, .3, 12), (.64, .72, 14)]:
+            d.text((gx, gy + r * 1.45), lab, font=F(DJ_B, 24 * SS), fill=NAVY, anchor="mm")
+        for (sx, sy, sr) in [(.78, .14, 16), (.9, .2, 10), (.66, .17, 11), (.9, .36, 13), (.18, .44, 10)]:
             sparkle(d, W * sx, H * sy, sr * SS, GOLD)
     elif "А · О" in g:
         for i, t in enumerate(g.split(" · ")):
-            x = W * (.6 + i * .09)
-            d.rounded_rectangle([x, H * .3, x + W * .075, H * .62], 8 * SS, fill=(255, 254, 250), outline=NAVY, width=3 * SS)
-            d.text((x + W * .0375, H * .4), t, font=F(INTER_B, 30 * SS), fill=NAVY, anchor="mm")
-            mx, my = x + W * .0375, H * .53
+            x = W * (.08 + i * .215)
+            d.rounded_rectangle([x, H * .14, x + W * .18, H * .32], 8 * SS, fill=(255, 254, 250), outline=NAVY, width=3 * SS)
+            d.text((x + W * .09, H * .19), t, font=F(INTER_B, 30 * SS), fill=NAVY, anchor="mm")
+            mx, my = x + W * .09, H * .27
             if t == "А":
-                d.chord([mx - 12 * SS, my - 6 * SS, mx + 12 * SS, my + 14 * SS], 0, 180, fill=ESPRESSO)
+                d.chord([mx - 14 * SS, my - 7 * SS, mx + 14 * SS, my + 16 * SS], 0, 180, fill=ESPRESSO)
             elif t == "О":
-                d.ellipse([mx - 9 * SS, my - 9 * SS, mx + 9 * SS, my + 11 * SS], fill=ESPRESSO)
+                d.ellipse([mx - 10 * SS, my - 10 * SS, mx + 10 * SS, my + 12 * SS], fill=ESPRESSO)
             elif t == "У":
-                d.ellipse([mx - 5 * SS, my - 5 * SS, mx + 5 * SS, my + 7 * SS], fill=ESPRESSO)
+                d.ellipse([mx - 6 * SS, my - 6 * SS, mx + 6 * SS, my + 8 * SS], fill=ESPRESSO)
             else:
-                d.line([(mx - 11 * SS, my), (mx + 11 * SS, my)], fill=ESPRESSO, width=4 * SS)
+                d.line([(mx - 13 * SS, my), (mx + 13 * SS, my)], fill=ESPRESSO, width=4 * SS)
     elif "✓" in g:
         items = [s.strip() for s in g.split("✓") if s.strip()]
         for i, t in enumerate(items):
-            col, row = i // 4, i % 4
-            chip(d, W * (.48 + col * .25), H * (.16 + row * .17), "✓ " + t, 17, NAVY, CREAM2 if i < 6 else GOLD, outline=CARAMEL, pad=10)
-    elif "ВОЛНА" in g:
-        pass
+            col, row = i % 2, i // 2
+            chip(d, W * (.08 + col * .46), H * (.13 + row * .075), "✓ " + t, 17, NAVY, CREAM2 if i < 6 else GOLD, outline=CARAMEL, pad=9)
     else:
-        chip(d, W * .5, H * .1, g, 17, NAVY, GOLD, anchor="mt")
+        chip(d, W * .5, H * .12, g, 16, NAVY, GOLD, anchor="mt")
 
 
 def hud_insert(img, g):
     d = ImageDraw.Draw(img)
-    x0, y0, x1, y1 = W * .1, H * .14, W * .9, H * .86
+    x0, y0, x1, y1 = W * .1, H * .14, W * .9, H * .78
     for y in range(int(y0), int(y1)):
         d.line([(x0, y), (x1, y)], fill=lerp((250, 196, 130), (140, 80, 100), (y - y0) / (y1 - y0)))
-    d.ellipse([W * .62, H * .26, W * .72, H * .44], fill=(255, 236, 190))
-    d.polygon([(x0, y1), (x0, H * .66), (W * .35, H * .56), (W * .6, H * .7), (x1, H * .6), (x1, y1)], fill=(90, 50, 60))
-    d.ellipse([W * .3, H * .44, W * .34, H * .5], fill=(40, 24, 30))
-    d.rounded_rectangle([W * .295, H * .5, W * .345, H * .66], 6 * SS, fill=(40, 24, 30))
+    d.ellipse([W * .56, H * .25, W * .76, H * .36], fill=(255, 236, 190))
+    d.polygon([(x0, y1), (x0, H * .6), (W * .4, H * .52), (W * .65, H * .62), (x1, H * .55), (x1, y1)], fill=(90, 50, 60))
+    d.ellipse([W * .3, H * .44, W * .38, H * .485], fill=(40, 24, 30))
+    d.rounded_rectangle([W * .29, H * .485, W * .39, H * .6], 6 * SS, fill=(40, 24, 30))
     for k in (1, 2):
         d.line([(x0 + (x1 - x0) * k / 3, y0), (x0 + (x1 - x0) * k / 3, y1)], fill=(255, 255, 255, 140), width=2 * SS)
         d.line([(x0, y0 + (y1 - y0) * k / 3), (x1, y0 + (y1 - y0) * k / 3)], fill=(255, 255, 255, 140), width=2 * SS)
     for (cx, cy, sx, sy) in [(x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)]:
         d.line([(cx, cy), (cx + sx * 30 * SS, cy)], fill=GOLD, width=5 * SS)
         d.line([(cx, cy), (cx, cy + sy * 30 * SS)], fill=GOLD, width=5 * SS)
-    d.rectangle([W * .27, H * .4, W * .37, H * .7], outline=(120, 230, 160), width=3 * SS)
-    arrow(d, (W * .4, H * .78), (W * .58, H * .74), CREAM, 4, 16)
+    d.rectangle([W * .25, H * .42, W * .43, H * .62], outline=(120, 230, 160), width=3 * SS)
+    arrow(d, (W * .45, H * .7), (W * .78, H * .66), CREAM, 4, 16)
     words = g.split(" · ")
-    pos = [(.13, .18), (.74, .2), (.42, .78), (.39, .42), (.72, .5), (.72, .7)]
+    pos = [(.14, .165), (.56, .2), (.4, .72), (.45, .44), (.55, .52), (.6, .6)]
     for t, (px, py) in zip(words, pos):
-        chip(d, W * px, H * py, t, 14, NAVY, GOLD, pad=7)
+        chip(d, W * px, H * py, t, 13, NAVY, GOLD, pad=7)
 
 
 def split_screen(img, shot):
     d = ImageDraw.Draw(img)
-    d.line([(W / 2, 0), (W / 2, H)], fill=GOLD, width=5 * SS)
-    for i, c in enumerate([CARAMEL, ORANGE]):
-        x0 = i * W / 2 + W * .04
-        y = H * .86
-        d.rounded_rectangle([x0 - 8 * SS, y - 26 * SS, x0 + W * .42 + 8 * SS, y + 26 * SS], 10 * SS, fill=(255, 255, 255, 220))
-        for k in range(0, int(W * .42), 5 * SS):
-            a = abs(math.sin(k * .03 + i) * math.sin(k * .011)) * 20 * SS + 2 * SS
+    d.line([(0, H / 2), (W, H / 2)], fill=GOLD, width=5 * SS)
+    for i, (c, y) in enumerate([(CARAMEL, H * .43), (ORANGE, H * .575)]):
+        x0 = W * .08
+        d.rounded_rectangle([x0 - 8 * SS, y - 22 * SS, W * .92 + 8 * SS, y + 22 * SS], 10 * SS, fill=(255, 255, 255, 225))
+        for k in range(0, int(W * .84), 5 * SS):
+            a = abs(math.sin(k * .03 + i) * math.sin(k * .011)) * 17 * SS + 2 * SS
             d.line([(x0 + k, y - a), (x0 + k, y + a)], fill=c, width=3 * SS)
-    chip(d, W * .5, H * .1, shot["gfx"], 15, NAVY, GOLD, anchor="mt")
+    chip(d, W * .5, H * .5 - 15 * SS, shot["gfx"], 14, NAVY, GOLD, anchor="mt")
 
 
+# vertical re-staging: single subjects centred; two-shots = Alina in depth left, Claude foreground right
 # ----------------------------------------------------------------- frame
+# vertical re-staging: single subjects centred; two-shots = Alina in depth left, Claude foreground right
+LOW = {"1.6", "3.4", "5.5", "6.3", "7.2", "7.4", "8.4", "3.7"}
+
+
 def render_shot(shot, dur):
     size = shot["size"]
     bg = shot["bg"]
     act = shot["action"]
     subj = shot["subj"]
+    sid = shot["id"]
     split = "сплит" in shot["cam"]
     if bg == "gfx":
         img = bg_panel()
@@ -733,40 +734,54 @@ def render_shot(shot, dur):
             img = bg_studio("INSERT", dark=True)
             hud_insert(img, shot["gfx"])
     else:
-        img = bg_studio(size, monitor=(bg == "monitor"), dark=(shot["id"] == "0.1"),
+        img = bg_studio(size, monitor=(bg == "monitor"), dark=(sid == "0.1"),
                         stars_on=("звёзд" in act))
     speaker = shot["line"][0] if shot.get("line") else None
     csize = "SPLIT" if split else ("MCU" if size == "OTS" else ("CU" if size == "INSERT" and bg != "gfx" else size))
     if size == "INSERT" and bg == "gfx" and subj:
-        csize = "MS" if shot["id"] == "3.7" else "CU"
-    if size == "MCU" and bg == "gfx":
+        csize = "MS" if sid == "3.7" else "CU"
+    if sid == "4.6":
         csize = "MS"
-    subj_x = None
-    # Alina first (she sits behind the desk), then desk occluder, then Claude
+    dy = .16 if sid in LOW else 0
+    if sid == "3.7":
+        dy = .14
+    two = len(subj) > 1 and not split
+    xs = {}
+    for (who, x, a, b) in subj:
+        if split:
+            xs[who] = .5
+        elif two:
+            xs[who] = .36 if who == "A" else .72
+        elif b == "back":
+            xs[who] = .3
+        else:
+            xs[who] = .5
     for (who, x, a, b) in subj:
         if who == "A":
-            draw_alina(img, x * W, "OTS" if b == "back" else csize, a, b, speaking=(speaker == "A"))
-            subj_x = x if subj_x is None else subj_x
+            ady = -.28 if split else dy
+            draw_alina(img, xs[who] * W, "OTS" if b == "back" else csize, a, b, speaking=(speaker == "A"), dy=ady)
+            if split:  # keep Alina in the top half
+                img.paste(bg_panel().crop((0, H // 2, W, H)), (0, H // 2))
     if size in ("WS", "2S") and not split and bg != "gfx":
         d = ImageDraw.Draw(img)
-        dy = DESK[size] * H
-        d.rectangle([0, dy, W, H], fill=(108, 64, 36))
-        d.line([(0, dy), (W, dy)], fill=(176, 112, 62), width=5 * SS)
+        dyk = DESK[size] * H
+        d.rectangle([0, dyk, W, H], fill=(108, 64, 36))
+        d.line([(0, dyk), (W, dyk)], fill=(176, 112, 62), width=5 * SS)
         for (who, x, a, b) in subj:
             if who == "A" and b == "laptop":
-                lx, lw, lh = x * W, AL_SIZE[size][0] * H * 1.9, AL_SIZE[size][0] * H * 1.15
-                d.polygon([(lx - lw / 2, dy), (lx + lw / 2, dy), (lx + lw * .46, dy - lh), (lx - lw * .46, dy - lh)], fill=(196, 202, 212))
-                sparkle(d, lx, dy - lh * .5, lh * .12, (250, 250, 250))
+                lx, hh = xs[who] * W, AL_SIZE[size][0] * W
+                lw, lh = hh * 1.9, hh * 1.15
+                d.polygon([(lx - lw / 2, dyk), (lx + lw / 2, dyk), (lx + lw * .46, dyk - lh), (lx - lw * .46, dyk - lh)], fill=(196, 202, 212))
+                sparkle(d, lx, dyk - lh * .5, lh * .12, (250, 250, 250))
     for (who, x, a, b) in subj:
         if who == "C":
             mug = any(k in act for k in ("кружк", "кофе", "глот"))
-            draw_claude(img, x * W, csize, a, b, mug=mug, seam_glow=(a in ("boot", "scan") or "шов" in act),
-                        arm_up=("варежк" in act or "дириж" in act or "Достаёт" in act))
-            subj_x = x if subj_x is None else subj_x
+            draw_claude(img, xs[who] * W, csize, a, b, mug=mug, seam_glow=(a in ("boot", "scan") or "шов" in act),
+                        arm_up=("варежк" in act or "дириж" in act or "Достаёт" in act), dy=(-.1 if sid == "4.6" else dy))
+    cam_notation(img, shot["cam"], act)
     if split:
         split_screen(img, shot)
     elif subj or bg != "gfx":
-        gfx_overlay(img, shot, subj_x)
-    cam_notation(img, shot["cam"], act)
-    badge(img, shot["id"], size, dur)
+        gfx_overlay(img, shot)
+    badge(img, sid, size, dur)
     return img.convert("RGB").resize((W // SS, H // SS), Image.LANCZOS)
