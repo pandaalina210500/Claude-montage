@@ -30,7 +30,7 @@ The user should not have to write a technical brief. "Вот референс. �
 7. **Copy mechanics, not expression.** Keep rhythm, structure and technique; write a new story,
    new lines, new compositions. Never reuse the reference's script, dialogue, catchphrases,
    distinctive gags, characters, logos or music track.
-8. **$0 additional budget.** Prefer free, local tools. Nothing that spends money or credits runs
+8. **Zero additional budget.** Prefer free, local tools. Nothing that spends money or credits runs
    before the user approves the blueprint (Phase 6) *and* that specific spend.
 9. **Ask only what is essential**, and nothing the conversation, `characters/` or project files
    already answer. Never ask about things with a sensible default (see Phase 2).
