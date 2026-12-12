@@ -1,0 +1,9 @@
+Reference image 1 is the approved 3D anchor render of the AI assistant character Claude. Reference image 2 is his original illustrated character sheet including a turnaround. Create a professional 3D character turnaround model sheet of this exact same character, with identical shape, proportions, materials, colors and rendering style as reference image 1.
+
+Layout: four full-body views of the same character standing side by side in a neutral pose with arms slightly away from the body, evenly spaced on one horizontal ground line, all at the same scale: (1) front view, (2) three-quarter view facing left, (3) left side profile, (4) back view. Orthographic-style camera at the character's mid-height, no perspective distortion. The headphones are worn on his head in every view; no mug in this sheet.
+
+Locked design: a small creature whose entire body is one soft-edged rounded cube, slightly taller than wide, with generously bevelled corners, in warm saturated terracotta-orange satin soft-touch material with gentle subsurface scattering; fine engraved seam lines around the bevelled edges with a faint warm-gold glow inside; on the front only, two tall vertical rounded-rectangle glossy dark espresso-brown eyes displayed just beneath the surface, two small peach-pink blush marks each made of two tiny squares, and a small simple mouth; short stubby rectangular arms with rounded mitten hands; two short sturdy block legs; large over-ear dark espresso-brown headphones with soft cushions, each ear cup with a small orange starburst emblem. The back and sides are clean and smooth with only the seam lines.
+
+Background: plain seamless warm cream backdrop with a soft contact shadow under each figure. Even, soft three-point studio lighting so every detail of the design is readable. Premium stylized 3D animated feature-film rendering.
+
+No text, no labels, no numbers, no watermark.

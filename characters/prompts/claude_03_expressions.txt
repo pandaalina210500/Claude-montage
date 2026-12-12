@@ -1,0 +1,11 @@
+Reference image 1 is the approved 3D anchor render of the AI assistant character Claude. Reference image 2 shows his expression range in the original illustrated sheet. Create a 3D expression and pose sheet of this exact same character with identical shape, materials, colors, headphones and rendering style as reference image 1.
+
+His face works like a soft display under the orange surface: the two tall dark espresso eyes can squash, stretch, curve and change shape, and his small mouth changes shape, while the cube body squashes and stretches slightly for emphasis.
+
+Layout: a clean grid of eight equal panels, four across and two down, each showing the full character against a plain warm cream background, same scale and lighting in every panel, thin gaps between panels.
+Top row, left to right: (1) happy — eyes become upward arcs like "^ ^", arms raised in celebration, small motion sparks around him; (2) thinking — eyes looking up to one side, one mitten hand on his chin, a small pixel-art thought bubble of cream and orange squares above him; (3) surprised — eyes stretched extra tall and round, tiny round mouth, body stretched upward, two small exclamation marks floating above; (4) laughing — eyes squeezed into "> <" shapes, wide open mouth, body squashed and leaning back.
+Bottom row, left to right: (5) tired — body slumped forward onto a small open silver laptop, eyes half-closed flat lines, little "z z" floating above; (6) excited — eyes turned into bright golden four-pointed sparkle stars, body bouncing; (7) sarcastic — wearing small black pixel-art sunglasses, one-sided smug smirk, arms crossed; (8) panic — eyes wide and uneven, wavy worried mouth, small cartoon sweat drops flying off, arms flailing.
+
+All panels keep the exact same design: rounded terracotta-orange cube body with bevelled glowing seam lines, two peach-pink blush marks made of tiny squares, stubby arms with mitten hands, two short block legs, dark espresso over-ear headphones with orange starburst emblems.
+
+Premium stylized 3D animated feature-film rendering, soft warm key light, gentle rim light. No text, no labels, no captions, no watermark.

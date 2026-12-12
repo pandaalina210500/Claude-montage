@@ -1,0 +1,9 @@
+Reference image 1 is the approved 3D anchor render of the character Alina. Reference image 2 shows her expression range in the original illustrated sheet. Create a 3D facial expression sheet of this exact same woman with identical face, hair, outfit and rendering style as reference image 1.
+
+Layout: a clean grid of eight equal panels, four across and two down, each a head-and-shoulders portrait of Alina against a plain warm cream background, same scale and same lighting in every panel, thin gaps between panels.
+Top row, left to right: (1) delight — both hands pressed to her cheeks, eyes wide and sparkling, big open-mouth smile; (2) thinking — eyes glancing up and to the side, a pen tapped against her lower lip; (3) doubt — one eyebrow raised high, lips pressed to one side, skeptical squint; (4) laughing — eyes squeezed shut in happy crescents, head tilted back, wide open laughing mouth.
+Bottom row, left to right: (5) surprise — eyebrows shot up, eyes very wide, mouth in a small round "o"; (6) concentration — leaning forward, focused narrowed eyes lit by the cool glow of a laptop screen below, lips slightly pursed; (7) idea — playful wink, one finger pointing up beside her face, bright confident grin; (8) frustrated about revisions — both hands gripping her hair at the temples, eyes squeezed, comically exasperated grimace.
+
+Expressions must be strong and readable like a premium animated feature film, while the face remains unmistakably the same person in every panel: soft oval face, large warm-brown eyes with subtle winged eyeliner, thick dark-brown eyebrows, rosy blush and freckles, two small beauty marks above the right corner of her upper lip, long wavy chestnut-brown hair with caramel highlights, cream-and-beige plaid overshirt over a white V-neck T-shirt, thin silver necklace.
+
+Premium stylized 3D rendering, soft warm key light from the left, gentle rim light. No text, no labels, no captions, no watermark.
