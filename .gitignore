@@ -1,0 +1,5 @@
+# Media the reference analysis tool extracts stays local; reports, shot lists and contact sheets are kept.
+productions/*/reference/frames/
+productions/*/reference/source.*
+productions/*/reference/*.wav
+__pycache__/
