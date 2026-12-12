@@ -57,7 +57,7 @@ figure img {{ width:100%; display:block; }}
 figcaption {{ padding:10px 14px 12px; font-size:14px; color:var(--muted); }}
 figcaption b {{ color:var(--ink); }}
 .card {{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 22px; }}
-.specs {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; margin-top:20px; }}
+.specs {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-top:20px; }}
 .card ul {{ margin:0; padding-left:18px; }} .card li {{ margin:3px 0; }}
 .dna {{ background:#FFF3E4; border-left:4px solid var(--gold); }}
 .pal {{ display:flex; gap:14px; flex-wrap:wrap; }}
