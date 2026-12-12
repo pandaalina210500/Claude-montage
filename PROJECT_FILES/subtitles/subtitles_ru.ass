@@ -1,0 +1,141 @@
+[Script Info]
+Title: ALINA × CLAUDE — Мой персональный AI-режиссёр (RU)
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Inter SemiBold,64,&H00FFFFFF,&H00FFFFFF,&H40140A06,&H80000000,0,0,0,0,100,100,0,0,1,2.4,2.0,2,90,90,400,204
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.85,0:00:03.05,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Клод, я хочу научиться создавать
+Dialogue: 1,0:00:00.85,0:00:03.05,Sub,Alina,0,0,0,,{\blur1.2\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Клод, я хочу научиться создавать
+Dialogue: 0,0:00:03.05,0:00:05.25,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,70)}действительно качественные видео.
+Dialogue: 1,0:00:03.05,0:00:05.25,Sub,Alina,0,0,0,,{\blur1.2\fad(0,70)}действительно {\c&H3D8AFF&}качественные{\c&HFFFFFF&} видео.
+Dialogue: 0,0:00:05.74,0:00:08.34,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Но мне важно, чтобы монтаж выглядел профессионально,
+Dialogue: 1,0:00:05.74,0:00:08.34,Sub,Alina,0,0,0,,{\blur1.2\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Но мне важно, чтобы монтаж выглядел {\c&H3D8AFF&}профессионально{\c&HFFFFFF&},
+Dialogue: 0,0:00:08.34,0:00:09.99,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}а не как обычная нарезка кадров.
+Dialogue: 1,0:00:08.34,0:00:09.99,Sub,Alina,0,0,0,,{\blur1.2\fad(0,0)}а не как обычная нарезка кадров.
+Dialogue: 0,0:00:09.99,0:00:11.37,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}Тогда давай сделаем по-другому.
+Dialogue: 1,0:00:09.99,0:00:11.37,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}Тогда давай сделаем {\c&H3D8AFF&}по-другому{\c&HFFFFFF&}.
+Dialogue: 0,0:00:11.37,0:00:13.32,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}Я буду твоим персональным AI-режиссёром,
+Dialogue: 1,0:00:11.37,0:00:13.32,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}Я буду твоим персональным {\c&H3D8AFF&}AI-режиссёром{\c&HFFFFFF&},
+Dialogue: 0,0:00:13.32,0:00:15.13,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,70)}монтажёром и креативным продюсером.
+Dialogue: 1,0:00:13.32,0:00:15.13,Sub,Claude,0,0,0,,{\blur1.2\fad(0,70)}{\c&H3D8AFF&}монтажёром{\c&HFFFFFF&} и {\c&H3D8AFF&}креативным продюсером{\c&HFFFFFF&}.
+Dialogue: 0,0:00:15.45,0:00:16.62,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}С чего ты начинаешь,
+Dialogue: 1,0:00:15.45,0:00:16.62,Sub,Alina,0,0,0,,{\blur1.2\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}С чего ты начинаешь,
+Dialogue: 0,0:00:16.62,0:00:18.90,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}когда я отправляю тебе исходные видео?
+Dialogue: 1,0:00:16.62,0:00:18.90,Sub,Alina,0,0,0,,{\blur1.2\fad(0,0)}когда я отправляю тебе исходные видео?
+Dialogue: 0,0:00:18.90,0:00:20.88,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}Сначала я анализирую каждый кадр:
+Dialogue: 1,0:00:18.90,0:00:20.88,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}Сначала я {\c&H3D8AFF&}анализирую{\c&HFFFFFF&} каждый кадр:
+Dialogue: 0,0:00:20.88,0:00:23.13,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}композицию, освещение, движение камеры,
+Dialogue: 1,0:00:20.88,0:00:23.13,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}композицию, освещение, движение камеры,
+Dialogue: 0,0:00:23.13,0:00:25.47,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,70)}эмоции, качество изображения и смысл сцены.
+Dialogue: 1,0:00:23.13,0:00:25.47,Sub,Claude,0,0,0,,{\blur1.2\fad(0,70)}эмоции, качество изображения и {\c&H3D8AFF&}смысл сцены{\c&HFFFFFF&}.
+Dialogue: 0,0:00:25.73,0:00:27.98,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Затем я определяю лучшие моменты
+Dialogue: 1,0:00:25.73,0:00:27.98,Sub,Claude,0,0,0,,{\blur1.2\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Затем я {\c&H3D8AFF&}определяю лучшие моменты{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.98,0:00:30.49,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}и выстраиваю последовательность кадров.
+Dialogue: 1,0:00:27.98,0:00:30.49,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}и выстраиваю последовательность кадров.
+Dialogue: 0,0:00:30.49,0:00:32.60,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}А как ты понимаешь, где нужно сделать склейку,
+Dialogue: 1,0:00:30.49,0:00:32.60,Sub,Alina,0,0,0,,{\blur1.2\fad(0,0)}А как ты понимаешь, где нужно сделать склейку,
+Dialogue: 0,0:00:32.60,0:00:34.07,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}ускорение или замедление?
+Dialogue: 1,0:00:32.60,0:00:34.07,Sub,Alina,0,0,0,,{\blur1.2\fad(0,0)}{\c&H3D8AFF&}ускорение{\c&HFFFFFF&} или {\c&H3D8AFF&}замедление{\c&HFFFFFF&}?
+Dialogue: 0,0:00:34.07,0:00:35.78,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}Я работаю с ритмом истории,
+Dialogue: 1,0:00:34.07,0:00:35.78,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}Я работаю с {\c&H3D8AFF&}ритмом истории{\c&HFFFFFF&},
+Dialogue: 0,0:00:35.78,0:00:37.40,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}подбирая монтаж под музыку,
+Dialogue: 1,0:00:35.78,0:00:37.40,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}подбирая монтаж под музыку,
+Dialogue: 0,0:00:37.40,0:00:39.47,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}использую match cut, speed ramping,
+Dialogue: 1,0:00:37.40,0:00:39.47,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}использую {\c&H3D8AFF&}match cut{\c&HFFFFFF&}, {\c&H3D8AFF&}speed ramping{\c&HFFFFFF&},
+Dialogue: 0,0:00:39.47,0:00:41.33,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}smooth transitions, cinematic cuts
+Dialogue: 1,0:00:39.47,0:00:41.33,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}{\c&H3D8AFF&}smooth transitions{\c&HFFFFFF&}, {\c&H3D8AFF&}cinematic cuts{\c&HFFFFFF&}
+Dialogue: 0,0:00:41.33,0:00:42.59,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,70)}и динамические переходы.
+Dialogue: 1,0:00:41.33,0:00:42.59,Sub,Claude,0,0,0,,{\blur1.2\fad(0,70)}и {\c&H3D8AFF&}динамические переходы{\c&HFFFFFF&}.
+Dialogue: 0,0:00:42.88,0:00:45.86,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,70)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Каждый переход должен иметь смысл.
+Dialogue: 1,0:00:42.88,0:00:45.86,Sub,Claude,0,0,0,,{\blur1.2\fad(90,70)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Каждый переход должен иметь {\c&H3D8AFF&}смысл{\c&HFFFFFF&}.
+Dialogue: 0,0:00:46.21,0:00:47.98,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}А если персонажи должны разговаривать?
+Dialogue: 1,0:00:46.21,0:00:47.98,Sub,Alina,0,0,0,,{\blur1.2\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}А если персонажи должны разговаривать?
+Dialogue: 0,0:00:47.98,0:00:49.33,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}Я хочу, чтобы они не просто стояли
+Dialogue: 1,0:00:47.98,0:00:49.33,Sub,Alina,0,0,0,,{\blur1.2\fad(0,0)}Я хочу, чтобы они не просто стояли
+Dialogue: 0,0:00:49.33,0:00:50.29,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,70)}с неподвижными губами.
+Dialogue: 1,0:00:49.33,0:00:50.29,Sub,Alina,0,0,0,,{\blur1.2\fad(0,70)}с {\c&H3D8AFF&}неподвижными губами{\c&HFFFFFF&}.
+Dialogue: 0,0:00:50.62,0:00:52.09,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Конечно! Для этого нужно
+Dialogue: 1,0:00:50.62,0:00:52.09,Sub,Claude,0,0,0,,{\blur1.2\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Конечно! Для этого нужно
+Dialogue: 0,0:00:52.09,0:00:54.55,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}синхронизировать артикуляцию персонажей с озвучкой.
+Dialogue: 1,0:00:52.09,0:00:54.55,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}синхронизировать артикуляцию персонажей с озвучкой.
+Dialogue: 0,0:00:54.55,0:00:55.72,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}Я подготовлю реплики,
+Dialogue: 1,0:00:54.55,0:00:55.72,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}Я подготовлю реплики,
+Dialogue: 0,0:00:55.72,0:00:57.04,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}разделю диалог по персонажам
+Dialogue: 1,0:00:55.72,0:00:57.04,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}разделю диалог по персонажам
+Dialogue: 0,0:00:57.04,0:00:58.71,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,70)}и организую lip-sync.
+Dialogue: 1,0:00:57.04,0:00:58.71,Sub,Claude,0,0,0,,{\blur1.2\fad(0,70)}и организую {\c&H3D8AFF&}lip-sync{\c&HFFFFFF&}.
+Dialogue: 0,0:00:59.50,0:01:01.51,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Клод, я хочу, чтобы видео выглядело дорого,
+Dialogue: 1,0:00:59.50,0:01:01.51,Sub,Alina,0,0,0,,{\blur1.2\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Клод, я хочу, чтобы видео выглядело {\c&H3D8AFF&}дорого{\c&HFFFFFF&},
+Dialogue: 0,0:01:01.51,0:01:03.58,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}кинематографично, эмоционально, динамично…
+Dialogue: 1,0:01:01.51,0:01:03.58,Sub,Alina,0,0,0,,{\blur1.2\fad(0,0)}кинематографично, эмоционально, динамично…
+Dialogue: 0,0:01:03.58,0:01:04.87,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}Но чтобы ты сделал всё быстро!
+Dialogue: 1,0:01:03.58,0:01:04.87,Sub,Alina,0,0,0,,{\blur1.2\fad(0,0)}Но чтобы ты сделал всё {\c&H3D8AFF&}быстро{\c&HFFFFFF&}!
+Dialogue: 0,0:01:04.87,0:01:05.29,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}Понял.
+Dialogue: 1,0:01:04.87,0:01:05.29,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}Понял.
+Dialogue: 0,0:01:05.29,0:01:06.37,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}Осталось только найти кнопку
+Dialogue: 1,0:01:05.29,0:01:06.37,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}Осталось только найти кнопку
+Dialogue: 0,0:01:06.37,0:01:07.57,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}«Сделать шедевр за пять минут».
+Dialogue: 1,0:01:06.37,0:01:07.57,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}{\c&H3D8AFF&}«Сделать шедевр за пять минут»{\c&HFFFFFF&}.
+Dialogue: 0,0:01:07.57,0:01:09.49,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}А она у тебя разве не предусмотрена?
+Dialogue: 1,0:01:07.57,0:01:09.49,Sub,Alina,0,0,0,,{\blur1.2\fad(0,0)}А она у тебя разве не предусмотрена?
+Dialogue: 0,0:01:09.49,0:01:10.69,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}Алина, иногда мне кажется,
+Dialogue: 1,0:01:09.49,0:01:10.69,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}Алина, иногда мне кажется,
+Dialogue: 0,0:01:10.69,0:01:11.92,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}что ты думаешь, будто я работаю
+Dialogue: 1,0:01:10.69,0:01:11.92,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}что ты думаешь, будто я работаю
+Dialogue: 0,0:01:11.92,0:01:12.70,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}на трёх скоростях:
+Dialogue: 1,0:01:11.92,0:01:12.70,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}на трёх скоростях:
+Dialogue: 0,0:01:12.70,0:01:14.24,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,70)}быстро, быстрее и магия.
+Dialogue: 1,0:01:12.70,0:01:14.24,Sub,Claude,0,0,0,,{\blur1.2\fad(0,70)}быстро, быстрее и {\c&H3D8AFF&}магия{\c&HFFFFFF&}.
+Dialogue: 0,0:01:14.87,0:01:16.58,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Клод, мне что-то не нравится.
+Dialogue: 1,0:01:14.87,0:01:16.58,Sub,Alina,0,0,0,,{\blur1.2\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Клод, мне что-то {\c&H3D8AFF&}не нравится{\c&HFFFFFF&}.
+Dialogue: 0,0:01:16.58,0:01:17.48,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,70)}Давай переделаем.
+Dialogue: 1,0:01:16.58,0:01:17.48,Sub,Alina,0,0,0,,{\blur1.2\fad(0,70)}Давай переделаем.
+Dialogue: 0,0:01:17.96,0:01:19.14,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,70)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Что именно?
+Dialogue: 1,0:01:17.96,0:01:19.14,Sub,Claude,0,0,0,,{\blur1.2\fad(90,70)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Что именно?
+Dialogue: 0,0:01:19.52,0:01:20.42,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Пока не знаю.
+Dialogue: 1,0:01:19.52,0:01:20.42,Sub,Alina,0,0,0,,{\blur1.2\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Пока не знаю.
+Dialogue: 0,0:01:20.42,0:01:21.60,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,70)}Просто чувствую.
+Dialogue: 1,0:01:20.42,0:01:21.60,Sub,Alina,0,0,0,,{\blur1.2\fad(0,70)}Просто {\c&H3D8AFF&}чувствую{\c&HFFFFFF&}.
+Dialogue: 0,0:01:22.64,0:01:23.57,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Прекрасно.
+Dialogue: 1,0:01:22.64,0:01:23.57,Sub,Claude,0,0,0,,{\blur1.2\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Прекрасно.
+Dialogue: 0,0:01:23.57,0:01:26.09,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}Работаем с самым сложным техническим заданием —
+Dialogue: 1,0:01:23.57,0:01:26.09,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}Работаем с самым сложным техническим заданием —
+Dialogue: 0,0:01:26.09,0:01:27.51,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,70)}женской интуицией.
+Dialogue: 1,0:01:26.09,0:01:27.51,Sub,Claude,0,0,0,,{\blur1.2\fad(0,70)}{\c&H3D8AFF&}женской интуицией{\c&HFFFFFF&}.
+Dialogue: 0,0:01:29.32,0:01:31.22,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,70)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Вот теперь идеально!
+Dialogue: 1,0:01:29.32,0:01:31.22,Sub,Alina,0,0,0,,{\blur1.2\fad(90,70)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Вот теперь {\c&H3D8AFF&}идеально{\c&HFFFFFF&}!
+Dialogue: 0,0:01:32.11,0:01:33.19,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Наконец-то!
+Dialogue: 1,0:01:32.11,0:01:33.19,Sub,Claude,0,0,0,,{\blur1.2\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Наконец-то!
+Dialogue: 0,0:01:33.19,0:01:34.45,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,70)}Можем экспортировать?
+Dialogue: 1,0:01:33.19,0:01:34.45,Sub,Claude,0,0,0,,{\blur1.2\fad(0,70)}Можем {\c&H3D8AFF&}экспортировать{\c&HFFFFFF&}?
+Dialogue: 0,0:01:34.78,0:01:35.48,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,70)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Подожди.
+Dialogue: 1,0:01:34.78,0:01:35.48,Sub,Alina,0,0,0,,{\blur1.2\fad(90,70)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}{\c&H3D8AFF&}Подожди{\c&HFFFFFF&}.
+Dialogue: 0,0:01:35.71,0:01:37.85,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,70)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}А если ещё немножко улучшить?
+Dialogue: 1,0:01:35.71,0:01:37.85,Sub,Alina,0,0,0,,{\blur1.2\fad(90,70)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}А если ещё {\c&H3D8AFF&}немножко улучшить{\c&HFFFFFF&}?
+Dialogue: 0,0:01:38.95,0:01:40.70,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,70)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Я так и знал…
+Dialogue: 1,0:01:38.95,0:01:40.70,Sub,Claude,0,0,0,,{\blur1.2\fad(90,70)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Я так и знал…
+Dialogue: 0,0:01:42.41,0:01:44.72,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Клод, без тебя я бы не справилась!
+Dialogue: 1,0:01:42.41,0:01:44.72,Sub,Alina,0,0,0,,{\blur1.2\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Клод, без тебя я бы {\c&H3D8AFF&}не справилась{\c&HFFFFFF&}!
+Dialogue: 0,0:01:44.72,0:01:45.56,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}Я знаю.
+Dialogue: 1,0:01:44.72,0:01:45.56,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}Я знаю.
+Dialogue: 0,0:01:45.56,0:01:46.88,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}Поэтому предлагаю официально
+Dialogue: 1,0:01:45.56,0:01:46.88,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}Поэтому предлагаю официально
+Dialogue: 0,0:01:46.88,0:01:48.89,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}назначить меня твоим главным монтажёром.
+Dialogue: 1,0:01:46.88,0:01:48.89,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}назначить меня твоим {\c&H3D8AFF&}главным монтажёром{\c&HFFFFFF&}.
+Dialogue: 0,0:01:48.89,0:01:50.07,Sub,Alina,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,70)}Без зарплаты?
+Dialogue: 1,0:01:48.89,0:01:50.07,Sub,Alina,0,0,0,,{\blur1.2\fad(0,70)}{\c&H3D8AFF&}Без зарплаты?{\c&HFFFFFF&}
+Dialogue: 0,0:01:50.69,0:01:51.86,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Я начинаю понимать,
+Dialogue: 1,0:01:50.69,0:01:51.86,Sub,Claude,0,0,0,,{\blur1.2\fad(90,0)\fscx97\fscy97\t(0,140,\fscx100\fscy100)}Я начинаю понимать,
+Dialogue: 0,0:01:51.86,0:01:53.09,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,0)}почему ты выбрала именно
+Dialogue: 1,0:01:51.86,0:01:53.09,Sub,Claude,0,0,0,,{\blur1.2\fad(0,0)}почему ты выбрала именно
+Dialogue: 0,0:01:53.09,0:01:54.14,Sub,Claude,0,0,0,,{\bord17\blur16\shad0\1a&HFF&\3c&H1A0E08&\3a&H1C&\fad(0,70)}искусственный интеллект.
+Dialogue: 1,0:01:53.09,0:01:54.14,Sub,Claude,0,0,0,,{\blur1.2\fad(0,70)}{\c&H3D8AFF&}искусственный интеллект{\c&HFFFFFF&}.

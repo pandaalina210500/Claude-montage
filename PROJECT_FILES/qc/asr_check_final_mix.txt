@@ -1,0 +1,28 @@
+Контроль речи: финальный микс распознан Vosk RU 0.42 (без подсказок) и пословно сравнен с текстом реплик.
+Расхождения ниже — в основном ошибки распознавателя (падежи, англ. термины match cut/speed ramping, музыка под речью).
+
+ref words 258 hyp words 263 ratio 0.875
+replace  @   3.87s  script: 'качественные'                                heard: 'качественное'
+delete   @  12.62s  script: 'эй ай'                                       heard: ''
+replace  @  13.35s  script: 'монтажером'                                  heard: 'моджером'
+replace  @  17.85s  script: 'исходные'                                    heard: 'исходное'
+replace  @  22.26s  script: 'движение камеры'                             heard: 'движения камере'
+insert   @  26.40s  script: ''                                            heard: 'я'
+replace  @  28.86s  script: 'последовательность'                          heard: 'последовательности'
+delete   @  30.66s  script: 'а'                                           heard: ''
+replace  @  32.64s  script: 'ускорение'                                   heard: 'ускорения'
+replace  @  33.42s  script: 'замедление'                                  heard: 'замедления'
+replace  @  37.41s  script: 'использую match cut speed ramping smooth transitions cinematic cuts' heard: 'используем очках спидран пинк смог транзишен с с кем они кут'
+replace  @  46.65s  script: 'персонажи'                                   heard: 'пирс наши'
+replace  @  53.34s  script: 'персонажей'                                  heard: 'персонажек'
+replace  @  57.63s  script: 'липсинк'                                     heard: 'липсинг'
+replace  @  60.75s  script: 'выглядело'                                   heard: 'выглядела'
+insert   @  62.37s  script: ''                                            heard: 'и'
+replace  @  66.69s  script: 'шедевр'                                      heard: 'среды в'
+replace  @  68.64s  script: 'предусмотрена'                               heard: 'предусмотрено'
+replace  @  75.72s  script: 'что-то'                                      heard: 'что то'
+delete   @  84.22s  script: 'с'                                           heard: ''
+insert   @  87.45s  script: ''                                            heard: 'ага'
+replace  @ 106.92s  script: 'назначить'                                   heard: 'назначены'
+replace  @ 113.10s  script: 'искусственный'                               heard: 'искусством'
+insert   @ 114.72s  script: ''                                            heard: 'ага'

@@ -1,0 +1,89 @@
+МОНТАЖНЫЙ ЛИСТ (EDL) — ALINA × CLAUDE — Мой персональный AI-режиссёр
+1080×1920, 24 fps, длительность 02:01.097
+
+Исходники: clip01..clip09 = загруженные файлы:
+  clip01 = d6b91d41-kwqHB.mp4
+  clip02 = 408149ae-SlxSP.mp4
+  clip03 = 5b9a2a03-wmFGL.mp4
+  clip04 = 06899169-5EhGP.mp4
+  clip05 = c7fbc3f9-gODUV.mp4
+  clip06 = 743eeceb-8Nr24.mp4
+  clip07 = 84b695cc-TzpTv.mp4
+  clip08 = 7c51ba3b-HAzFJ.mp4
+  clip09 = c74f106d-uL7XK.mp4
+
+№   В фильме (вход → выход)      Тип     Источник / сегменты (вход–выход @скорость)   [переход]
+ 0  00:00.000 → 00:05.700   freeze  clip01 стоп-кадр t=0.958 + title   [cut]  (I0_title)
+ 1  00:05.700 → 00:15.448   clip    clip01 0.958–1.730@1x, 1.730–2.220@0.73x, 2.220–9.950@1x, 9.950–10.042@0.16x   [cut]  (I1_s1)
+ 2  00:15.448 → 00:25.490   clip    clip02 0.000–10.042@1x   [cut]  (I2_s2a)
+ 3  00:25.190 → 00:30.490   clip    clip03 0.000–5.300@1x   [zoom 0.30s]  (I3_s2b)
+ 4  00:30.490 → 00:42.630   clip    clip04 0.000–0.042@0.3x, 0.042–12.042@1x   [cut]  (I4_s3)
+ 5  00:42.330 → 00:46.110   card    clip04 вставка-карточка интерфейса, 7.15–8.95@1.25x, 8.95–10.30@0.6x   [zoom 0.30s]  (I5_card_timeline)
+ 6  00:46.110 → 00:57.952   clip    clip05 0.200–12.042@1x   [cut]  (I6_s4)
+ 7  00:57.952 → 00:59.502   card    clip05 вставка-карточка интерфейса, 6.00–7.55@1x   [snap]  (I7_card_lipsync)
+ 8  00:59.502 → 01:14.544   clip    clip06 0.000–15.042@1x   [cut]  (I8_s5)
+ 9  01:14.544 → 01:29.094   clip    clip07 0.450–15.000@1x   [cut]  (I9_s6)
+10  01:29.094 → 01:42.844   clip    clip08 0.550–14.300@1x   [cut]  (I10_s7)
+11  01:42.244 → 01:57.497   clip    clip09 0.550–13.900@1x, 13.900–15.042@0.6x   [xfade 0.60s]  (I11_s8)
+12  01:57.497 → 02:01.097   freeze  clip09 стоп-кадр t=15.000 + endcard   [cut]  (I12_end)
+
+ДИАЛОГ (звук): native = родная дорожка клипа, patch = вставка
+
+  00:00.850  patch   p_alina_vo (4.423 s, gain +0.0 dB)
+  00:05.742  native  clip01 1.000–1.728
+  00:06.476  patch   p_alina_chtoby (0.656 s, gain +0.0 dB)
+  00:07.128  native  clip01 2.205–9.998
+  00:14.915  patch   p_claude_rom (0.215 s, gain +9.0 dB)
+  00:15.448  native  clip02 0.000–10.020
+  00:16.528  patch   p_alina_sh (0.090 s, gain -2.0 dB)
+  00:25.690  native  clip03 0.500–5.120
+  00:30.493  patch   p_alina_a (0.107 s, gain +0.0 dB)
+  00:30.588  native  clip04 0.000–12.020
+  00:42.880  patch   p_claude_perehod (2.780 s, gain +0.0 dB)
+  00:46.110  native  clip05 0.200–12.035
+  00:57.906  patch   p_claude_nk (0.405 s, gain +13.0 dB)
+  00:59.502  native  clip06 0.000–13.735
+  01:11.270  patch   p_claude_sh (0.095 s, gain +0.0 dB)
+  01:13.234  patch   p_claude_bystree_vowel (0.284 s, gain +0.0 dB)
+  01:13.517  native  clip06 14.015–15.040
+  01:14.544  native  clip07 0.450–14.960
+  01:29.094  native  clip08 0.550–14.280
+  01:42.244  native  clip09 0.550–13.950
+
+ЗВУКОВЫЕ ЭФФЕКТЫ
+
+  00:00.020  impact  -3 dB
+  00:00.300  shimmer  -6 dB
+  00:15.148  whoosh_soft  -8 dB
+  00:20.398  keyboard  -16 dB
+  00:24.890  whoosh_long  -6 dB
+  00:26.140  click  -12 dB
+  00:29.940  whoosh_rev  -8 dB
+  00:42.180  whoosh_soft  -7 dB
+  00:42.610  click  -10 dB
+  00:45.560  whoosh_rev  -9 dB
+  00:57.942  click2  -8 dB
+  00:58.502  pop  -6 dB
+  00:59.442  pop_low  -8 dB
+  01:05.902  whoosh_soft  -10 dB
+  01:06.242  pop  -9 dB
+  01:12.702  click  -14 dB
+  01:13.062  click  -13 dB
+  01:13.622  shimmer  -6 dB
+  01:14.294  whoosh_soft  -10 dB
+  01:21.494  ticktock  -9 dB
+  01:29.114  notify  -6 dB
+  01:34.474  scratch  -4 dB
+  01:41.344  riser  -12 dB
+  01:57.747  shimmer  -5 dB
+
+МУЗЫКА (оригинальная, синтезирована процедурно)
+
+  00:00.000  секция intro
+  00:15.448  секция analysis
+  00:30.490  секция editing
+  00:46.110  секция lipsync
+  00:59.502  секция comedy
+  01:34.644  резкая остановка музыки («Подожди…»)
+  01:42.244  финальная тема
+  01:21.394–01:22.594  комедийный провал музыки -9.0 dB
