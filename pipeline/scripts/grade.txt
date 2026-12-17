@@ -1,0 +1,1 @@
+format=gbrp,eq=contrast=1.05:saturation=1.04:gamma=0.985,curves=master='0/0.012 0.2/0.18 0.5/0.5 0.8/0.83 1/0.985',colorbalance=rs=-0.01:bs=0.022:rm=0.004:bm=-0.002:rh=0.015:gh=0.006:bh=-0.01,vibrance=intensity=0.10,split[a][b];[b]curves=master='0/0 0.72/0 1/0.9',gblur=sigma=22[g];[a][g]blend=all_mode=screen:all_opacity=0.32,cas=strength=0.45,vignette=angle=0.36,format=yuv420p

@@ -1,0 +1,5 @@
+pipeline/work/
+pipeline/models/
+output/*.mp4
+output/*.jpg
+__pycache__/
