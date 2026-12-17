@@ -48,4 +48,13 @@ ffmpeg -v error -y -i "$WK/fx.mkv" -i "$WK/clean.wav" \
   -c:v libx264 -preset slow -crf 16 -profile:v high -level 4.2 -pix_fmt yuv420p \
   -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -r 30000/1001 \
   -c:a aac -b:a 256k -ar 48000 -movflags +faststart "$OUT/IMG_5549_cinematic.mp4"
-echo "done: $OUT/IMG_5549_cinematic.mp4"
+
+# 6. subtitles (Kazakh): Whisper large-v3 draft, text checked by hand in scripts/make_subs.py
+#    (model download needs huggingface.co and us.aws.cdn.hf.co; run with HF_HUB_DISABLE_XET=1)
+python3 "$SC/make_subs.py" "$WK/subs_kk.ass" "$OUT/IMG_5549_subtitles_kk.srt"
+ffmpeg -v error -y -i "$WK/fx.mkv" -i "$WK/clean.wav" \
+  -filter_complex "[0:v]$GRADE,noise=alls=2:allf=t,ass=$WK/subs_kk.ass,setsar=1[v];[1:a]volume=-1.7dB[a]" -map "[v]" -map "[a]" \
+  -c:v libx264 -preset slow -crf 16 -profile:v high -level 4.2 -pix_fmt yuv420p \
+  -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -r 30000/1001 \
+  -c:a aac -b:a 256k -ar 48000 -movflags +faststart "$OUT/IMG_5549_cinematic_subtitles.mp4"
+echo "done: $OUT/IMG_5549_cinematic.mp4 and $OUT/IMG_5549_cinematic_subtitles.mp4"

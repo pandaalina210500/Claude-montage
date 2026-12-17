@@ -30,7 +30,7 @@ DT = [-0.3, 0.3, 0.65, 1.0, 1.4, 1.9, 2.5]
 DV = [0.40, 0.44, 0.45, 0.36, 0.35, 0.29, 0.27]                  # half-width / torso length (measured)
 ZOOM = 0.055          # total push-in over the clip
 CX, CY = 360.0, 660.0 # push-in centre (stab coords)
-SWEEPS = [(0.90, 1.40), (9.90, 1.40), (29.30, 1.30)]   # (start s, duration s)
+SWEEPS = []          # light sweeps across the car: removed at the client's request
 
 
 def gsmooth(a, sigma):
