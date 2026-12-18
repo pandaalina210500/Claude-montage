@@ -1,0 +1,52 @@
+[Script Info]
+Title: The Secret of the Seven Robbers - Kazakh subtitles
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Noto Serif,62,&H00E9F3FA,&H000000FF,&H8C000000,&H78000000,0,0,0,0,100,100,0.6,0,1,2.6,1.6,2,100,100,470,1
+Style: TitleSmall,Noto Serif Display,50,&H00DDEBF4,&H000000FF,&H00000000,&H96000000,0,0,0,0,100,100,12,0,1,0,2,5,0,0,0,1
+Style: TitleBig,Noto Serif Display,104,&H007BCBEF,&H000000FF,&H00000000,&H96000000,0,0,0,0,100,100,5,0,1,0,2,5,0,0,0,1
+Style: Tagline,Noto Serif Display,40,&H00DDEBF4,&H000000FF,&H90000000,&H96000000,0,0,0,0,100,100,1.5,0,1,1.4,1.5,5,0,0,0,1
+Style: Glow,Noto Serif Display,104,&HFF000000,&H000000FF,&H7048A8DC,&HFF000000,0,0,0,0,100,100,5,0,1,8,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 0,0:00:00.45,0:00:05.70,Glow,,0,0,0,,{\pos(540,688)\fs128\fsp8\fad(900,600)\blur16\fscx104\fscy104\t(0,5200,\fscx100\fscy100)}ҚҰПИЯСЫ
+Dialogue: 1,0:00:00.45,0:00:05.70,TitleBig,,0,0,0,,{\pos(540,688)\fs128\fsp8\fad(900,600)\blur9\t(0,1100,\blur0.7)\fscx104\fscy104\t(0,5200,\fscx100\fscy100)}ҚҰПИЯСЫ
+Dialogue: 0,0:00:00.45,0:00:05.70,Glow,,0,0,0,,{\pos(540,566)\fs60\fsp10\bord6\blur12\fad(800,600)\t(0,5200,\fsp15)}ЖЕТІ ҚАРАҚШЫНЫҢ
+Dialogue: 1,0:00:00.45,0:00:05.70,TitleSmall,,0,0,0,,{\pos(540,566)\fs60\fsp10\fad(800,600)\t(0,5200,\fsp15)}ЖЕТІ ҚАРАҚШЫНЫҢ
+Dialogue: 1,0:00:00.80,0:00:05.70,TitleSmall,,0,0,0,,{\an5\pos(540,782)\1c&H7BCBEF&\bord0\shad0\blur0.8\fad(300,600)\fscx0\t(0,1100,\fscx100)\p1}m 0 0 l 400 0 l 400 2 l 0 2{\p0}
+Dialogue: 1,0:00:01.25,0:00:05.70,Tagline,,0,0,0,,{\pos(540,836)\fad(900,600)\blur1.2}Қазақ мифологиясындағы Жетіқарақшы туралы аңыз
+Dialogue: 0,0:01:17.30,0:01:20.00,Glow,,0,0,0,,{\an6\pos(1006,1318)\fs86\fsp4\blur16\fad(900,750)}ҚҰПИЯСЫ
+Dialogue: 1,0:01:17.30,0:01:20.00,TitleSmall,,0,0,0,,{\an6\pos(1006,1236)\fs44\fsp8\fad(900,750)}ЖЕТІ ҚАРАҚШЫНЫҢ
+Dialogue: 1,0:01:17.30,0:01:20.00,TitleBig,,0,0,0,,{\an6\pos(1006,1318)\fs86\fsp4\fad(900,750)\blur8\t(0,1000,\blur0.7)}ҚҰПИЯСЫ
+Dialogue: 1,0:01:17.60,0:01:20.00,TitleSmall,,0,0,0,,{\an6\pos(1006,1380)\1c&H7BCBEF&\bord0\shad0\blur0.8\fad(300,750)\fscx0\t(0,1000,\fscx100)\p1}m 0 0 l 300 0 l 300 2 l 0 2{\p0}
+Dialogue: 2,0:00:00.82,0:00:03.87,Sub,,0,0,0,,{\fad(160,200)\blur2}Ерте, ерте, ертеде...
+Dialogue: 2,0:00:03.93,0:00:08.16,Sub,,0,0,0,,{\fad(160,200)\blur2}Ұлы даланың төсінде\Nбір аңыз туған екен.
+Dialogue: 2,0:00:08.22,0:00:11.75,Sub,,0,0,0,,{\fad(160,200)\blur2}Сол заманда даланы\N{\1c&H006CC8EE&}Жеті қарақшы{\1c&H00E9F3FA&} дүрліктірді.
+Dialogue: 2,0:00:11.81,0:00:14.56,Sub,,0,0,0,,{\fad(160,200)\blur2}Атын естіген жұрт\Nүрейге бөленетін.
+Dialogue: 2,0:00:16.37,0:00:20.47,Sub,,0,0,0,,{\fad(160,200)\blur2}Олардың көсемі биік қырдан\Nбейқам ауылды бақылады.
+Dialogue: 2,0:00:20.53,0:00:23.10,Sub,,0,0,0,,{\fad(160,200)\blur2}Жанарында мейірімнің\Nұшқыны да жоқ еді.
+Dialogue: 2,0:00:24.85,0:00:28.59,Sub,,0,0,0,,{\fad(160,200)\blur2}Ымырт үйіріле, жеті салт\Nатты ауылға құйындай жетті.
+Dialogue: 2,0:00:28.65,0:00:32.47,Sub,,0,0,0,,{\fad(160,200)\blur2}Ел шулап, мал үркіп,\Nдала шаңға оранды.
+Dialogue: 2,0:00:32.53,0:00:34.95,Sub,,0,0,0,,{\fad(160,200)\blur2}Қарақшылар кілем\Nмен қазынаны артып,
+Dialogue: 2,0:00:35.01,0:00:38.71,Sub,,0,0,0,,{\fad(160,200)\blur2}отар-отар малды айдап,\Nтүн қойнауына беттеді.
+Dialogue: 2,0:00:40.52,0:00:44.46,Sub,,0,0,0,,{\fad(160,200)\blur2}Бірақ сол түні аспан\Nкүркіреп, бұлттар иірілді.
+Dialogue: 2,0:00:44.52,0:00:46.97,Sub,,0,0,0,,{\fad(160,200)\blur2}Даланы {\1c&H006CC8EE&}тылсым күш{\1c&H00E9F3FA&} билеп алды.
+Dialogue: 2,0:00:48.22,0:00:51.20,Sub,,0,0,0,,{\fad(160,200)\blur2}{\1c&H006CC8EE&}Жеті қарақшы{\1c&H00E9F3FA&} тұлпарларымен\Nбірге жерден ажырап,
+Dialogue: 2,0:00:51.26,0:00:52.88,Sub,,0,0,0,,{\fad(160,200)\blur2}{\1c&H006CC8EE&}аспанға көтерілді{\1c&H00E9F3FA&}.
+Dialogue: 2,0:00:52.94,0:00:55.56,Sub,,0,0,0,,{\fad(160,200)\blur2}Ұрлаған олжалары далада қалды.
+Dialogue: 2,0:00:56.12,0:00:57.54,Sub,,0,0,0,,{\fad(160,200)\blur2}Тәндері нұрға айналып,
+Dialogue: 2,0:00:57.60,0:01:01.74,Sub,,0,0,0,,{\fad(160,200)\blur2}алтын ұшқындар аспан төрінде\N{\1c&H006CC8EE&}жеті жұлдызға{\1c&H00E9F3FA&} жиналды.
+Dialogue: 2,0:01:03.69,0:01:05.70,Sub,,0,0,0,,{\fad(160,200)\blur2}Халық оны\N{\1c&H006CC8EE&}Жетіқарақшы{\1c&H00E9F3FA&} деп атады.
+Dialogue: 2,0:01:05.76,0:01:09.40,Sub,,0,0,0,,{\fad(160,200)\blur2}Олар {\1c&H006CC8EE&}Темірқазыққа{\1c&H00E9F3FA&}\Nбайланған екі тұлпарды аңдып,
+Dialogue: 2,0:01:09.46,0:01:11.81,Sub,,0,0,0,,{\fad(160,200)\blur2}{\1c&H006CC8EE&}мәңгілік қуғында{\1c&H00E9F3FA&} жүр.
+Dialogue: 2,0:01:11.87,0:01:14.93,Sub,,0,0,0,,{\fad(160,200)\blur2}Ал дала жолаушысы\Nбүгін де аспанға қарап,
+Dialogue: 2,0:01:14.99,0:01:17.02,Sub,,0,0,0,,{\fad(160,200)\blur2}жолын солардан табады.

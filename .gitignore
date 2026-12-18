@@ -1,0 +1,5 @@
+project/build/
+__pycache__/
+*.pyc
+# 14 Mbit/s master is larger than GitHub's 100 MB file limit (delivered separately)
+output/THE_SECRET_OF_THE_SEVEN_ROBBERS_80s_1080x1920.mp4
