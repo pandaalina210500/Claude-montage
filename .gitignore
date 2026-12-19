@@ -1,0 +1,9 @@
+# large renders and local copies of Google Drive sources (not versioned)
+work/build/
+work/src/
+work/clips/
+work/final/
+work/audio/vo_raw/
+work/audio/sfx/TEMP_animatic_pad.wav
+__pycache__/
+*.pyc

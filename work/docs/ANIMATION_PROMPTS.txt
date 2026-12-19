@@ -1,0 +1,110 @@
+ALINA AI CREATOR — «Идеядан дайын видеоға дейін»
+ANIMATION PROMPTS (image-to-video)
+
+Модель: MiniMax H3 (через vidIQ), 9:16. Каждый клип стартует с утверждённого кадра из папки «Для монтажа»
+(или кропа этого кадра). К каждому промпту добавлены блоки CHARACTER IDENTITY LOCK и SAFETY.
+
+IDENTITY LOCK: Keep the exact same 3D animated young woman from the start frame: same face shape, brown eyes, eyebrow shape, long wavy chestnut-brown hair with a messy bun, gold hoop earrings, cream hoodie, natural body proportions, and the same premium stylized 3D animated feature-film look with warm golden and purple lighting.
+SAFETY: Her lips stay softly closed or gently smiling, she does not talk. Smooth natural motion, correct anatomy, hands with five fingers, no face morphing, no flicker, no extra people, no new text or logos, vertical 9:16.
+SAFETY (кадр только с руками): Realistic hands with five fingers, smooth natural motion, no morphing, no flicker, no new text or logos, vertical 9:16.
+
+------------------------------------------------------------------------
+C01 · сцена 01 · 8 с · старт-кадр: M12
+  Исходник: CA963145-F5E0-4994-B068-C9508B5847C4.png — Смотрит в камеру, рука у щеки, тёплая улыбка; киноленты (барс, замок, всадник, девушка, мальчик)
+  Камера: slow push-in · Эмоция: тёплая загадочная улыбка
+  PROMPT: She slowly lifts her gaze straight into the camera with a warm, mysterious smile and gently opens the fingers of the hand under her chin; tiny golden particles emerge from her fingertips and float upward. Natural blinking, soft breathing, loose strands of hair sway. The glowing film strips behind her slowly drift and curl, warm lamp light and purple reflections shimmer. Slow cinematic push-in toward her face. Keep the exact same 3D animated young woman from the start frame: same face shape, brown eyes, eyebrow shape, long wavy chestnut-brown hair with a messy bun, gold hoop earrings, cream hoodie, natural body proportions, and the same premium stylized 3D animated feature-film look with warm golden and purple lighting. Her lips stay softly closed or gently smiling, she does not talk. Smooth natural motion, correct anatomy, hands with five fingers, no face morphing, no flicker, no extra people, no new text or logos, vertical 9:16.
+
+------------------------------------------------------------------------
+C02 · сцена 02 · 8 с · старт-кадр: M13
+  Исходник: 815C047F-3D90-464A-BEF5-A2F62B8FEDEA.png — Ладонь вверх, светящиеся кольца-миры (замок с драконом, батыр с флагом Казахстана, пара, мальчик с барсом)
+  Камера: slow orbit right, parallax · Эмоция: восторг, уверенность
+  PROMPT: The glowing golden rings containing cinematic worlds swirl slowly above her open palm, light trails spiral upward and sparkles drift; inside the rings the scenes subtly come alive: the flag waves, clouds move, the snow leopard blinks. She follows the light with her eyes, excited and confident, natural blinking, soft breathing, hair moving gently. Smooth slow camera orbit to the right with beautiful parallax depth. Keep the exact same 3D animated young woman from the start frame: same face shape, brown eyes, eyebrow shape, long wavy chestnut-brown hair with a messy bun, gold hoop earrings, cream hoodie, natural body proportions, and the same premium stylized 3D animated feature-film look with warm golden and purple lighting. Her lips stay softly closed or gently smiling, she does not talk. Smooth natural motion, correct anatomy, hands with five fingers, no face morphing, no flicker, no extra people, no new text or logos, vertical 9:16.
+
+------------------------------------------------------------------------
+C03 · сцена 03 · 7 с · старт-кадр: M02
+  Исходник: 4EC9C533-532D-48A0-BC0F-9F14B6A9A035.png — Задумчиво смотрит вверх с ручкой у подбородка; неоновая лампочка-идея, эскизы превращаются в фото (юрта, всадник с беркутом, девушка в такия), хлопушка
+  Камера: push-in medium → close · Эмоция: задумчивость → творческий восторг
+  PROMPT: She looks up at the glowing idea light bulb and gently taps the pen against her chin; her expression shifts from thoughtful curiosity to creative excitement with a bright smile. The bulb pulses brighter, the floating sketches and photos drift along the golden light ribbon, sparkles twinkle, the sunset outside the window glows. Slow camera push-in from a medium shot toward her face. Keep the exact same 3D animated young woman from the start frame: same face shape, brown eyes, eyebrow shape, long wavy chestnut-brown hair with a messy bun, gold hoop earrings, cream hoodie, natural body proportions, and the same premium stylized 3D animated feature-film look with warm golden and purple lighting. Her lips stay softly closed or gently smiling, she does not talk. Smooth natural motion, correct anatomy, hands with five fingers, no face morphing, no flicker, no extra people, no new text or logos, vertical 9:16.
+
+------------------------------------------------------------------------
+C04 · сцена 03 · 6 с · старт-кадр: M14
+  Исходник: F4D7E0AE-A404-49B1-AB01-1BC2DF2A7B00.png — Пишет в блокноте, смотрит на светящуюся лампочку; летают эскизы и фото (всадник, горы, юрта, замок)
+  Камера: tilt down face → hand · Эмоция: мечтательность, начинает писать
+  PROMPT: She gazes dreamily up at the glowing light bulb and smiles, then lowers her eyes to the notebook and writes with natural pen movement. The golden swirl around the bulb rotates slowly and the floating sketches sway gently. Camera tilts slowly down from her face to her writing hand. Keep the exact same 3D animated young woman from the start frame: same face shape, brown eyes, eyebrow shape, long wavy chestnut-brown hair with a messy bun, gold hoop earrings, cream hoodie, natural body proportions, and the same premium stylized 3D animated feature-film look with warm golden and purple lighting. Her lips stay softly closed or gently smiling, she does not talk. Smooth natural motion, correct anatomy, hands with five fingers, no face morphing, no flicker, no extra people, no new text or logos, vertical 9:16.
+
+------------------------------------------------------------------------
+C05 · сцена 04 · 8 с · старт-кадр: M01
+  Исходник: 8BAE9DBC-CB54-4D8A-8D45-FCAC1ECD897D.png — Алина печатает на ноутбуке, рука у щеки; над ней 4 светящихся кадра (девушка, всадник, пара, снежный барс); на столе раскадровка карандашом
+  Камера: medium → closer, parallax · Эмоция: сосредоточенность, лёгкая улыбка
+  PROMPT: She types naturally on the laptop keyboard with relaxed fingers, smiling softly and glancing up at the floating glowing picture frames. The frames light up one after another from top to bottom and drift slightly, golden sparkles flow between them toward the laptop, the desk lamp glows warmly. Slow camera move from a medium shot to a closer shot, gentle parallax. Keep the exact same 3D animated young woman from the start frame: same face shape, brown eyes, eyebrow shape, long wavy chestnut-brown hair with a messy bun, gold hoop earrings, cream hoodie, natural body proportions, and the same premium stylized 3D animated feature-film look with warm golden and purple lighting. Her lips stay softly closed or gently smiling, she does not talk. Smooth natural motion, correct anatomy, hands with five fingers, no face morphing, no flicker, no extra people, no new text or logos, vertical 9:16.
+
+------------------------------------------------------------------------
+C06 · сцена 05 · 8 с · старт-кадр: M10
+  Исходник: BA1F756C-95A0-4DD9-9EC9-C61F89E5C1D3.png — Печатает, рука у щеки; карточки персонажей (палитра, развороты, батыр, барс, мальчик, 3D-сетка), эскизы лиц на столе
+  Камера: slide left → right · Эмоция: вдумчивый выбор, довольный кивок
+  PROMPT: She studies the floating holographic character design cards with a thoughtful smile, then gives a small satisfied nod. The cards slide gently upward one after another and softly glow, the character portraits on them shimmer, purple and golden particles drift. Her fingers keep typing lightly. Smooth camera slide from left to right with gentle parallax. Keep the exact same 3D animated young woman from the start frame: same face shape, brown eyes, eyebrow shape, long wavy chestnut-brown hair with a messy bun, gold hoop earrings, cream hoodie, natural body proportions, and the same premium stylized 3D animated feature-film look with warm golden and purple lighting. Her lips stay softly closed or gently smiling, she does not talk. Smooth natural motion, correct anatomy, hands with five fingers, no face morphing, no flicker, no extra people, no new text or logos, vertical 9:16.
+
+------------------------------------------------------------------------
+C07 · сцена 06 · 6 с · старт-кадр: M01c
+  Кроп из M01 (500x889+220+640): крупный план рук на клавиатуре + блокнот + раскадровка
+  Камера: very slow push-in, macro · Эмоция: (руки крупно)
+  PROMPT: Close-up: her hands type naturally on the glowing laptop keyboard, fingers moving with a realistic rhythm. Tiny golden particles rise from the keys and float up past the open notebook; the pencil storyboard sketches on the desk catch soft moving warm light. Very slow push-in, shallow depth of field. Realistic hands with five fingers, smooth natural motion, no morphing, no flicker, no new text or logos, vertical 9:16.
+
+------------------------------------------------------------------------
+C08 · сцена 06 · 7 с · старт-кадр: M03
+  Исходник: A597E159-F580-45CD-9AEF-FDBB6BCBF40A.png — Тянется рукой к светящимся кинолентам (орёл, пара, всадник, барс); наушники и камера на столе
+  Камера: push-in, parallax · Эмоция: мечтательная улыбка
+  PROMPT: She reaches up gracefully toward the glowing film strips; as her fingertips approach, the frames on the strips light up brighter, the strips slowly flow together and golden sparkles swirl into a single point of light. She smiles dreamily, natural blinking, hair moving softly, steam rising from the mug. Slow cinematic push-in with parallax. Keep the exact same 3D animated young woman from the start frame: same face shape, brown eyes, eyebrow shape, long wavy chestnut-brown hair with a messy bun, gold hoop earrings, cream hoodie, natural body proportions, and the same premium stylized 3D animated feature-film look with warm golden and purple lighting. Her lips stay softly closed or gently smiling, she does not talk. Smooth natural motion, correct anatomy, hands with five fingers, no face morphing, no flicker, no extra people, no new text or logos, vertical 9:16.
+
+------------------------------------------------------------------------
+C09 · сцена 07 · 7 с · старт-кадр: M07
+  Исходник: 288AA0D4-B968-4524-850A-58BEE5469681.png — Голографические экраны: эскиз → готовое изображение девушки с конём; внизу монтажная дорожка; восторг
+  Камера: reveal up, DOF shift · Эмоция: искреннее восхищение
+  PROMPT: On the holographic screens the pencil sketch transforms into the colorful finished image with a soft magical shimmer sweeping across it, light flowing along the arrow between them. She watches with genuine excitement: eyes widening, a delighted smile, hands slightly open in wonder, natural blinking. Slow cinematic camera reveal moving slightly upward with a subtle depth-of-field shift. Keep the exact same 3D animated young woman from the start frame: same face shape, brown eyes, eyebrow shape, long wavy chestnut-brown hair with a messy bun, gold hoop earrings, cream hoodie, natural body proportions, and the same premium stylized 3D animated feature-film look with warm golden and purple lighting. Her lips stay softly closed or gently smiling, she does not talk. Smooth natural motion, correct anatomy, hands with five fingers, no face morphing, no flicker, no extra people, no new text or logos, vertical 9:16.
+
+------------------------------------------------------------------------
+C10 · сцена 08 · 8 с · старт-кадр: M04
+  Исходник: 07CDD2D0-1CB4-49D7-9B77-CFB073E416C1.png — Худи с надписью ALINA AI CREATOR, протягивает ладонь с искрами к зрителю; неон AI; киноленты с героями
+  Камера: push-in, parallax · Эмоция: кадр оживает, улыбка теплеет
+  PROMPT: The shot begins completely still, then slowly comes to life: the golden sparkles in her open palm start to twinkle and float, her hair begins to move in a gentle breeze, she blinks, breathes and her smile grows warmer, the film strips behind her start to flow, steam rises from the mug, the light shifts softly. Smooth cinematic push-in with realistic parallax. Keep the exact same 3D animated young woman from the start frame: same face shape, brown eyes, eyebrow shape, long wavy chestnut-brown hair with a messy bun, gold hoop earrings, cream hoodie, natural body proportions, and the same premium stylized 3D animated feature-film look with warm golden and purple lighting. Her lips stay softly closed or gently smiling, she does not talk. Smooth natural motion, correct anatomy, hands with five fingers, no face morphing, no flicker, no extra people, no new text or logos, vertical 9:16.
+
+------------------------------------------------------------------------
+C11 · сцена 09 · 8 с · старт-кадр: K1
+  Новый ключевой кадр (см. KEYFRAMES ниже)
+  Камера: slow push-in to face · Эмоция: вслушивается → довольная улыбка
+  PROMPT: Wearing the headphones, she listens carefully to a voice recording with eyes half-closed in concentration, gently adjusts the laptop touchpad, then smiles happily when the sound is right and nods softly. Soft glowing sound waves pulse in the air near the microphone. Warm cinematic light, slow camera push-in toward her face. Keep the exact same 3D animated young woman from the start frame: same face shape, brown eyes, eyebrow shape, long wavy chestnut-brown hair with a messy bun, gold hoop earrings, cream hoodie, natural body proportions, and the same premium stylized 3D animated feature-film look with warm golden and purple lighting. Her lips stay softly closed or gently smiling, she does not talk. Smooth natural motion, correct anatomy, hands with five fingers, no face morphing, no flicker, no extra people, no new text or logos, vertical 9:16.
+
+------------------------------------------------------------------------
+C12 · сцена 10 · 8 с · старт-кадр: M09
+  Исходник: 07BDFC0D-9179-4134-B091-9CCC895AEC12.png — Рука на мышке, голографическая доска: раскадровка → батыр → развороты персонажа → локации
+  Камера: dolly right, parallax · Эмоция: концентрация → удовлетворение
+  PROMPT: She moves the mouse with small precise movements, eyes following the holographic editing board; the panels light up one after another from left to right, small frames slide into place along the glowing lines and light pulses travel across the board. She concentrates, then smiles with satisfaction. Smooth slow camera dolly to the right with parallax. Keep the exact same 3D animated young woman from the start frame: same face shape, brown eyes, eyebrow shape, long wavy chestnut-brown hair with a messy bun, gold hoop earrings, cream hoodie, natural body proportions, and the same premium stylized 3D animated feature-film look with warm golden and purple lighting. Her lips stay softly closed or gently smiling, she does not talk. Smooth natural motion, correct anatomy, hands with five fingers, no face morphing, no flicker, no extra people, no new text or logos, vertical 9:16.
+
+------------------------------------------------------------------------
+C13 · сцена 11 · 7 с · старт-кадр: M10c
+  Кроп из M10 (560x996+150+250): крупный план лица и ноутбука
+  Камера: close-up, subtle push · Эмоция: удивление → смущение → смех
+  PROMPT: She looks at the laptop screen, her eyebrows suddenly rise in surprise, her expression turns into mild amused confusion, then she bursts into a natural warm laugh, closing her eyes and shaking her head slightly, and goes back to typing with a smile. Expressive eyebrows, natural facial animation, the holographic cards behind her drift gently. Slow subtle push-in. Keep the exact same 3D animated young woman from the start frame: same face shape, brown eyes, eyebrow shape, long wavy chestnut-brown hair with a messy bun, gold hoop earrings, cream hoodie, natural body proportions, and the same premium stylized 3D animated feature-film look with warm golden and purple lighting. Her lips stay softly closed or gently smiling, she does not talk. Smooth natural motion, correct anatomy, hands with five fingers, no face morphing, no flicker, no extra people, no new text or logos, vertical 9:16.
+
+------------------------------------------------------------------------
+C14 · сцена 12 · 8 с · старт-кадр: M08
+  Исходник: 6B9ADA29-CF82-4164-B22C-7A7ED3BAF1B4.png — Стоит со скрещёнными руками, в полный рост (джинсы), большой монитор со степью и юртой, ноутбук с монтажом, киноленты
+  Камера: slow pull-back · Эмоция: гордость → вдохновляющая улыбка в камеру
+  PROMPT: She stands confidently with her arms crossed, looks proudly at the big screen beside her, then turns her head toward the camera with a warm, inspiring smile. The glowing film strips around the studio slowly flow, the eagle on the screen flaps its wings, sparkles drift. Slow cinematic camera pull-back revealing the whole creative studio. Keep the exact same 3D animated young woman from the start frame: same face shape, brown eyes, eyebrow shape, long wavy chestnut-brown hair with a messy bun, gold hoop earrings, cream hoodie, natural body proportions, and the same premium stylized 3D animated feature-film look with warm golden and purple lighting. Her lips stay softly closed or gently smiling, she does not talk. Smooth natural motion, correct anatomy, hands with five fingers, no face morphing, no flicker, no extra people, no new text or logos, vertical 9:16.
+
+------------------------------------------------------------------------
+C15 · сцена 12 · 7 с · старт-кадр: M06
+  Исходник: 5F096517-270C-42AC-8C78-25C48CA37492.png — Протягивает руку к зрителю, спираль киноленты (орёл, пара, конь, барс), хлопушка, камера
+  Камера: push toward hand · Эмоция: приглашение
+  PROMPT: She stretches her open hand toward the camera as an invitation; golden light ribbons spiral from her fingertips through the floating film strips and the scenes on the film frames gently come alive. Warm inspiring smile, natural blinking, hair moving softly. Slow camera push toward her hand. Keep the exact same 3D animated young woman from the start frame: same face shape, brown eyes, eyebrow shape, long wavy chestnut-brown hair with a messy bun, gold hoop earrings, cream hoodie, natural body proportions, and the same premium stylized 3D animated feature-film look with warm golden and purple lighting. Her lips stay softly closed or gently smiling, she does not talk. Smooth natural motion, correct anatomy, hands with five fingers, no face morphing, no flicker, no extra people, no new text or logos, vertical 9:16.
+
+------------------------------------------------------------------------
+C16 · сцена 12 · 8 с · старт-кадр: M11
+  Исходник: 133AC8EC-06BA-42C2-BA0F-A96E9D31678B.png — Тянет руку в камеру, за спиной портал в степь (горы, юрты, всадники, беркут)
+  Камера: slow pull-back · Эмоция: радостное приглашение в портал
+  PROMPT: She reaches her hand toward the camera with a joyful welcoming smile, inviting the viewer into the glowing portal behind her; inside the portal horsemen ride across the steppe, the eagle soars and the yurts glow at sunset while the portal ring swirls with golden and purple light. Natural blinking, hair moving in a soft breeze. Slow cinematic camera pull-back. Keep the exact same 3D animated young woman from the start frame: same face shape, brown eyes, eyebrow shape, long wavy chestnut-brown hair with a messy bun, gold hoop earrings, cream hoodie, natural body proportions, and the same premium stylized 3D animated feature-film look with warm golden and purple lighting. Her lips stay softly closed or gently smiling, she does not talk. Smooth natural motion, correct anatomy, hands with five fingers, no face morphing, no flicker, no extra people, no new text or logos, vertical 9:16.
+
+========================================================================
+KEYFRAMES (новые кадры, которых нет в папке)
+K1 · сцена 09 · модель nano_banana_pro · референсы: M03, M01
+  PROMPT: Using the reference images, create a new frame of the exact same 3D animated character: same face, brown eyes, eyebrow shape, long wavy chestnut hair with a messy bun, gold hoop earrings, cream hoodie, same premium Pixar-like 3D style and warm golden-purple studio lighting. She sits at her creative desk wearing the cream over-ear headphones on her ears, listening carefully with softly focused eyes and a gentle smile; a small studio condenser microphone on a stand in front of her, an open laptop, a subtle glowing golden sound waveform floating in the air beside the microphone, cozy studio with plants, a film reel and a warm lamp, purple neon accents. Vertical 9:16 medium close-up. No text, no logos.
