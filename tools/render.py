@@ -13,6 +13,14 @@ cv2.setNumThreads(1)
 W, H = 1080, 1920
 A = ROOT + "/assets/"
 VERSION = "v1"
+P = tl.PROFILES["v1"]
+
+
+def apply_version(v):
+    global VERSION, P, T_D, T_CARD, T_FIN, T_CTA
+    VERSION = v
+    P = tl.configure(v)
+    T_D, T_CARD, T_FIN, T_CTA = P["T_D"], P["T_CARD"], P["T_FIN"], P["T_CTA"]
 
 G = {}  # lazily-initialised globals per process
 
@@ -21,7 +29,7 @@ def init():
     if G:
         return
     G["clips"] = {k: np.memmap(f"{ROOT}/raw/{k}.rgb", np.uint8, "r", shape=(121, H, W, 3)) for k in ("c1", "c2", "c3", "c4", "c5")}
-    lay = json.load(open(A + "card_layout.json"))
+    lay = json.load(open(A + P["LAYOUT"]))
     G["K"] = lay["K"]
     G["card_base"] = load_rgba(A + "card_base.png")
     els = []
@@ -33,8 +41,9 @@ def init():
     G["host_cy"] = [e for e in els if e["key"] == "host1"][0]["cy"]
     meta = json.load(open(A + "text_meta.json"))
     G["meta"] = meta
-    G["subs"] = [load_rgba(A + s["file"]) for s in meta["subs"]]
-    G["cues"] = tl.subtitle_cues([s["lines"] for s in meta["subs"]])
+    subs = [s for s in meta["subs"] if (s["sentence"] - 1) not in P["DROP_SENT"]]
+    G["subs"] = [load_rgba(A + s["file"]) for s in subs]
+    G["cues"] = tl.subtitle_cues([s["lines"] for s in subs])
     fw = tl.final_words()
     G["fin_words"] = []
     for i, m in enumerate(meta["title"]):
@@ -81,11 +90,11 @@ def init():
         (T_B + 0.45, 560, 1000, 100, 700, 40, 1.5, 2, 1.0),
         (T_C - 0.05, 540, 900, 60, 700, 120, 1.2, 3, 1.0),
         (T_CARD + 0.35, 540, 300, 70, 420, 380, 1.4, 4, 0.9),
-        (16.85, 540, 0, 55, 380, 230, 1.5, 5, 0.9),       # cy resolved at runtime (POTUSIM)
-        (31.50, 540, 1515, 110, 750, 120, 1.8, 6, 1.1),
-        (32.05, 540, 255, 50, 380, 90, 1.4, 7, 0.9),
+        (P["HOST_BURST"], 540, 0, 55, 380, 230, 1.5, 5, 0.9),       # cy resolved at runtime (POTUSIM)
+        (T_FIN + 2.35, 540, 1515, 110, 750, 120, 1.8, 6, 1.1),
+        (T_FIN + 2.90, 540, 255, 50, 380, 90, 1.4, 7, 0.9),
     ]
-    G["cta_burst"] = (34.85, 540, 1150, 70, 500, 160, 1.5, 8, 1.0)
+    G["cta_burst"] = (T_CTA + 1.25, 540, 1150, 70, 500, 160, 1.5, 8, 1.0)
 
 
 # ------------------------------------------------------------------ helpers
@@ -350,12 +359,13 @@ def card_transform(t):
     cx, cy = 540.0, 140 + hd / 2
     u = ease_out(ramp(t, T_CARD, T_CARD + 0.85), 3)
     alpha = ramp(t, T_CARD, T_CARD + 0.30)
-    yoff = (1 - u) * 330
+    yoff = (1 - u) * P["ENTRY_YOFF"]
     s = 0.88 + 0.12 * u
     theta = math.radians((1 - u) * 22)
     # push-in toward the hosts block while POTUSIM SHOW is announced, then back
-    z = 1 + 0.075 * ease(ramp(t, 16.2, 17.3)) - 0.075 * ease(ramp(t, 19.55, 20.35))
-    z2 = 1 + 0.05 * ease(ramp(t, 25.4, 29.0))   # slow drift toward the camera while the music builds
+    p0, p1, p2, p3 = P["PUSH"]
+    z = 1 + 0.075 * ease(ramp(t, p0, p1)) - 0.075 * ease(ramp(t, p2, p3))
+    z2 = 1 + 0.05 * ease(ramp(t, *P["DRIFT"]))   # slow drift toward the camera while the music builds
     fy = 140 + hd - 25
     fx = 540.0
     pts_src = np.float32([[0, 0], [CW, 0], [CW, CH], [0, CH]])
@@ -422,7 +432,7 @@ def card_particles(canvas, t):
 
 # ------------------------------------------------------------------ scene backgrounds
 def background(t):
-    v2 = VERSION == "v2"
+    v2 = P["CTA"]
     if t < T_B:
         src = 0.25 + t * 1.17
         img = clip_frame("c1", src)
@@ -441,7 +451,7 @@ def background(t):
         else:
             img = zoom(img, 1.0 + 0.025 * ramp(t, T_B + 0.35, T_C))
     elif t < T_D:
-        src = 1.2 + (t - T_C) * (3.8 / 3.6)
+        src = 1.2 + (t - T_C) * (3.8 / (T_D - T_C))
         img = clip_frame("c3", src)
         s = 1.0 + 0.05 * ramp(t, T_C, T_D)
         if t > T_D - 0.3:
@@ -495,7 +505,7 @@ def snow_density(t):
 def render_frame(fi):
     init()
     t = fi / FPS
-    v2 = VERSION == "v2"
+    v2 = P["CTA"]
     img = background(t)
     img = img * G["vig"]
     img = bloom(img, 0.72, 0.28)
@@ -569,7 +579,7 @@ def render_frame(fi):
             paste_over_subpix(canvas, s, (W - w) / 2, 1545 - h / 2 + dy, ai)
         img = canvas[:, :, :3]
     # end
-    end = tl.END[VERSION]
+    end = P["END"]
     fade = ease(ramp(t, end - 0.5, end - 1 / FPS))
     if fade > 0:
         img = img * (1 - 0.86 * fade)
@@ -577,7 +587,7 @@ def render_frame(fi):
 
 
 def finale(img, t):
-    v2 = VERSION == "v2"
+    v2 = P["CTA"]
     out_a = 1.0
     if v2:
         out_a = 1 - ease(ramp(t, T_CTA, T_CTA + 0.45))
@@ -596,7 +606,7 @@ def finale(img, t):
             r = cv2.resize(r, (int(ww * sc), int(h * sc)), interpolation=cv2.INTER_LINEAR)
         paste_over_subpix(canvas, r, w["x"] - (r.shape[1] - ww) / 2, w["y"] - (r.shape[0] - h) / 2 + (1 - a) * 12, a)
     # 2027
-    ty = 31.45
+    ty = T_FIN + 2.30
     a = ease_out(ramp(t, ty, ty + 0.45)) * out_a
     if a > 0:
         u = ramp(t, ty, ty + 0.7)
@@ -607,7 +617,7 @@ def finale(img, t):
         r = cv2.resize(r, (int(r.shape[1] * sc * 0.84), int(r.shape[0] * sc * 0.84)), interpolation=cv2.INTER_LINEAR)
         paste_over_subpix(canvas, r, (W - r.shape[1]) / 2, 1515 - r.shape[0] / 2, a)
     # logo badge
-    tlg = 32.0
+    tlg = T_FIN + 2.85
     a = ease_out(ramp(t, tlg, tlg + 0.5)) * out_a
     if a > 0:
         sc = (0.70 + 0.07 * ease_out(ramp(t, tlg, tlg + 0.6)))
@@ -620,7 +630,8 @@ def finale(img, t):
 
 
 def cta(canvas, t):
-    z = 1 + 0.035 * ease(ramp(t, 34.0, 38.6))
+    c0 = T_CTA + 0.40
+    z = 1 + 0.035 * ease(ramp(t, c0, P["END"]))
     def place(r, x, y, a):
         if z != 1:
             h, w = r.shape[:2]
@@ -630,20 +641,20 @@ def cta(canvas, t):
             paste_over_subpix(canvas, r2, cxe - r2.shape[1] / 2, cye - r2.shape[0] / 2, a)
         else:
             paste_over_subpix(canvas, r, x, y, a)
-    items = (("cta_l1", 34.00, 875), ("cta_l2", 34.18, 970))
+    items = (("cta_l1", c0, 875), ("cta_l2", c0 + 0.18, 970))
     for key, t0, yc in items:
         a = ease_out(ramp(t, t0, t0 + 0.5))
         if a <= 0:
             continue
         r = G[key]
         place( r, (W - r.shape[1]) / 2, yc - r.shape[0] / 2 + (1 - a) * 22, a)
-    a = ease_out(ramp(t, 34.45, 35.0))
+    a = ease_out(ramp(t, c0 + 0.45, c0 + 1.0))
     if a > 0:
         d = G["div"]
         dw = max(int(d.shape[1] * (0.4 + 0.6 * a)), 2)
         dd = cv2.resize(d, (dw, d.shape[0]), interpolation=cv2.INTER_AREA)
         place( dd, (W - dw) / 2, 1058 - d.shape[0] / 2, a)
-    t0 = 34.75
+    t0 = c0 + 0.75
     a = ease_out(ramp(t, t0, t0 + 0.5))
     if a > 0:
         r = G["cta_l3"]
@@ -664,8 +675,7 @@ def cta(canvas, t):
 
 
 def main():
-    global VERSION
-    VERSION = sys.argv[1]
+    apply_version(sys.argv[1])
     if len(sys.argv) > 3 and sys.argv[2] == "--frames":
         init()
         os.makedirs(ROOT + "/preview", exist_ok=True)
@@ -675,7 +685,7 @@ def main():
             cv2.imwrite(f"{ROOT}/preview/{VERSION}_{float(ts):06.2f}.jpg", cv2.cvtColor(fr, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 90])
         return
     out = sys.argv[2]
-    n = int(round(tl.END[VERSION] * FPS))
+    n = int(round(P["END"] * FPS))
     from multiprocessing import Pool
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-pix_fmt", "yuv420p", "-profile:v", "high", "-tune", "film", out]
@@ -692,8 +702,7 @@ def main():
 
 
 def _set_version(v):
-    global VERSION
-    VERSION = v
+    apply_version(v)
 
 
 if __name__ == "__main__":

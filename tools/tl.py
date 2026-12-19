@@ -25,6 +25,43 @@ APPEAR = {
 SHIMMER = {"hdr1": [13.55, 26.95], "hdr2": [27.05], "date": [26.35], "host1": [16.95, 18.4, 27.65], "close1": [24.2], "close2": [24.35]}
 
 
+# ---------------------------------------------------------------- per-version profiles
+# v2 = public Instagram cut: the date / time / venue / address sentence is removed (closed partners' event),
+# the music loses exactly one 4-bar phrase (downbeats 14.603 -> 21.797 s), and the card shows no date or venue.
+MUSIC_CUT = (14.603 - 0.015, 21.797 - 0.015)
+D_CUT = MUSIC_CUT[1] - MUSIC_CUT[0]
+PROFILES = {
+    "v1": dict(
+        T_D=T_D, T_CARD=T_CARD, T_FIN=T_FIN, T_CTA=T_CTA, END=END["v1"], CTA=False,
+        VO_OFF=list(VO_OFF), LAYOUT="card_layout.json", DROP_SENT=set(),
+        APPEAR=dict(APPEAR), SHIMMER=dict(SHIMMER),
+        PUSH=(16.2, 17.3, 19.55, 20.35), DRIFT=(25.4, 29.0), HOST_BURST=16.85, MUSIC_CUT=None, ENTRY_YOFF=330,
+    ),
+    "v2": dict(
+        T_D=10.43, T_CARD=11.35, T_FIN=T_FIN - D_CUT, T_CTA=T_CTA - D_CUT,
+        END=round((END["v2"] - D_CUT) * FPS) / FPS, CTA=True,
+        VO_OFF=[0.63, 0.71, None, 11.0 - 14.72, 15.1 - 18.94, VO_OFF[5] - D_CUT],
+        LAYOUT="card_layout_public.json", DROP_SENT={2},
+        APPEAR={"hdr1": 11.65, "hdr2": 11.78, "div1": 11.90, "greet": 11.98, "inv1": 12.08, "inv2": 12.16,
+                "div2": 12.22, "host0": 12.30, "host1": 12.42, "host2": 12.95,
+                "div3": 15.00, "dress0": 15.10, "dress1": 15.35, "dress2": 15.50,
+                "close1": 18.35, "close2": 18.55},
+        SHIMMER={"hdr1": [12.05], "host1": [12.70, 13.9], "close1": [19.0], "close2": [19.15], "hdr2": [19.9]},
+        PUSH=(12.25, 13.25, 14.5, 15.2), DRIFT=(18.6, T_FIN - D_CUT), HOST_BURST=12.65, MUSIC_CUT=MUSIC_CUT, ENTRY_YOFF=130,
+    ),
+}
+PROFILE = PROFILES["v1"]
+
+
+def configure(ver):
+    """Switch the module-level timeline to a version profile."""
+    global PROFILE, T_D, T_CARD, T_FIN, T_CTA, VO_OFF, APPEAR, SHIMMER
+    PROFILE = PROFILES[ver]
+    T_D, T_CARD, T_FIN, T_CTA = PROFILE["T_D"], PROFILE["T_CARD"], PROFILE["T_FIN"], PROFILE["T_CTA"]
+    VO_OFF, APPEAR, SHIMMER = PROFILE["VO_OFF"], PROFILE["APPEAR"], PROFILE["SHIMMER"]
+    return PROFILE
+
+
 def _norm(w):
     return re.sub(r"[^\w]", "", w.lower())
 
@@ -61,6 +98,8 @@ def vo_words():
             e = min(e, SENT_SPEECH[si][1] + 0.05)
         if i + 1 < len(words):
             e = min(e, words[i + 1][1])
+        if VO_OFF[si] is None:
+            continue
         out.append(dict(w=w, s=s + VO_OFF[si], e=e + VO_OFF[si], sent=si))
     return out
 

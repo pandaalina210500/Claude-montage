@@ -59,7 +59,9 @@ def onepole(x, att, rel):
 
 def main():
     ver = sys.argv[1]
-    end = tl.END[ver]
+    P = tl.configure(ver)
+    end = P["END"]
+    T_D, T_CARD, T_FIN, T_CTA = P["T_D"], P["T_CARD"], P["T_FIN"], P["T_CTA"]
     N = int(round(end * SR))
 
     # ---------------- voice-over: cut at gap midpoints, re-time per sentence
@@ -69,6 +71,8 @@ def main():
     cuts = [0.0] + [(sp[i][1] + sp[i + 1][0]) / 2 for i in range(len(sp) - 1)] + [len(vo) / SR]
     vobus = np.zeros((N, 2), np.float32)
     for i in range(len(sp)):
+        if tl.VO_OFF[i] is None:          # sentence removed in this version
+            continue
         a, b = int(cuts[i] * SR), int(cuts[i + 1] * SR)
         seg = fade(vo[a:b].copy(), 0.015, 0.03)
         place(vobus, seg, cuts[i] + tl.VO_OFF[i])
@@ -85,7 +89,16 @@ def main():
     # ---------------- music
     mus = load(ROOT + "/music/music_a.mp3")
     musbus = np.zeros((N, 2), np.float32)
-    m = mus[:N].copy()
+    if P["MUSIC_CUT"]:
+        # remove exactly one 4-bar phrase, cutting on two matching downbeats with a short equal-power crossfade
+        c0, c1 = (int(round(x * SR)) for x in P["MUSIC_CUT"])
+        xf = int(0.03 * SR)
+        w = np.sin(np.linspace(0, np.pi / 2, xf))[:, None]
+        joint = mus[c0:c0 + xf] * w[::-1] + mus[c1:c1 + xf] * w
+        mus_v = np.concatenate([mus[:c0], joint, mus[c1 + xf:]])
+    else:
+        mus_v = mus
+    m = mus_v[:N].copy()
     if ver == "v1":
         m = m[:N]
         k0, k1 = int(34.0 * SR), N
@@ -95,7 +108,7 @@ def main():
         # gentle reprise of the bell intro under the call-to-action
         rep = mus[int(0.55 * SR):int(5.6 * SR)].copy()
         rep = fade(rep, 0.9, 0.5)
-        place(musbus, rep, 34.1, db(-3))
+        place(musbus, rep, T_CTA + 0.5, db(-3))
     musbus *= db(-17.5 - rms_db(mus[int(8 * SR):int(30 * SR)]))       # music body RMS -> -17.5 dBFS (before ducking)
 
     # ---------------- sidechain ducking from the VO
@@ -128,7 +141,20 @@ def main():
         (T_FIN - 0.05, "fireworks", -8), (31.45, "fireworks", -8), (32.05, "chime", -7),
     ]
     if ver == "v2":
-        cues += [(34.00, "sparkle", -11), (34.80, "ding", -11)]
+        A = P["APPEAR"]
+        cues = [
+            (0.05, "chime", -5), (0.30, "sparkle", -11),
+            (T_B - 0.10, "whoosh", -12),
+            (4.22, "seal", -6), (4.30, "sparkle", -10), (4.52, "whoosh", -10),
+            (5.25, "riser", -12), (7.15, "whoosh", -10), (7.45, "door", -10),
+            (T_D - 0.05, "bells", -11), (T_D + 0.12, "toast", -13),
+            (T_CARD + 0.03, "paper", -11), (T_CARD + 0.15, "sparkle", -13),
+            (A["host1"] - 0.10, "sparkle", -13), (P["HOST_BURST"] + 0.10, "ding", -13),
+            (A["div3"], "sparkle", -15), (A["close1"] + 0.05, "sparkle", -14),
+            (T_FIN - 2.15, "riser", -13), (T_FIN - 0.40, "whoosh", -10),
+            (T_FIN - 0.05, "fireworks", -8), (T_FIN + 2.30, "fireworks", -8), (T_FIN + 2.90, "chime", -7),
+            (T_CTA + 0.40, "sparkle", -11), (T_CTA + 1.20, "ding", -11),
+        ]
     sfxbus = np.zeros((N, 2), np.float32)
     for t, k, g in cues:
         if t < end:
