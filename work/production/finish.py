@@ -267,6 +267,23 @@ def smooth_gain(target, attack=0.08, release=0.5):
         np.concatenate([np.repeat(out, step), np.full(len(target) - len(out) * step, out[-1])])
 
 
+def fill_gaps(active, max_gap):
+    """Keep the voice mask on through pauses shorter than max_gap s, so a fast cut does not pump the music."""
+    if max_gap <= 0:
+        return active
+    step = SR // 1000
+    a = active[::step] > 0.5
+    idx = np.flatnonzero(a)
+    if len(idx) > 1:
+        gaps = np.diff(idx)
+        for i in np.flatnonzero((gaps > 1) & (gaps <= int(max_gap * 1000))):
+            a[idx[i]:idx[i + 1]] = True
+    out = np.repeat(a.astype(np.float32), step)
+    if len(out) < len(active):
+        out = np.concatenate([out, np.full(len(active) - len(out), out[-1], np.float32)])
+    return out[:len(active)]
+
+
 def music_track(n):
     for name in ("MUSIC_TRACK.wav", "MUSIC_TRACK.mp3"):
         p = os.path.join(AUDIO, "music", name)
@@ -306,13 +323,13 @@ def mix(tl):
     g_fx = np.ones(n, np.float32)
     if have_vo:
         env = envelope(vo)
-        active = (env > 0.004).astype(np.float32)
+        active = fill_gaps((env > 0.004).astype(np.float32), tl.get("duck_hold", 0.0))
         tgt = 1.0 - active * (1 - db(-18))
         g = smooth_gain(tgt, 0.06, 0.45)
         g_fx = smooth_gain(1.0 - active * (1 - db(-5)), 0.03, 0.3)
     else:
         g = np.full(n, db(-6), np.float32)
-    mus *= (shape * g)[:, None] * db(-4 if not temp else -8)
+    mus *= (shape * g)[:, None] * db((-4 if not temp else -8) + tl.get("music_gain_db", 0.0))
     sfx = np.zeros((n, 2), np.float32)
     cache = {}
     for e in tl["sfx"]:

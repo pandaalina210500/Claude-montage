@@ -69,6 +69,8 @@ DEFAULT_GAP = 0.28
 END_HOLD = 2.7
 BEAT0, BEAT = 100.65, 0.75   # beat grid of the music track (80 bpm), measured
 MUSIC_END = 166.6            # where the score has faded to about -37 dB
+MUSIC_GAIN_DB = -1.5         # this part of the score is ~2 dB louder than its average
+DUCK_HOLD = 0.8              # music stays down through the short gaps between sentences
 
 
 # ------------------------------------------------------- Instagram handle
@@ -413,6 +415,8 @@ class ShortTimeline(edit.Timeline):
         super().export_json(path)
         data = json.load(open(path, encoding="utf-8"))
         data["music_offset"] = self.music_offset
+        data["music_gain_db"] = MUSIC_GAIN_DB
+        data["duck_hold"] = DUCK_HOLD
         data["vo_dir"] = os.path.relpath(VO_SHORT, ROOT)
         json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
