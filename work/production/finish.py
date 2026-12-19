@@ -28,6 +28,7 @@ SUBS = os.path.join(ROOT, "subs")
 BUILD = os.path.join(ROOT, "build")
 FINAL = os.path.join(ROOT, "final")
 SR = 48000
+VO_DIR = os.path.join(AUDIO, "vo")
 VO = plan.load_vo_lines(os.path.join(ROOT, "script", "vo_lines_kk.txt"))
 
 SUB_FONT = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
@@ -168,7 +169,7 @@ def srt_time(t):
     return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 
 
-def build_subs(tl, timing):
+def build_subs(tl, timing, base="ALINA_SUBTITLES"):
     os.makedirs(SUBS, exist_ok=True)
     events = []
     for v in tl["vo"]:
@@ -211,9 +212,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         srt_lines.append(f"{i + 1}\n{srt_time(s)} --> {srt_time(e)}\n" + "\n".join(lines) + "\n")
     for v in tl["vo"]:
         txt_lines.append(VO[v["key"]])
-    open(os.path.join(SUBS, "ALINA_SUBTITLES.ass"), "w", encoding="utf-8").write(header + "\n".join(ass_lines) + "\n")
-    open(os.path.join(SUBS, "ALINA_SUBTITLES.srt"), "w", encoding="utf-8").write("\n".join(srt_lines))
-    open(os.path.join(SUBS, "ALINA_SUBTITLES.txt"), "w", encoding="utf-8").write(
+    open(os.path.join(SUBS, base + ".ass"), "w", encoding="utf-8").write(header + "\n".join(ass_lines) + "\n")
+    open(os.path.join(SUBS, base + ".srt"), "w", encoding="utf-8").write("\n".join(srt_lines))
+    open(os.path.join(SUBS, base + ".txt"), "w", encoding="utf-8").write(
         f"{plan.PROJECT_TITLE} — {plan.AUTHOR}\nДиктор мәтіні (қазақ тілі)\n\n" + "\n\n".join(txt_lines) + "\n")
     return ev
 
@@ -279,11 +280,14 @@ def mix(tl):
     vo = np.zeros((n, 2), np.float32)
     have_vo = False
     for v in tl["vo"]:
-        p = os.path.join(AUDIO, "vo", v["key"] + ".wav")
+        p = os.path.join(VO_DIR, v["key"] + ".wav")
         if os.path.exists(p):
             place(vo, load_wav(p), v["start"])
             have_vo = True
     mus, temp = music_track(n)
+    if tl.get("music_offset") and not temp:
+        # a shorter cut uses a later part of the score, chosen so the score's own ending lands on the end card
+        mus = mus[int(round(tl["music_offset"] * SR)):]
     short = tl["duration"] - len(mus) / SR
     if not temp and 0 < short <= 6:
         # the score is only slightly shorter than the film: start it a touch later so that

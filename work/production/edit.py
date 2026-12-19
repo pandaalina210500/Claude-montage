@@ -1006,6 +1006,8 @@ def layout(timing):
 
 # --------------------------------------------------------------- timeline
 class Timeline:
+    vo_dir = os.path.join(AUDIO, "vo")
+
     def __init__(self, mode="animatic"):
         self.mode = mode
         self.timing, self.real_vo = load_timing(mode)
@@ -1040,7 +1042,7 @@ class Timeline:
         """Amplitude envelope (100 Hz) of a VO line: real audio if available, else synthetic."""
         if key in self._vo_env_cache:
             return self._vo_env_cache[key]
-        p = os.path.join(AUDIO, "vo", key + ".wav")
+        p = os.path.join(self.vo_dir, key + ".wav")
         if os.path.exists(p):
             raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", p, "-ac", "1", "-ar", "4800", "-f", "f32le", "-"],
                                  capture_output=True).stdout
@@ -1286,7 +1288,10 @@ class Timeline:
         self.sfx_at(endcard_t + 0.15, "final_impact", -9)
         self.sfx_at(e_st + ph_e[2], "shimmer", -12)
 
-        # sort & extend for transitions
+        self.finish_segments()
+
+    def finish_segments(self):
+        # extend segments around each cut for the transitions
         for i, seg in enumerate(self.segs):
             d_in = seg.trans[1]
             d_out = self.segs[i + 1].trans[1] if i + 1 < len(self.segs) else 0.0

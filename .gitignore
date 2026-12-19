@@ -10,3 +10,4 @@ __pycache__/
 work/audio/vo/
 work/audio/music/
 work/audio/*.wav
+work/audio/vo_short/

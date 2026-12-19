@@ -51,9 +51,9 @@ def video_checks(path):
                 freezes=[(float(s), float(d)) for s, d in zip(freezes, fends)])
 
 
-def balance():
+def balance(timeline="timeline_final.json"):
     import finish
-    tl = json.load(open(os.path.join(BUILD, "timeline_final.json"), encoding="utf-8"))
+    tl = json.load(open(os.path.join(BUILD, timeline), encoding="utf-8"))
     total, vo, temp, have = finish.mix(tl)
     bed = total - vo
     sr = finish.SR
@@ -70,8 +70,8 @@ def balance():
                 music_is_temp=temp)
 
 
-def subs():
-    srt = open(os.path.join(SUBS, "ALINA_SUBTITLES.srt"), encoding="utf-8").read().strip().split("\n\n")
+def subs(name="ALINA_SUBTITLES.srt"):
+    srt = open(os.path.join(SUBS, name), encoding="utf-8").read().strip().split("\n\n")
     ev = []
     for blk in srt:
         ls = blk.split("\n")
