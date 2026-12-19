@@ -86,7 +86,7 @@ def wrap(s, f=None):
         l1, l2 = " ".join(words[:i]), " ".join(words[i:])
         w1, w2 = f.getlength(l1), f.getlength(l2)
         if w1 <= SUB_MAXW and w2 <= SUB_MAXW:
-            score = abs(w1 - w2) + (0 if l1[-1] in ",—" else 40) + (400 if (words[i - 1].lower(), words[i].lower()) in KEEP else 0)
+            score = abs(w1 - w2) + (0 if l1[-1] in ",—" else 40) + (900 if (words[i - 1].lower(), words[i].lower()) in KEEP else 0)
             if best is None or score < best[0]:
                 best = (score, [l1, l2])
     if best:
@@ -284,7 +284,13 @@ def mix(tl):
             place(vo, load_wav(p), v["start"])
             have_vo = True
     mus, temp = music_track(n)
-    if len(mus) < n:  # loop with crossfade if the track is short
+    short = tl["duration"] - len(mus) / SR
+    if not temp and 0 < short <= 6:
+        # the score is only slightly shorter than the film: start it a touch later so that
+        # its own ending lands on the last frame (a loop would restart the intro under the end card)
+        lead = int((short + 0.1) * SR)
+        mus = np.concatenate([np.zeros((lead, 2), np.float32), mus, np.zeros((max(0, n - lead - len(mus)), 2), np.float32)])
+    if len(mus) < n:  # loop if the track is much shorter (temp pad)
         reps = int(np.ceil(n / len(mus))) + 1
         mus = np.concatenate([mus] * reps)
     mus = mus[:n].copy()
@@ -292,12 +298,14 @@ def mix(tl):
     t = np.arange(n) / SR
     shape = np.clip(t / 0.4, 0, 1)
     shape *= np.clip((tl["duration"] + 0.5 - t) / 2.2, 0, 1)
-    # ducking: -15 dB under the voice, +0 in gaps
+    # ducking: -18 dB under the voice, +0 in gaps; effects also step back (-5 dB) under the voice
+    g_fx = np.ones(n, np.float32)
     if have_vo:
         env = envelope(vo)
         active = (env > 0.004).astype(np.float32)
-        tgt = 1.0 - active * (1 - db(-15))
+        tgt = 1.0 - active * (1 - db(-18))
         g = smooth_gain(tgt, 0.06, 0.45)
+        g_fx = smooth_gain(1.0 - active * (1 - db(-5)), 0.03, 0.3)
     else:
         g = np.full(n, db(-6), np.float32)
     mus *= (shape * g)[:, None] * db(-4 if not temp else -8)
@@ -308,6 +316,7 @@ def mix(tl):
         if name not in cache:
             cache[name] = load_wav(os.path.join(AUDIO, "sfx", name + ".wav"))
         place(sfx, cache[name], e["t"], db(e["gain"] - 4))
+    sfx *= g_fx[:, None]
     vo_gain = db(0)
     total = vo * vo_gain + mus + sfx
     return total, vo, temp, have_vo
@@ -352,11 +361,13 @@ def main():
     clean = os.path.join(outdir, f"{base}_CLEAN.mp4")
     final = os.path.join(outdir, f"{base}_FINAL.mp4")
     common = ["-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", "-shortest"]
-    venc = ["-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p",
+    # high quality, but capped so the file stays practical to upload (Reels/TikTok re-encode anyway)
+    venc = ["-c:v", "libx264", "-preset", "slow", "-crf", "17", "-maxrate", "18M", "-bufsize", "36M",
+            "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p", "-g", "60",
             "-r", "30", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
     if args.mode != "final":  # quick preview: subtitles burned, lighter encode
         venc[venc.index("slow")] = "fast"
-        venc[venc.index("16")] = "21"
+        venc[venc.index("17")] = "21"
     else:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", pic, "-i", mix_path] + venc + common +
                        ["-map", "0:v", "-map", "1:a", clean], check=True)

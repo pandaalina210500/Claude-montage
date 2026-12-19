@@ -108,6 +108,17 @@ def zoom_np(arr, z, cx=0.5, cy=0.5):
     return np_rgb(img.transform((W, H), Image.EXTENT, (x0, y0, x0 + vw, y0 + vh), Image.BILINEAR))
 
 
+def probe_fps(path):
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                              "stream=r_frame_rate", "-of", "csv=p=0", path],
+                             capture_output=True, text=True).stdout.strip()
+        n, d = out.split("/")
+        return float(n) / float(d)
+    except Exception:
+        return float(FPS)
+
+
 def probe_duration(path):
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
                          capture_output=True, text=True).stdout.strip()
@@ -133,11 +144,14 @@ class VideoReader:
     def __init__(self, path, offset=0.0):
         self.path, self.offset = path, offset
         self.proc, self.idx, self.cache = None, -1, {}
+        # decode at the clip's native rate (AI clips come at 24 fps) and blend
+        # neighbouring frames by time instead of duplicating frames to 30 fps
+        self.fps = probe_fps(path)
 
     def _start(self, k):
         self.close()
-        t0 = self.offset + k / FPS
-        vf = (f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
+        t0 = self.offset + k / self.fps
+        vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
               "unsharp=5:5:0.45:3:3:0.0")
         cmd = ["ffmpeg", "-loglevel", "error", "-ss", f"{t0:.4f}", "-i", self.path, "-vf", vf,
                "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
@@ -159,7 +173,7 @@ class VideoReader:
         return self.cache[max(self.cache)] if self.cache else np.zeros((H, W, 3), np.uint8)
 
     def get(self, ts):
-        x = max(0.0, ts) * FPS
+        x = max(0.0, ts) * self.fps + 1e-6
         k = int(math.floor(x))
         fr = x - k
         a = self._frame(k).astype(np.float32)
@@ -257,9 +271,9 @@ class Seg:
 
 
 class ClipSeg(Seg):
-    def __init__(self, cid, offset=0.0):
+    def __init__(self, cid, offset=0.0, until=None):
         super().__init__(cid)
-        self.cid, self.offset = cid, offset
+        self.cid, self.offset, self.until = cid, offset, until
         self.path = os.path.join(CLIPS, cid + ".mp4")
         self.real = os.path.exists(self.path)
         self.natural = probe_duration(self.path) if self.real else float(CLIP[cid]["dur"])
@@ -267,8 +281,9 @@ class ClipSeg(Seg):
         self.note = f"{cid} · сцена {CLIP[cid]['scene'][1:]}"
 
     def open(self):
-        avail = max(0.5, self.natural - self.offset)
-        self.speed = max(0.72, min(1.0, avail / max(self.span, 1e-3)))
+        end = min(self.natural, self.until) if self.until else self.natural
+        avail = max(0.5, end - self.offset - 0.05)
+        self.speed = max(0.68, min(1.0, avail / max(self.span, 1e-3)))
         if self.real:
             self.reader = VideoReader(self.path, self.offset)
         else:
@@ -1072,8 +1087,9 @@ class Timeline:
 
         # S01 — hook: real works, then Alina
         s = S["S01"]
-        hook = [("W10", 0.62, (1.0, 1.14), (0.5, 0.45)), ("W02", 0.5, (1.12, 1.0), (0.5, 0.4)),
-                ("W06", 0.5, (1.0, 1.12), (0.5, 0.5)), ("W08", 0.5, (1.0, 1.12), (0.5, 0.35)),
+        # W08 carries in-picture captions, so it flashes before the first spoken line / subtitle
+        hook = [("W10", 0.62, (1.0, 1.14), (0.5, 0.45)), ("W08", 0.5, (1.0, 1.12), (0.5, 0.35)),
+                ("W02", 0.5, (1.12, 1.0), (0.5, 0.4)), ("W06", 0.5, (1.0, 1.12), (0.5, 0.5)),
                 ("W09", 0.52, (1.0, 1.1), (0.5, 0.5))]
         items = []
         for i, (k, d, z, foc) in enumerate(hook):
@@ -1169,7 +1185,7 @@ class Timeline:
         self.ovs.append(Particles(cuts[1], cuts[2], n=60, mode="burst", center=(620, 1180), seed=14))
         self.works_chip(cuts[2] + 0.2, s["end"] - 0.15)
         self.sfx_at(s["start"] - 1.6, "riser", -9)
-        self.sfx_at(cuts[1] - 0.1, "shimmer", -6)
+        self.sfx_at(cuts[1] - 0.1, "shimmer", -9)
         self.sfx_at(cuts[1], "soft_impact", -12)
 
         # S09 — voice & sound
@@ -1203,8 +1219,10 @@ class Timeline:
 
         # S11 — real process (humour); the glitch is an illustration
         s = S["S11"]
-        a = ClipSeg("C13", 0.0)
-        b = ClipSeg("C13", 3.4)
+        # she sees the odd result (surprise) -> the illustrative glitch ->
+        # back on her reaction (laugh) -> she fixes it and types again
+        a = ClipSeg("C13", 0.0, until=2.7)
+        b = ClipSeg("C13", 2.5)
         cuts = self.place([(a, 3.4, "dissolve"), (GlitchSeg("M10c", "W02", 0.5), 3.4, "cut"), (b, None, "flash")],
                           s["start"], s["end"])
         self.sfx_at(cuts[1], "glitch", -9)
@@ -1265,7 +1283,7 @@ class Timeline:
         self.ovs.append(Particles(d_st - 0.25, e_st, n=70, mode="swirl", center=(W / 2, H * 0.45), seed=21, strength=0.8))
         self.ovs.append(Particles(e_st - 0.1, endcard_t, n=60, mode="rise", region=(200, 600, 1000, 1500), seed=22))
         self.end_titles(endcard_t, s["end"], e_st + ph_e[2])
-        self.sfx_at(endcard_t + 0.15, "final_impact", -7)
+        self.sfx_at(endcard_t + 0.15, "final_impact", -9)
         self.sfx_at(e_st + ph_e[2], "shimmer", -12)
 
         # sort & extend for transitions
@@ -1334,9 +1352,23 @@ class Timeline:
                     vo=[dict(key=k, start=round(st, 3), dur=round(d, 3)) for s in self.scenes for k, st, d in s["lines"]],
                     sfx=[dict(t=t, name=n, gain=g) for t, n, g in sorted(self.sfx)],
                     scenes=[dict(id=s["id"], start=round(s["start"], 3), end=round(s["end"], 3)) for s in self.scenes],
-                    segments=[dict(name=s.name, start=round(s.start, 3), end=round(s.end, 3), trans=s.trans[0],
-                                   placeholder=s.placeholder) for s in self.segs])
+                    segments=[seg_info(s) for s in self.segs])
         json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def seg_info(s):
+    d = dict(name=s.name, start=round(s.start, 3), end=round(s.end, 3), trans=s.trans[0],
+             trans_dur=round(float(s.trans[1]), 3), placeholder=s.placeholder)
+    if isinstance(s, ClipSeg):
+        end = min(s.natural, s.until) if s.until else s.natural
+        avail = max(0.5, end - s.offset - 0.05)
+        d.update(kind="clip", source=f"clips/{s.cid}.mp4", src_in=round(s.offset, 3),
+                 speed=round(max(0.68, min(1.0, avail / max(s.span, 1e-3))), 4))
+    elif isinstance(s, StillSeg):
+        d.update(kind="still", source=s.key)
+    else:
+        d.update(kind="graphics")
+    return d
 
 
 # ------------------------------------------------------------- finishing

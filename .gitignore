@@ -7,3 +7,6 @@ work/audio/vo_raw/
 work/audio/sfx/TEMP_animatic_pad.wav
 __pycache__/
 *.pyc
+work/audio/vo/
+work/audio/music/
+work/audio/*.wav

@@ -118,7 +118,10 @@ def storyboard_image(path):
         sheet.paste(gfx.cover_fit(img, tw, th), (x, y))
         d.rectangle((x, y, x + tw - 1, y + th - 1), outline=gfx.GOLD, width=2)
         d.text((x + 8, y + 8), sc["id"], font=gfx.font("Bold", 30), fill=gfx.CREAM, stroke_width=3, stroke_fill=(0, 0, 0))
-        d.text((x, y + th + 10), sc["title"], font=gfx.font("SemiBold", 24), fill=gfx.CREAM)
+        size = 24
+        while size > 14 and d.textlength(sc["title"], font=gfx.font("SemiBold", size)) > tw - 4:
+            size -= 1
+        d.text((x, y + th + 10), sc["title"], font=gfx.font("SemiBold", size), fill=gfx.CREAM)
         if sc["stage"]:
             d.text((x, y + th + 44), sc["stage"], font=gfx.font("Bold", 22), fill=gfx.GOLD)
         ids = ", ".join(c["id"] for c in clips)
