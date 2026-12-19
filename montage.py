@@ -91,6 +91,13 @@ def mix_audio(music, voice, voice_start, voice_len, total, out_wav):
     mlen = duration(music, "a:0") - MUSIC_START
     tempo = mlen / total  # stretch the music so its ending lands on the last frame (~2 %)
     ms = int(round(voice_start * 1000))
+    if not voice:  # music only, no dialogue
+        fc = (f"[0:a]atrim=start={MUSIC_START},asetpts=PTS-STARTPTS,aresample=48000,"
+              f"aformat=sample_fmts=fltp:channel_layouts=stereo,rubberband=tempo={tempo:.5f},"
+              f"afade=t=in:d=0.03,afade=t=out:st={total - 1.2:.3f}:d=1.2,apad,atrim=0:{total:.6f}[mix]")
+        run(["ffmpeg", "-y", "-v", "error", "-i", music, "-filter_complex", fc,
+             "-map", "[mix]", "-c:a", "pcm_f32le", out_wav])
+        return tempo
     fc = (
         f"[0:a]atrim=start={MUSIC_START},asetpts=PTS-STARTPTS,aresample=48000,"
         f"aformat=sample_fmts=fltp:channel_layouts=stereo,rubberband=tempo={tempo:.5f},"
@@ -125,7 +132,7 @@ def main():
     ap.add_argument("src")
     ap.add_argument("out")
     ap.add_argument("--music", required=True)
-    ap.add_argument("--voice", required=True)
+    ap.add_argument("--voice", help="isolated proposal dialogue; omit for music only")
     ap.add_argument("--picture", help="reuse an already rendered picture-only file")
     a = ap.parse_args()
 
