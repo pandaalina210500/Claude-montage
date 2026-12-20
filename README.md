@@ -37,3 +37,8 @@ python3 film/compose.py PIECES_DIR TEXT_DIR part.mp4 --range F0 F1   # transitio
   champagne memory flash (wedding -> old age), heart match cut into the finale, soft bloom, navy vignette,
   gold dust, animated title and finale text.
 - Font: Cormorant Garamond (SIL OFL, `film/fonts/`), checked for every Kazakh letter (Ә Ғ Қ Ң Ө Ұ Ү Һ І).
+
+### Reels cover
+
+`node film/cover.js BASE_FRAME.png cover.png` – a film frame with the title, laid out so the title and
+the couple stay inside the 3:4 profile-grid crop (y 240–1680 of 1920).
