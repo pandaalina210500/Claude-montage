@@ -23,7 +23,7 @@ def worker(k, f0, f1, out):
     enc = subprocess.Popen(
         ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
          "-r", str(FPS), "-i", "-", "-an", "-vf",
-         "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-threads", "2"] + X264 + [out],
+         "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p", "-threads", "2"] + X264 + [out],
         stdin=subprocess.PIPE)
     t0 = time.time()
     for i in range(f0, f1):

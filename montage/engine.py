@@ -17,6 +17,7 @@ import edl
 W, H, FPS = 1080, 1920, 30
 WORK = os.environ.get("WORK", "/tmp/claude-0/s/739895551839/scratchpad/work")
 SRC = os.path.join(WORK, "src")
+ENH = os.path.join(WORK, "enh")  # retouched photo copies (enhance_photos.py)
 LUMA = np.array([0.2126, 0.7152, 0.0722], np.float32)
 
 
@@ -212,7 +213,7 @@ class Reader:
         self.w, self.h, self.n = w, h, w * h * 3
         self.p = subprocess.Popen(
             ["ffmpeg", "-v", "error", "-i", path, "-vf",
-             "scale=in_color_matrix=bt709:in_range=tv,format=rgb24",
+             "scale=in_color_matrix=bt709:in_range=tv:flags=accurate_rnd+full_chroma_int,format=rgb24",
              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=self.n * 2)
         self.idx, self.buf, self.eof = -1, {}, False
@@ -326,7 +327,8 @@ class Photo:
         return cls._cache[src]
 
     def __init__(self, src):
-        im = ImageOps.exif_transpose(Image.open(os.path.join(SRC, src))).convert("RGB")
+        path = os.path.join(ENH, src) if os.path.exists(os.path.join(ENH, src)) else os.path.join(SRC, src)
+        im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
         self.base = np.asarray(im)
         self.h, self.w = self.base.shape[:2]
         small = cv2.resize(self.base, (max(2, self.w // 4), max(2, self.h // 4)), interpolation=cv2.INTER_AREA)
