@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+# media never goes into git (private family footage)
+*.mp4
+*.mov
+*.MOV
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.HEIC
+*.trf
