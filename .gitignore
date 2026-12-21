@@ -1,0 +1,31 @@
+# Media never goes into git: keep it in a work folder outside the repository
+# and send finished files to the user directly (see CLAUDE.md).
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.m4v
+*.mkv
+*.webm
+*.avi
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.aac
+*.ogg
+*.heic
+*.HEIC
+*.glb
+*.blend
+*.blend1
+
+# Working folders and files the scripts and the reference analysis tool write
+work/
+output/
+productions/*/reference/frames/
+productions/*/reference/source.*
+__pycache__/
+*.pyc
+node_modules/
+.env
