@@ -1,0 +1,307 @@
+[
+ {
+  "id": "s01",
+  "t0": 0.0,
+  "t1": 3.0,
+  "src": "A",
+  "s_in": 0.15,
+  "speed": 0.75,
+  "zoom": [
+   1.0,
+   1.06
+  ],
+  "center": [
+   [
+    0.5,
+    0.0
+   ],
+   [
+    0.48,
+    0.0
+   ]
+  ],
+  "stab": false,
+  "dout": 0.26666666666666666,
+  "note": "Hook: dolly-in, she smiles at the roses"
+ },
+ {
+  "id": "s02",
+  "t0": 3.0,
+  "t1": 6.0,
+  "src": "B",
+  "s_in": 0.25,
+  "speed": 0.9,
+  "zoom": [
+   1.06,
+   1.1
+  ],
+  "center": [
+   [
+    0.48,
+    0.0
+   ],
+   [
+    0.5,
+    0.0
+   ]
+  ],
+  "stab": false,
+  "stab_sigma": 4,
+  "din": 0.26666666666666666,
+  "dout": 0.26666666666666666,
+  "note": "Winter atmosphere: full body in the snow",
+  "stab_note": "A/B measured: no benefit, left natural"
+ },
+ {
+  "id": "s03",
+  "t0": 6.0,
+  "t1": 7.5,
+  "src": "A",
+  "s_in": 2.62,
+  "speed": 0.5,
+  "zoom": [
+   1.18,
+   1.26
+  ],
+  "center": [
+   [
+    0.58,
+    0.0
+   ],
+   [
+    0.6,
+    0.0
+   ]
+  ],
+  "stab": false,
+  "din": 0.26666666666666666,
+  "note": "Detail: hands, roses, headband"
+ },
+ {
+  "id": "s04",
+  "t0": 7.5,
+  "t1": 9.0,
+  "src": "B",
+  "s_in": 19.55,
+  "speed": 0.5,
+  "zoom": [
+   1.14,
+   1.19
+  ],
+  "center": [
+   [
+    0.55,
+    0.0
+   ],
+   [
+    0.55,
+    0.0
+   ]
+  ],
+  "stab": false,
+  "stab_sigma": 4,
+  "note": "Detail: tender look down at the bouquet (match cut)",
+  "stab_note": "A/B measured: no benefit, left natural"
+ },
+ {
+  "id": "s05",
+  "t0": 9.0,
+  "t1": 10.5,
+  "src": "B",
+  "s_in": 7.55,
+  "speed": 0.75,
+  "zoom": [
+   1.06,
+   1.1
+  ],
+  "center": [
+   [
+    0.5,
+    0.0
+   ],
+   [
+    0.5,
+    0.0
+   ]
+  ],
+  "stab": true,
+  "stab_sigma": 4,
+  "note": "Emotion: smile to camera"
+ },
+ {
+  "id": "s06",
+  "t0": 10.5,
+  "t1": 12.0,
+  "src": "B",
+  "s_in": 9.45,
+  "speed": 1.0,
+  "zoom": [
+   1.06,
+   1.06
+  ],
+  "center": [
+   [
+    0.5,
+    0.0
+   ],
+   [
+    0.5,
+    0.0
+   ]
+  ],
+  "stab": true,
+  "stab_sigma": 4,
+  "note": "Emotion: peace sign + kiss face"
+ },
+ {
+  "id": "s07",
+  "t0": 12.0,
+  "t1": 15.0,
+  "src": "B",
+  "s_in": 16.6,
+  "speed": 0.8,
+  "zoom": [
+   1.05,
+   1.1
+  ],
+  "center": [
+   [
+    0.5,
+    0.0
+   ],
+   [
+    0.48,
+    0.0
+   ]
+  ],
+  "stab": true,
+  "stab_sigma": 3,
+  "note": "Emotion peak: walks in, big smile, roses close",
+  "rot_lim": 0.012
+ },
+ {
+  "id": "s08",
+  "t0": 15.0,
+  "t1": 17.266666666666666,
+  "src": "A",
+  "s_in": 4.35,
+  "speed": 0.75,
+  "zoom": [
+   1.0,
+   1.05
+  ],
+  "center": [
+   [
+    0.5,
+    0.35
+   ],
+   [
+    0.5,
+    0.38
+   ]
+  ],
+  "stab": false,
+  "note": "Movement: turns away, spins back, gesture (motion cut)"
+ },
+ {
+  "id": "s09",
+  "t0": 17.266666666666666,
+  "t1": 18.766666666666666,
+  "src": "A",
+  "s_in": 6.05,
+  "speed": 0.75,
+  "zoom": [
+   1.25,
+   1.28
+  ],
+  "center": [
+   [
+    0.56,
+    0.55
+   ],
+   [
+    0.565,
+    0.55
+   ]
+  ],
+  "stab": false,
+  "note": "Movement: playful kick + peace (crop hides passer-by)"
+ },
+ {
+  "id": "s10",
+  "t0": 18.766666666666666,
+  "t1": 21.0,
+  "src": "B",
+  "s_in": 26.6,
+  "speed": 0.5,
+  "zoom": [
+   1.12,
+   1.15
+  ],
+  "center": [
+   [
+    0.58,
+    0.0
+   ],
+   [
+    0.58,
+    0.0
+   ]
+  ],
+  "stab": true,
+  "stab_sigma": 4,
+  "dout": 0.26666666666666666,
+  "note": "Laughing, hugging the bouquet"
+ },
+ {
+  "id": "s11",
+  "t0": 21.0,
+  "t1": 24.0,
+  "src": "A",
+  "s_in": 9.4,
+  "speed": 0.5,
+  "zoom": [
+   1.03,
+   1.06
+  ],
+  "center": [
+   [
+    0.5,
+    0.0
+   ],
+   [
+    0.5,
+    0.0
+   ]
+  ],
+  "stab": false,
+  "din": 0.26666666666666666,
+  "dout": 0.6,
+  "note": "Finale I: bouquet hug, camera drifts back"
+ },
+ {
+  "id": "s12",
+  "t0": 24.0,
+  "t1": 28.0,
+  "src": "A",
+  "s_in": 7.4,
+  "speed": 0.5,
+  "zoom": [
+   1.0,
+   1.08
+  ],
+  "center": [
+   [
+    0.5,
+    0.0
+   ],
+   [
+    0.48,
+    0.0
+   ]
+  ],
+  "stab": false,
+  "din": 0.6,
+  "note": "Finale II: approach to the most beautiful smile, slow push-in"
+ }
+]
