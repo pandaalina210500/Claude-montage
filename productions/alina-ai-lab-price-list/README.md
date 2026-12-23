@@ -12,3 +12,9 @@ Renders are not stored in git.
 6. `node verify.js <html> <ALINA_AI_SALES_KB.md>` → every approved name, count and price must match.
 
 Services that are not launched yet stay in `BUSINESS_SOON` until the owner approves them.
+
+## Instagram highlight covers
+
+`highlights.py <art_dir> <out_dir>` → 12 covers (1080×1920, no text, object inside the round crop) and a profile preview.
+Render its objects (`tenge lens play glyph bottle_solo network_solo bag gift bubble question plane heart_solo`, 900 px)
+with `DARK=1`; `question` also needs `ART_FONT_LATIN` = Geologica 700 latin.

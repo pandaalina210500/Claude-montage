@@ -80,8 +80,8 @@ def heart(m=BLACK,w=3.2,d=.72):
 def ring(R,r,m,tilt=(0,0,0),n=240):
     M=Matrix.Rotation(math.radians(tilt[2]),3,'Z')@Matrix.Rotation(math.radians(tilt[1]),3,'Y')@Matrix.Rotation(math.radians(tilt[0]),3,'X')
     return curve([M@Vector((R*math.cos(2*pi*i/n),R*math.sin(2*pi*i/n),0)) for i in range(n)],r,m,True,'ring')
-def glyph(ch='Ә',m=CHROME,w=2.9,d=.42):
-    f=ImageFont.truetype(FONT,300); im=Image.new('L',(420,420)); ImageDraw.Draw(im).text((210,210),ch,font=f,fill=255,anchor='mm')
+def glyph(ch='Ә',m=CHROME,w=2.9,d=.42,font=None):
+    f=ImageFont.truetype(font or FONT,300); im=Image.new('L',(420,420)); ImageDraw.Draw(im).text((210,210),ch,font=f,fill=255,anchor='mm')
     a=np.array(im)>127; ys,xs=np.nonzero(a); a=np.pad(a[ys.min():ys.max()+1,xs.min():xs.max()+1],8)
     return inflate(a,w,d,m,'glyph')
 def lens():
@@ -158,7 +158,7 @@ def network():
     for a,b in link:
         p=rng[a,:3];q=rng[b,:3];d=q-p;t=np.clip(((G-p)@d)/(d@d),0,1); acc+=np.exp(-(np.linalg.norm(G-(p+t[...,None]*d),axis=-1)-.062)/k*2)
     o=[march(-np.log(acc+1e-30)*k/2,lo,hi,CHROME)]
-    return o+[ring(2.05,.016,DARK,(72,14,0))]
+    return o if what=='network_solo' else o+[ring(2.05,.016,DARK,(72,14,0))]
 def bag(m=BLACK):
     n=240; im=Image.new('L',(n,n)); d=ImageDraw.Draw(im); d.polygon([(44,24),(196,24),(218,216),(22,216)],fill=255)
     a=ndimage.gaussian_filter(np.array(im)/255.,7)>.5
@@ -167,6 +167,38 @@ def bag(m=BLACK):
     h1=curve([(p[0],-.26,p[2]-.12) for p in pts(0)],.055,CHROME); h2=curve([(p[0],.26,p[2]-.12) for p in pts(0)],.055,CHROME)
     h=heart(CHROME,.95,.16); h.location=(0,-.47,-.15)
     return [b,h1,h2,h]
+# --- extra objects for the Instagram highlight covers
+def soft_mask(draw,n=260,r=6):
+    im=Image.new('L',(n,n)); draw(ImageDraw.Draw(im)); return ndimage.gaussian_filter(np.array(im)/255.,r)>.5
+def tenge():
+    def d(q):
+        for box_ in((30,14,230,58),(30,86,230,130),(108,100,152,250)): q.rounded_rectangle(box_,14,fill=255)
+    return inflate(soft_mask(d,r=3),3.1,.36,CHROME,'tenge',sig=1.2,it=30)
+def facet(e): return mat('facet%s'%e,.8,.35,.6,emit=e)
+def play():
+    disc=inflate(soft_mask(lambda d:d.ellipse((14,14,246,246),fill=255),r=2),3.3,.42,BLACK,'disc',sig=2,it=60)
+    t=inflate(soft_mask(lambda d:d.polygon([(62,30),(62,230),(236,130)],fill=255),r=9),2.35,.34,CHROME,'tri',sig=1.5,it=40); t.location=(-.02,-.40,0)
+    return [disc,t,ring(1.62,.05,CHROME,(90,0,0))]
+def bubble():
+    b=inflate(soft_mask(lambda d:(d.rounded_rectangle((16,34,244,190),62,fill=255),d.polygon([(62,170),(122,186),(56,240)],fill=255)),r=5),3.4,.5,BLACK,'bubble',power=.42,sig=1.5,it=50)
+    h=heart(CHROME,1.35,.24); h.location=(0,-.52,.22); return [b,h]
+def plane():
+    A,B,C,D,E=(1.75,0,1.05),(-1.75,-.62,.35),(-.55,-.05,-.22),(-.42,.42,-1.15),(.35,.95,-1.0)
+    o=[]
+    for t,m in(((A,B,C),facet(.28)),((A,C,D),facet(.0)),((A,D,E),facet(.08))):
+        q=obj(list(t),[(0,1,2)],m,smooth=False); k=q.modifiers.new('s','SOLIDIFY'); k.thickness=.07; k.offset=0; b=q.modifiers.new('b','BEVEL'); b.width=.022; b.segments=4; o.append(q)
+    return o
+def gift():
+    o=[rbox(2.2,2.2,1.5,.10,BLACK)]; lid=rbox(2.42,2.42,.46,.10,BLACK); lid.location.z=.86; o.append(lid)
+    for sx,sy in((.42,2.26),(2.26,.42)): r=rbox(sx,sy,1.54,.03,CHROME); o.append(r)
+    for sx,sy in((.42,2.48),(2.48,.42)): r=rbox(sx,sy,.50,.03,CHROME); r.location.z=.86; o.append(r)
+    for sgn in(-1,1):
+        w=[]; n=70
+        for i in range(n):
+            t=2*pi*i/n; w.append((sgn*(.62-.62*math.cos(t)),.62*math.sin(t)*(1-.25*math.cos(t))*.75+.34*(1-math.cos(t))/2))
+        v=[(x,y,1.16+z) for x,z in w for y in(-.21,.21)]; f=[(2*i,2*((i+1)%n),2*((i+1)%n)+1,2*i+1) for i in range(n)]
+        q=obj(v,f,CHROME); k=q.modifiers.new('s','SOLIDIFY'); k.thickness=.06; o.append(q)
+    kn=rbox(.36,.5,.36,.13,CHROME); kn.location.z=1.22; o.append(kn); return o
 milk=False; dist=9; tgt=(0,0,0); lens_mm=70; cam=(0,-1,.12)
 if what=='heart':
     group([heart()],rot=(6,0,-22),s=1.1); ring(2.05,.035,CHROME,(66,-24,0)); ring(2.2,.014,SATIN,(62,-30,0))
@@ -182,6 +214,16 @@ elif what=='combo':
     group(lens(),loc=(-2.75,-.1,.1),rot=(66,0,-30),s=.80); group([heart()],loc=(-.85,-1.3,-.25),rot=(6,0,-18),s=.62)
     group(bag(),loc=(1.05,-.9,-.15),rot=(4,0,-20),s=.72); group([glyph()],loc=(3.0,-.2,.2),rot=(4,0,-24),s=.78)
     dist=11.5
+elif what=='tenge': group([tenge()],rot=(4,0,-24),s=1.0)
+elif what=='question': group([glyph('?',w=2.0,font=os.environ.get('ART_FONT_LATIN',HERE+'/glyph_latin.ttf'))],rot=(4,0,-24),s=1.05)
+elif what=='play': group(play(),rot=(4,0,-14))
+elif what=='bubble': group(bubble(),rot=(4,0,-20))
+elif what=='plane': group(plane(),rot=(8,0,-6),s=1.05)
+elif what=='gift': group(gift(),rot=(0,0,-32),loc=(0,0,-.35),s=.92); cam=(0,-1,.42)
+elif what=='bottle_solo': group(bottle(),loc=(0,0,-.4),rot=(0,0,-20),s=1.25); cam=(0,-1,.2)
+elif what=='heart_solo': group([heart()],rot=(6,0,-22),s=1.1)
+elif what=='network_solo': group(network()[:1],rot=(6,0,-16),s=.86)
+if os.environ.get('DARK'): milk=False
 # studio: painted HDR environment, soft-edged boxes over a gradient sweep
 W_,H_=1024,512
 u,v_=np.meshgrid((np.arange(W_)+.5)/W_,(np.arange(H_)+.5)/H_); th=(u-.5)*2*pi; ph=(v_-.5)*pi
