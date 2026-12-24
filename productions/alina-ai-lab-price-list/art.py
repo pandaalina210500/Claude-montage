@@ -143,7 +143,7 @@ def bottle():
     pl=rbox(.78,.02,.5,.012,CHROME); pl.location=(0,-.375,-.08); o.append(pl)
     h=heart(BLACK,.3,.03); h.location=(0,-.395,-.08); o.append(h)
     o.append(lathe([(0,.93),(.3,.93),(.3,1.1),(0,1.1)],CHROME))
-    o.append(lathe([(0,1.12),(.4,1.12),(.4,1.8),(0,1.8)],CHROME,bev=.05)); return o
+    o.append(lathe([(0,1.12),(.4,1.12),(.4,1.8),(0,1.8)],GOLD if what=='g_bottle' else CHROME,bev=.05)); return o
 GOLDLESS=mat('liquid',.02,.05,0,coat=1)
 def pedestal():
     a=lathe([(0,-1.3),(1.4,-1.3),(1.4,-.98),(0,-.98)],BLACK,bev=.05); b=lathe([(0,-1.62),(1.95,-1.62),(1.95,-1.3),(0,-1.3)],DARK,bev=.05)
@@ -199,6 +199,117 @@ def gift():
         v=[(x,y,1.16+z) for x,z in w for y in(-.21,.21)]; f=[(2*i,2*((i+1)%n),2*((i+1)%n)+1,2*i+1) for i in range(n)]
         q=obj(v,f,CHROME); k=q.modifiers.new('s','SOLIDIFY'); k.thickness=.06; o.append(q)
     kn=rbox(.36,.5,.36,.13,CHROME); kn.location.z=1.22; o.append(kn); return o
+# --- studio catalogue v2: cinema objects, champagne accents
+GOLD=mat('champagne',(.88,.64,.37),.07); GOLDS=mat('champagne satin',(.78,.56,.32),.26)
+def place(o,loc=(0,0,0),rot=(0,0,0)): o.location=loc; o.rotation_euler=[math.radians(q) for q in rot]; return o
+def reel(R,m,hub):
+    """film reel lying in the XZ plane"""
+    o=[]; n=200; im=Image.new('L',(520,520),0); d=ImageDraw.Draw(im); d.ellipse((6,6,514,514),fill=255)
+    for i in range(5):
+        a=2*pi*i/5+.3; x,y=260+150*math.cos(a),260+150*math.sin(a); d.ellipse((x-62,y-62,x+62,y+62),fill=0)
+    M=ndimage.gaussian_filter(np.array(im)/255.,2.5)-.5
+    f=np.stack([np.minimum(M,.5)]*3,-1); z=np.full(M.shape+(9,),-.5); z[...,2:7]=M[...,None]
+    for y in(-.2,.2):
+        k=march(-np.transpose(z,(1,2,0))[:,:,::-1],np.array([-R,-.05,-R]),[R,.05,R],m,'flange',4); k.location.y=y; o.append(k)
+    c=lathe([(0,-.2),(R*.86,-.2),(R*.86,.2),(0,.2)],MATTE); o.append(place(c,rot=(90,0,0)))
+    h=lathe([(0,-.32),(R*.17,-.32),(R*.17,.32),(0,.32)],hub,bev=.03); o.append(place(h,rot=(90,0,0))); return o
+def camera():
+    o=[rbox(2.5,.95,1.35,.13,BLACK)]
+    o.append(place(rbox(2.2,.06,1.05,.05,DARK),(0,-.48,0))); o.append(place(rbox(2.54,.99,.07,.02,GOLD),(0,0,.42)))
+    h=heart(GOLD,.42,.07); o.append(place(h,(.72,-.53,-.12)))
+    for x in(-.95,-.70,-.45): o.append(place(lathe([(0,0),(.075,0),(.075,.06),(0,.06)],CHROME),(x,-.5,-.3),(90,0,0)))
+    e1=group(reel(.86,CHROME,GOLD),loc=(-.72,0,1.52)); e2=group(reel(.70,CHROME,GOLD),loc=(.80,0,1.37)); o+=[e1,e2]
+    b=lathe([(0,0),(.40,0),(.40,.30),(.47,.30),(.47,.62),(.42,.62),(.42,.70),(.54,.70),(.54,1.0),(.44,1.0),(.38,.8),(0,.78)],DARK); o.append(place(b,(-1.22,0,-.05),(0,-90,0)))
+    r=ring(.545,.035,GOLD); o.append(place(r,(-2.2,0,-.05),(0,90,0)))
+    g=lathe([(.42*t,.86+.12*(1-t*t)) for t in np.linspace(0,1,30)],BLACK,bev=0); o.append(place(g,(-1.22,0,-.05),(0,-90,0)))
+    o.append(place(rbox(.62,.4,.4,.07,DARK),(1.5,0,.25))); o.append(place(rbox(1.0,.8,.16,.05,GOLD),(0,0,-.74)))
+    for i in range(3):
+        t=2*pi*i/3+.5; o.append(curve([(0,0,-.8),(1.15*math.cos(t),.9*math.sin(t),-2.45)],.055,CHROME))
+    return o
+def blob(parts,lo,hi,m,k=.12,n=120):
+    """smooth union of capsules (p,q,r)"""
+    lo,hi=np.array(lo,float),np.array(hi,float); N=np.round((hi-lo)/max(hi-lo)*n).astype(int)
+    G=np.stack(np.meshgrid(*[np.linspace(lo[i],hi[i],N[i]) for i in range(3)],indexing='ij'),-1); acc=np.zeros(N)
+    for p,q,r in parts:
+        p,q=np.array(p,float),np.array(q,float); d=q-p; t=np.clip(((G-p)@d)/max(d@d,1e-9),0,1); acc+=np.exp(-(np.linalg.norm(G-(p+t[...,None]*d),axis=-1)-r)/k*2)
+    return march(-np.log(acc+1e-30)*k/2,lo,hi,m,'blob')
+def bunny():
+    """original cartoon bunny on a chrome cloud"""
+    o=[ball(.98,BLACK,(0,0,.62),(1.12,.95,.92))]
+    o.append(blob([((0,0,-.55),(0,0,-.75),.52),((-.42,-.05,-.4),(-.92,-.3,-.05),.15),((.42,-.05,-.4),(.86,-.35,-.72),.15),((-.27,-.2,-1.15),(-.30,-.42,-1.25),.22),((.27,-.2,-1.15),(.30,-.42,-1.25),.22)],(-1.3,-.9,-1.7),(1.3,.8,.2),BLACK))
+    ear=[(-.42,1.30,-.62,2.35),(.42,1.30,1.02,2.12)]
+    for x0,z0,x1,z1 in ear:
+        o.append(blob([((x0,0,z0),(x1,0,z1),.25)],(min(x0,x1)-.5,-.5,z0-.5),(max(x0,x1)+.5,.5,z1+.5),BLACK,n=90))
+        e=blob([((x0*1.05,0,z0+.22),(x1,0,z1),.135)],(min(x0,x1)-.4,-.4,z0-.3),(max(x0,x1)+.4,.4,z1+.4),GOLD,n=80); e.location.y=-.155; o.append(e)
+    for x in(-.36,.36): o+=[ball(.17,CHROME,(x,-.86,.70),(.85,.42,1.2)),ball(.10,BLACK,(x*.97,-.945,.70),(.85,.3,1.2))]
+    o.append(place(heart(GOLD,.24,.07),(0,-1.0,.40)))
+    o.append(curve([(.20*math.cos(t),-.955,.26+.12*math.sin(t)) for t in np.linspace(pi*1.1,pi*1.9,30)],.018,GOLD))
+    o.append(place(heart(GOLD,.40,.06),(0,-.56,-.60)))
+    o.append(blob([((x,y,z),(x,y,z),r) for x,y,z,r in((-1.5,.1,-1.75,.42),(-.85,-.05,-1.62,.40),(0,-.1,-1.80,.55),(.85,0,-1.66,.45),(1.55,.1,-1.80,.38),(.4,.3,-1.7,.5),(-.5,.3,-1.7,.5))],(-2.2,-.9,-2.5),(2.2,1,-1.0),CHROME,k=.10,n=170))
+    def star(R,loc,rot):
+        im=soft_mask(lambda d:d.polygon([(130+(112 if i%2==0 else 58)*math.sin(pi*i/5),130-(112 if i%2==0 else 58)*math.cos(pi*i/5)) for i in range(10)],fill=255),r=5); return place(inflate(im,R,R*.16,GOLD,'star',sig=1.2,it=30),loc,rot)
+    o+=[star(.95,(-1.75,-.1,1.25),(0,-14,10)),star(.52,(1.85,-.2,.55),(0,18,-6)),star(.36,(-1.55,-.3,-.05),(0,20,0))]
+    return o
+def series():
+    o=[]
+    for i in range(5):
+        x=-1.75+.88*i; y=1.5-.78*i; last=i==4; m=GOLD if last else CHROME
+        w,h=1.9,2.7
+        im=soft_mask(lambda d:d.rounded_rectangle((20,20,240,240),26,fill=255),r=1)
+        def bar(a,b,m=m,x=x,y=y): return curve([(p[0]+x,y,p[1]) for p in (a,b)],.04,m)
+        rr=.2; pts=[]
+        for cx,cz,a0 in((w/2-rr,h/2-rr,0),(-w/2+rr,h/2-rr,90),(-w/2+rr,-h/2+rr,180),(w/2-rr,-h/2+rr,270)):
+            for t in np.linspace(a0,a0+90,14): pts.append((x+cx+rr*math.cos(math.radians(t)),y,cz+rr*math.sin(math.radians(t))))
+        o.append(curve(pts,.045,m,True)); o.append(place(rbox(w-.05,.05,h-.05,.02,BLACK),(x,y+.02,0)))
+        if last:
+            t=inflate(soft_mask(lambda d:d.polygon([(62,30),(62,230),(236,130)],fill=255),r=9),1.15,.17,GOLD,'tri',sig=1.5,it=40); o.append(place(t,(x+.05,y-.12,0)))
+    return o
+def clapper():
+    o=[rbox(3.2,.22,1.95,.07,BLACK)]; o[0].location.z=-.55
+    for z in(-.25,-.72): o.append(place(rbox(2.86,.02,.022,.004,GOLD),(0,-.118,z)))
+    for x in(-.5,.5): o.append(place(rbox(.022,.02,.62,.004,GOLD),(x,-.118,-1.05)))
+    h=heart(GOLD,.62,.09); o.append(place(h,(0,-.14,.08)))
+    def stick(ang,z):
+        q=[rbox(3.2,.24,.42,.05,BLACK)]
+        for i in range(5):
+            x=-1.28+.64*i; v=[(x-.24,-.128,-.205),(x+.08,-.128,-.205),(x+.24,-.128,.205),(x-.08,-.128,.205)]
+            k=obj(v,[(0,1,2,3)],GOLDS if i%2==0 else CHROME,smooth=False); s_=k.modifiers.new('s','SOLIDIFY'); s_.thickness=.016; s_.offset=0; q.append(k)
+        for b in q: b.location.x+=1.6
+        return group(q,loc=(-1.6,0,z),rot=(0,ang,0))
+    o+=[stick(0,.66),stick(-21,1.12)]
+    o.append(place(lathe([(0,-.16),(.17,-.16),(.17,.16),(0,.16)],GOLD,bev=.03),(-1.45,0,.9),(90,0,0))); return o
+def film_heart():
+    t=np.linspace(0,2*pi,4000,endpoint=False); x=16*np.sin(t)**3; z=13*np.cos(t)-5*np.cos(2*t)-2*np.cos(3*t)-np.cos(4*t)
+    Q=np.stack([x,z],-1)/16*1.95; acc=np.r_[0,np.cumsum(np.linalg.norm(np.roll(Q,-1,0)-Q,axis=1))]; n=900
+    u_=np.linspace(0,acc[-1],n,endpoint=False); Q2=np.vstack([Q,Q[:1]]); G=np.stack([np.interp(u_,acc,Q2[:,k]) for k in(0,1)],-1)
+    G=ndimage.gaussian_filter1d(G,7,axis=0,mode='wrap'); W=.62; vs=np.array([-1,-.93,-.80,-.70,.70,.80,.93,1])*W; k=8
+    v=[(g[0],w,g[1]+.15) for g in G for w in vs]; fb=[];fw=[]
+    for i in range(n):
+        for j in range(7):
+            if j in(1,5) and 2<=i%10<7: continue
+            q=(i*k+j,((i+1)%n)*k+j,((i+1)%n)*k+j+1,i*k+j+1); (fw if j==3 and 3<=i%60<57 else fb).append(q)
+    o1=obj(v,fb,GOLD,'film'); a=o1.modifiers.new('s','SOLIDIFY'); a.thickness=.04; a.offset=0
+    o2=obj(v,fw,BLACK,'frames'); a=o2.modifiers.new('s','SOLIDIFY'); a.thickness=.024; a.offset=0
+    return [o1,o2]
+def ball(r,m,loc,scale=(1,1,1)):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=128,ring_count=64,radius=r); b=bpy.context.object; b.data.shade_smooth(); b.data.materials.append(m); b.location=loc; b.scale=scale; return b
+def figure():
+    """original designer-toy astronaut, made for this catalogue"""
+    o=[ball(1.0,CHROME,(0,0,1.05),(1.08,.98,.92)),ball(.86,BLACK,(0,-.24,1.03),(1.02,.93,.78))]
+    M=[]; 
+    for i in range(160): a=2*pi*i/160; M.append((.80*math.cos(a),-.72-.10*math.sin(a)**2+.17*math.cos(a)**2,1.03+.60*math.sin(a)))
+    o.append(curve(M,.045,GOLD,True))
+    for x in(-.27,.27): o.append(ball(.105,GOLD,(x,-1.03,1.05),(.85,.25,1.25)))
+    for x in(-1,1): o.append(place(lathe([(0,0),(.27,0),(.27,.16),(0,.16)],GOLD,bev=.05),(1.0*x,0,1.05),(0,90*x,0)))
+    o.append(curve([(0,0,1.9),(0,0,2.32)],.03,CHROME)); o.append(ball(.11,GOLD,(0,0,2.38)))
+    lo=np.array([-1.5,-.8,-2.2]);hi=np.array([1.5,.8,.6]); n=(150,80,140)
+    G=np.stack(np.meshgrid(*[np.linspace(lo[i],hi[i],n[i]) for i in range(3)],indexing='ij'),-1); acc=np.zeros(n); k=.09
+    for p,q,r in(((0,0,0),(0,0,-.75),.50),((-.42,0,.0),(-1.0,-.12,-.62),.19),((.42,0,.0),(1.12,-.1,.32),.19),((-.27,0,-.95),(-.31,-.02,-1.65),.23),((.27,0,-.95),(.31,-.02,-1.65),.23)):
+        p,q=np.array(p),np.array(q); d=q-p; t=np.clip(((G-p)@d)/(d@d),0,1); acc+=np.exp(-(np.linalg.norm(G-(p+t[...,None]*d),axis=-1)-r)/k*2)
+    o.append(march(-np.log(acc+1e-30)*k/2,lo,hi,CHROME,'body'))
+    for p in((-1.05,-.13,-.70),(1.18,-.1,.38)): o.append(ball(.225,BLACK,p))
+    for x in(-.31,.31): o.append(ball(.30,BLACK,(x,-.12,-1.80),(1,1.35,.68)))
+    h=heart(GOLD,.46,.07); o.append(place(h,(0,-.50,-.22))); return o
 milk=False; dist=9; tgt=(0,0,0); lens_mm=70; cam=(0,-1,.12)
 if what=='heart':
     group([heart()],rot=(6,0,-22),s=1.1); ring(2.05,.035,CHROME,(66,-24,0)); ring(2.2,.014,SATIN,(62,-30,0))
@@ -223,6 +334,15 @@ elif what=='gift': group(gift(),rot=(0,0,-32),loc=(0,0,-.35),s=.92); cam=(0,-1,.
 elif what=='bottle_solo': group(bottle(),loc=(0,0,-.4),rot=(0,0,-20),s=1.25); cam=(0,-1,.2)
 elif what=='heart_solo': group([heart()],rot=(6,0,-22),s=1.1)
 elif what=='network_solo': group(network()[:1],rot=(6,0,-16),s=.86)
+if what=='g_cover':
+    group([heart()],rot=(6,0,-22),s=1.1); ring(2.05,.035,GOLD,(66,-24,0)); ring(2.2,.014,GOLDS,(62,-30,0))
+elif what=='g_camera': group(camera(),rot=(0,0,30),loc=(.1,0,.1),s=.92); cam=(0,-1,.12); dist=10.5
+elif what=='g_bunny': group(bunny(),rot=(0,0,-14),loc=(0,0,-.05),s=.88); cam=(0,-1,.08); dist=10.5
+elif what=='g_series': group(series(),rot=(0,0,-10),loc=(-.35,0,0),s=.86); cam=(0,-1,.10); dist=11
+elif what=='g_clapper': group(clapper(),rot=(4,0,-24),loc=(.05,0,-.35),s=.96); dist=10
+elif what=='g_love': group(film_heart(),rot=(10,0,-30),s=1.0)
+elif what=='g_figure': group(figure(),rot=(0,0,-20),loc=(0,0,-.12),s=.86); dist=9.5
+elif what=='g_bottle': group(bottle(),rot=(0,0,-20)); pedestal(); r=ring(1.85,.045,GOLD,(90,0,0)); r.location=(0,.55,.45); tgt=(0,0,.15); cam=(0,-1,.2); dist=10.4
 if os.environ.get('DARK'): milk=False
 # studio: painted HDR environment, soft-edged boxes over a gradient sweep
 W_,H_=1024,512
