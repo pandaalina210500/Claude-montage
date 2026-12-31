@@ -276,7 +276,7 @@ def shot(dst,sh,T):
         cards(dst,ks,ps,482,t,D,BT,'turn' if s>0 else 'turnl')
         text(dst,*tx[0],90 if s>0 else 1240,540,t-.35,tout,maxw=700 if s>0 else 610)
     elif kind=='strip':
-        n=len(ks);d=o['dir'];gap=600;span=(n-1)*gap;pr=t/D;p=.5+.5*np.sign(2*pr-1)*abs(2*pr-1)**1.0
+        n=len(ks);d=o['dir'];gap=600;span=(n-1)*gap;pr=t/D;q=cl((t-.9)/(D-2.4));p=.35*eio(q)+.65*q  # dwell on the first and last photo
         ox=(eo(cl(t/.9))-1)*-700;al=eio(t/.6)*(1-eio(tout))
         c=-(span/2-560)+(span-1120)*p if d>0 else (span/2-560)-(span-1120)*p
         for i in sorted(range(n),key=lambda i:-abs((i-(n-1)/2)*gap-c)):
@@ -287,7 +287,7 @@ def shot(dst,sh,T):
         w=round(640*S_)
         for i,k in enumerate(ks):
             a=eo((t-i*BT)/.8);g=eio(tout)
-            if a<=0:continue
+            if a<=0 or g>=.985:continue
             im=crop_frame(k,w,H,1.02+.06*t/D);off=(1-a)*(H if i%2 else -H)+(g*H*(-1 if i%2 else 1) if tout>0 else 0);off=int(round(off));x=i*w
             y0,y1=max(0,off),min(H,H+off)
             if y1>y0:
